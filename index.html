@@ -1,245 +1,839 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="shortcut icon" type="image/png" href="./images/favicon.png" />
+  <link rel="icon" type="image/svg+xml" href="./images/favicon.svg" />
 
-  <!-- Put your site title here -->
-  <title>
-    Ewerton Vasconcelos Lopes| An Engineer Student based at Natal, Brazil.
-  </title>
+  <title>Ewerton Vasconcelos Lopes — Embedded Systems, IoT &amp; Mechatronics Engineer</title>
 
-  <meta name="description" content="Ewerton Lopes Personal Portfolio Page">
-  <!-- Add some coding keywords below, Ex: (React, CSS etc) -->
-  <meta name="keywords" content="Ewerton Vasconcelos Lopes Embedded Engineer React CSS C C++ Python Micropython Driver Linux Kernel IoT AIoT IA ESP32 ESP8266 STM32 ATMEGA ARDUINO" />
-  <link rel="stylesheet" href="index.css" />
+  <meta name="description" content="Portfolio of Ewerton Vasconcelos Lopes — Mechatronics Engineer specializing in Embedded Systems, IoT architectures, low-level firmware, and applied AI." />
+  <meta name="keywords" content="Ewerton Vasconcelos Lopes, Embedded Systems Engineer, Mechatronics, IoT, AIoT, C, C++, Assembly, Python, MicroPython, Linux Kernel, Drivers, ESP32, ESP-IDF, ESP8266, STM32, ATmega, Arduino, Node.js, React, Docker, MQTT" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Ewerton Vasconcelos Lopes — Embedded Systems &amp; IoT Engineer" />
+  <meta property="og:description" content="Mechatronics Engineer crafting low-level firmware, cloud-connected IoT platforms, and edge-to-cloud AI hardware." />
+  <meta property="og:type" content="website" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./index.css" />
 </head>
 
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <!-- ***** Header ***** -->
+  <!-- ***** Navigation ***** -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Ewerton Vasconcelos Lopes — Home">
+        <span class="brand__mark" aria-hidden="true">EL</span>
+        <span class="brand__name">Ewerton Lopes</span>
+      </a>
 
-  <header class="header" role="banner" id="top">
-    <div class="row">
-      <nav class="nav" role="navigation">
-        <ul class="nav__items">
-          <li class="nav__item"><a href="#work" class="nav__link">Work</a></li>
-          <!-- <li class="nav__item"><a href="#clients" class="nav__link">Clients</a></li> -->
-          <li class="nav__item">
-            <a href="#about" class="nav__link">About</a>
-          </li>
-          <li class="nav__item">
-            <a href="#contact" class="nav__link">Contact</a>
-          </li>
+      <nav class="nav" id="primary-nav" aria-label="Primary Navigation">
+        <ul class="nav__list">
+          <li><a href="#work" class="nav__link">Projects</a></li>
+          <li><a href="#lab" class="nav__link">Live Lab</a></li>
+          <li><a href="#experience" class="nav__link">Experience</a></li>
+          <li><a href="#skills" class="nav__link">Skills</a></li>
+          <li><a href="#about" class="nav__link">About</a></li>
+          <li><a href="#contact" class="nav__link">Contact</a></li>
         </ul>
       </nav>
-    </div>
-    <div class="header__text-box row">
-      <div class="header__text">
-        <h1 class="heading-primary">
-          <!-- Replace the following name with your name -->
-          <span>Ewerton Vasconcelos Lopes</span>
-        </h1>
-        <!-- Put a small paragraph about yourself -->
-        <p> Bachelor in science and technology. Studing Mechatronics Engineering at UFRN. 
-           An inthusiast in embedded systems, IoT, AI.</p>
-        <a href="#contact" class="btn btn--pink">Get in touch</a>
+
+      <div class="header-actions">
+        <a href="./images/resume.pdf" class="btn btn--sm btn--ghost header-cv" target="_blank" rel="noopener">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="12" y1="18" x2="12" y2="12"/>
+            <polyline points="9 15 12 18 15 15"/>
+          </svg>
+          <span>Resume</span>
+        </a>
+
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch to light theme" title="Toggle theme">
+          <svg class="icon icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="icon icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn nav-toggle" id="nav-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-nav">
+          <svg class="icon icon--menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+          <svg class="icon icon--close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
       </div>
     </div>
   </header>
 
-  <main role="main">
+  <main id="main-content">
 
-    <!-- ***** Work ***** -->
+    <!-- ***** Hero ***** -->
+    <section class="hero" aria-label="Introduction">
+      <div class="hero__bg" aria-hidden="true"></div>
+      <div class="container hero__grid">
+        <div class="hero__content reveal">
+          <div class="status-pill">
+            <span class="status-pill__dot" aria-hidden="true"></span>
+            <span>Natal, Brazil &middot; Embedded Systems &amp; IoT</span>
+          </div>
 
-    <section class="work" id="work">
-      <div class="row">
-        <h2>My Work</h2>
-        <div class="work__boxes">
+          <h1 class="hero__title">
+            Ewerton Vasconcelos <span class="text-accent">Lopes</span>
+          </h1>
 
-          <!-- Each div with the work__box class is a project. -->
-          <div class="work__box">
-            <div class="work__text">
-              <h3> SAIOT - Site and Devices</h3>
-              <p>
-              A scientific and technological project at UFRN. In this project, my study group and I developed a website to communicate with real devices. The project envisioned a comprehensive approach to developing a cloud service and devices to perform various functions using IoT (Internet of Things).
+          <p class="hero__subtitle">
+            Mechatronics Engineer &amp; Embedded Systems Developer building low-level firmware, cloud-connected IoT platforms, and edge-to-cloud AI hardware.
+          </p>
+
+          <div class="hero__actions">
+            <a href="#lab" class="btn btn--primary">
+              <span>Try Interactive Lab</span>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="5 3 19 12 5 21 5 3"/>
+              </svg>
+            </a>
+            <a href="#work" class="btn btn--secondary">Explore Projects</a>
+            <a href="https://github.com/Ellops" target="_blank" rel="noopener" class="icon-link" aria-label="GitHub Profile" title="GitHub (Ellops)">
+              <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.98 10.98 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14v3.18c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
+              </svg>
+            </a>
+          </div>
+
+          <dl class="hero__metrics">
+            <div class="metric">
+              <dt class="metric__label">IoT R&amp;D Experience</dt>
+              <dd class="metric__value">3+ Years</dd>
+            </div>
+            <div class="metric">
+              <dt class="metric__label">Academic Honor</dt>
+              <dd class="metric__value">Top Graduate</dd>
+            </div>
+            <div class="metric">
+              <dt class="metric__label">Core Focus</dt>
+              <dd class="metric__value">Edge &rarr; Cloud</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Hardware & Systems Spec Panel -->
+        <aside class="spec-card reveal" aria-label="Engineering Focus Summary">
+          <div class="spec-card__header">
+            <div class="spec-card__dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="spec-card__title">system_profile.cfg</span>
+            <span class="spec-card__badge">ONLINE</span>
+          </div>
+
+          <div class="spec-card__body">
+            <div class="spec-row">
+              <div class="spec-row__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="4" width="16" height="16" rx="2"/>
+                  <rect x="9" y="9" width="6" height="6"/>
+                  <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/>
+                </svg>
+              </div>
+              <div>
+                <h2 class="spec-row__title">Firmware &amp; Microcontrollers</h2>
+                <p class="spec-row__desc">C, C++, Assembly, ESP-IDF (ESP32/8266), STM32, ATmega &amp; Linux drivers</p>
+              </div>
+            </div>
+
+            <div class="spec-row">
+              <div class="spec-row__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12.55a11 11 0 0 1 14.08 0"/>
+                  <path d="M1.42 9a16 16 0 0 1 21.16 0"/>
+                  <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
+                  <circle cx="12" cy="20" r="1"/>
+                </svg>
+              </div>
+              <div>
+                <h2 class="spec-row__title">Connected IoT &amp; Protocols</h2>
+                <p class="spec-row__desc">MQTT, TCP/IP, Modbus, WebSockets &amp; reusable device SDKs</p>
+              </div>
+            </div>
+
+            <div class="spec-row">
+              <div class="spec-row__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="3" width="20" height="7" rx="2"/>
+                  <rect x="2" y="14" width="20" height="7" rx="2"/>
+                  <line x1="6" y1="6.5" x2="6.01" y2="6.5"/>
+                  <line x1="6" y1="17.5" x2="6.01" y2="17.5"/>
+                </svg>
+              </div>
+              <div>
+                <h2 class="spec-row__title">Cloud, AI &amp; Backend</h2>
+                <p class="spec-row__desc">Python (Data &amp; AI), Node.js, React, Docker, MySQL &amp; Redis</p>
+              </div>
+            </div>
+
+            <div class="spec-row">
+              <div class="spec-row__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                  <path d="M2 17l10 5 10-5"/>
+                  <path d="M2 12l10 5 10-5"/>
+                </svg>
+              </div>
+              <div>
+                <h2 class="spec-row__title">Mechatronics &amp; CAD</h2>
+                <p class="spec-row__desc">Mechanical &amp; electrical CAD, hardware prototyping &amp; control loops</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="spec-card__footer">
+            <span class="mono-dim">UFRN &middot; B.Sc. Science &amp; Tech (2022) &middot; Mechatronics Eng.</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ***** Featured Projects ***** -->
+    <section class="section" id="work">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-kicker">01 // SELECTED WORK</span>
+            <h2 class="section-title">Featured Engineering Projects</h2>
+          </div>
+          <div class="filter-bar" role="group" aria-label="Filter projects by category">
+            <button type="button" class="filter-btn is-active" data-filter="all">All</button>
+            <button type="button" class="filter-btn" data-filter="iot">IoT &amp; Cloud</button>
+            <button type="button" class="filter-btn" data-filter="embedded">Embedded / ESP-IDF</button>
+            <button type="button" class="filter-btn" data-filter="ai">AI &amp; Vision</button>
+          </div>
+        </div>
+
+        <div class="projects-grid">
+
+          <!-- Project 1: SAIOT -->
+          <article class="project-card project-card--featured reveal" data-categories="iot embedded">
+            <div class="project-card__media project-card__media--browser">
+              <div class="browser-chrome" aria-hidden="true">
+                <span></span><span></span><span></span>
+                <div class="browser-chrome__url">dev.saiot2.ect.ufrn.br/login</div>
+              </div>
+              <button type="button" class="media-zoom" data-lightbox="./images/saiot_proj.png" data-caption="SAIOT — Cloud IoT Platform &amp; Device Ecosystem (UFRN)" aria-label="Enlarge SAIOT project screenshot">
+                <img src="./images/saiot_proj.png" alt="SAIOT cloud IoT platform login and MQTT interface" loading="lazy" />
+                <span class="media-zoom__hint">Click to inspect</span>
+              </button>
+            </div>
+
+            <div class="project-card__content">
+              <div class="project-card__meta">
+                <span class="badge badge--accent">UFRN Research &middot; 2021–2024</span>
+                <span class="badge">Full-Stack IoT</span>
+              </div>
+
+              <h3 class="project-card__title">SAIOT — Cloud Platform &amp; Smart Devices</h3>
+
+              <p class="project-card__desc">
+                A scientific and technological R&amp;D platform at UFRN enabling real-time communication between cloud services and heterogeneous physical IoT devices across campus and research environments.
               </p>
-              <b>Notable Contributions:</b>
-              <ul class="work__list">
-                <li>Creation of a Device Creation Library</li>
-                <li>Webpage and Database Maintenance</li>
-                <li>Creation of a Diversity Devices</li>
-              </ul>
 
-              <b>Tecnologies Applied:</b>
-              <ul class="work__list">
-                <li>C/C++/Arduino</li>
-                <li>Javascript/Node/React</li>
+              <div class="project-card__contributions">
+                <h4 class="mini-label">Key Contributions</h4>
+                <ul class="check-list">
+                  <li>Architected a reusable <strong>Device Creation Library</strong> to standardize firmware provisioning and telemetry.</li>
+                  <li>Maintained the full-stack web platform, MQTT messaging pipeline, and MySQL/Redis databases.</li>
+                  <li>Designed and integrated a diverse fleet of custom IoT hardware nodes.</li>
+                </ul>
+              </div>
+
+              <ul class="tag-list" aria-label="Technologies applied">
+                <li>C / C++</li>
+                <li>Arduino</li>
+                <li>Node.js</li>
+                <li>React</li>
                 <li>Docker</li>
-                <li>MySQL/Redis</li>
+                <li>MySQL</li>
+                <li>Redis</li>
                 <li>MQTT</li>
-                <li>HTML/WebSockets</li>
+                <li>WebSockets</li>
               </ul>
 
-              <div class="work__links">
-                <a href="https://dev.saiot2.ect.ufrn.br/login" target="_blank" class="link__text">
-                  Visit Site <span>&rarr;</span>
+              <div class="project-card__actions">
+                <a href="https://dev.saiot2.ect.ufrn.br/login" target="_blank" rel="noopener" class="btn btn--primary btn--sm">
+                  <span>Visit Platform</span>
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                    <polyline points="15 3 21 3 21 9"/>
+                    <line x1="10" y1="14" x2="21" y2="3"/>
+                  </svg>
                 </a>
               </div>
             </div>
-            <div class="work__image-box">
-              <img src="./images/saiot_proj.png" class="work__image" alt="Project Saiot" />
+          </article>
+
+          <!-- Project 2: IoT Reflow Oven -->
+          <article class="project-card reveal" data-categories="embedded iot">
+            <div class="project-card__media project-card__media--photo">
+              <button type="button" class="media-zoom" data-lightbox="./images/reflow_proj.jpeg" data-caption="IoT Reflow Oven — Custom Embedded Controller &amp; Thermocouple Hardware" aria-label="Enlarge IoT Reflow Oven hardware photo">
+                <img src="./images/reflow_proj.jpeg" alt="Custom soldered perfboard and microcontroller wiring for the IoT Reflow Oven controller" loading="lazy" />
+                <span class="media-zoom__hint">Click to inspect</span>
+              </button>
             </div>
-          </div>
-          
-          <div class="work__box">
-            <div class="work__text">
-              <h3>Embedded - Reflow Oven with IoT Capabilities</h3>
-              <p>
-                This is a personal project that consists of the development of a new control embedded system to be applied to any old eletric oven.
+
+            <div class="project-card__content">
+              <div class="project-card__meta">
+                <span class="badge badge--accent">Embedded Firmware</span>
+                <span class="badge">Hardware Retrofit</span>
+              </div>
+
+              <h3 class="project-card__title">IoT Reflow Oven Controller</h3>
+
+              <p class="project-card__desc">
+                A custom embedded control system designed to retrofit any standard electric oven into a precision, IoT-connected SMD reflow oven — complete with real-time thermal monitoring and browser control over WebSockets.
               </p>
-              <b>Tecnologies Applied:</b>
-              <ul class="work__list">
+
+              <ul class="tag-list" aria-label="Technologies applied">
                 <li>C</li>
-                <li>esp-idf</li>
-                <li>python</li>
-                <li>HTML/WebSockets</li>
+                <li>ESP-IDF</li>
+                <li>Python</li>
+                <li>HTML</li>
+                <li>WebSockets</li>
               </ul>
 
-              <div class="work__links">
-                <a href="https://github.com/Ewertonlopes/IotOven" target="_blank" class="link__text">
-                  Visit Site <span>&rarr;</span>
+              <div class="project-card__actions">
+                <a href="https://github.com/Ellops/iotoven" target="_blank" rel="noopener" class="btn btn--secondary btn--sm">
+                  <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.98 10.98 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14v3.18c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
+                  </svg>
+                  <span>Source Code</span>
                 </a>
-                <a href="https://github.com/Ewertonlopes/IotOven" title="View Source Code" target="_blank">
-                  <img src="./images/github.svg" class="work__code" alt="GitHub">
+                <a href="#lab" class="btn btn--ghost btn--sm" data-launch-lab="reflow">
+                  <span>Run PID Sim &rarr;</span>
                 </a>
               </div>
             </div>
-            <div class="work__image-box">
-              <img src="./images/reflow_proj.jpeg" class="work__image" alt="Project Oven" />
-            </div>
-          </div>
+          </article>
 
-          <div class="work__box">
-            <div class="work__text">
-              <h3>Embedded - ESP CAM with Cloud Computing Face Recognition</h3>
-              <p>
-                This is another personal project that uses cloud computing to do facial recognition at very low cost.
+          <!-- Project 3: ESP32-CAM Face Recognition -->
+          <article class="project-card reveal" data-categories="embedded ai iot">
+            <div class="project-card__media project-card__media--hardware">
+              <button type="button" class="media-zoom" data-lightbox="./images/esp32_cam.png" data-caption="ESP32-CAM Edge Node — Cloud Facial Recognition &amp; Visual Attendance Tracker" aria-label="Enlarge ESP32-CAM hardware image">
+                <img src="./images/esp32_cam.png" alt="ESP32-CAM microcontroller module with onboard camera" loading="lazy" />
+                <span class="media-zoom__hint">Click to inspect</span>
+              </button>
+            </div>
+
+            <div class="project-card__content">
+              <div class="project-card__meta">
+                <span class="badge badge--accent">Edge-to-Cloud AI</span>
+                <span class="badge">Computer Vision</span>
+              </div>
+
+              <h3 class="project-card__title">ESP32-CAM Cloud Face Recognition</h3>
+
+              <p class="project-card__desc">
+                An ultra-low-cost visual attendance tracking system that streams frames from an ESP32-CAM microcontroller to a cloud-based Python facial recognition pipeline with live WebSocket updates.
               </p>
-              <b>Tecnologies Applied:</b>
-              <ul class="work__list">
+
+              <ul class="tag-list" aria-label="Technologies applied">
                 <li>C</li>
-                <li>esp-idf</li>
-                <li>python</li>
-                <li>HTML/WebSockets</li>
+                <li>ESP-IDF</li>
+                <li>Python</li>
+                <li>HTML</li>
+                <li>WebSockets</li>
               </ul>
 
-              <div class="work__links">
-                <a href="https://github.com/Ewertonlopes/VisualAttendanceTracker" target="_blank" class="link__text">
-                  Visit Site <span>&rarr;</span>
-                </a>
-                <a href="https://github.com/Ewertonlopes/VisualAttendanceTracker" title="View Source Code" target="_blank">
-                  <img src="./images/github.svg" class="work__code" alt="GitHub">
+              <div class="project-card__actions">
+                <a href="https://github.com/Ellops/VisualAttendanceTracker" target="_blank" rel="noopener" class="btn btn--secondary btn--sm">
+                  <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.98 10.98 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14v3.18c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
+                  </svg>
+                  <span>Source Code</span>
                 </a>
               </div>
             </div>
-            <div class="work__image-box">
-              <img src="./images/esp32_cam.png" class="work__image" alt="Project CAM" />
-            </div>
+          </article>
+
+        </div>
+
+        <!-- Additional Open-Source Hardware & Firmware Repositories from GitHub -->
+        <div class="oss-block reveal">
+          <div class="oss-block__head">
+            <h3 class="oss-block__title">More Open-Source Firmware &amp; Systems on GitHub</h3>
+            <a href="https://github.com/Ellops?tab=repositories" target="_blank" rel="noopener" class="oss-block__link">All 13 repositories &rarr;</a>
           </div>
 
+          <div class="oss-grid">
+            <article class="oss-card">
+              <div class="oss-card__top">
+                <span class="badge badge--accent">C &middot; ESP8266 RTOS</span>
+                <a href="#lab" class="oss-card__sim" data-launch-lab="iot">Live Demo &rarr;</a>
+              </div>
+              <h4><a href="https://github.com/Ellops/iotcurrent" target="_blank" rel="noopener">iotcurrent — Autonomous AC Current Monitor</a></h4>
+              <p>Battery-powered SCT-013 sensor node with SPIFFS store-and-forward, zero-heap MQTT batching, Light Sleep (~1.5 mA), OTA, and Docker Mosquitto/Telegraf/InfluxDB/Grafana backend.</p>
+            </article>
+
+            <article class="oss-card">
+              <div class="oss-card__top">
+                <span class="badge badge--accent">C &middot; RP2040 PIO</span>
+                <a href="#lab" class="oss-card__sim" data-launch-lab="github">Explore &rarr;</a>
+              </div>
+              <h4><a href="https://github.com/Ellops/SafePredict" target="_blank" rel="noopener">SafePredict — RP2040 Predictive Monitor</a></h4>
+              <p>Embedded motor condition monitoring on Raspberry Pi Pico (RP2040) combining MPU6050 vibration, DHT11 PIO, current sensing, SSD1306 OLED, and LWIP/mbedTLS networking.</p>
+            </article>
+
+            <article class="oss-card">
+              <div class="oss-card__top">
+                <span class="badge badge--accent">C &middot; PIO Assembly</span>
+                <a href="#lab" class="oss-card__sim" data-launch-lab="github">LED Matrix &rarr;</a>
+              </div>
+              <h4><a href="https://github.com/Ellops/BitDog_C" target="_blank" rel="noopener">BitDog_C — RP2040 Hardware Driver Suite</a></h4>
+              <p>Modular CMake/Pico-SDK driver collection for BitDogLab featuring a custom 800 kHz WS2812B 5&times;5 LED matrix PIO state machine and SSD1306 I2C display support.</p>
+            </article>
+
+            <article class="oss-card">
+              <div class="oss-card__top">
+                <span class="badge badge--accent">C &middot; ESP-IDF</span>
+                <a href="https://github.com/Ellops/iotweatherstation" target="_blank" rel="noopener" class="oss-card__sim">GitHub &rarr;</a>
+              </div>
+              <h4><a href="https://github.com/Ellops/iotweatherstation" target="_blank" rel="noopener">iotweatherstation — Open Telemetry Station</a></h4>
+              <p>Modular ESP8266 weather node with custom microsecond bit-banged DHT11 driver, UV &amp; GPS telemetry, MQTT client publishing, and sleep power management.</p>
+            </article>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ***** Clients ***** -->
+    <!-- ***** Interactive Engineering Lab ***** -->
+    <section class="section section--alt" id="lab">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-kicker">02 // INTERACTIVE ENGINEERING LAB</span>
+            <h2 class="section-title">Live Demonstrations &amp; Firmware Visualizations</h2>
+          </div>
+          <p class="section-lead">
+            Interactive browser simulations modeled directly on my real C, ESP-IDF, RP2040 PIO, and IoT backend repositories on GitHub.
+          </p>
+        </div>
 
-    <!-- <section class="client" id="clients">
-      <div class="row">
-        <h2>Clients</h2>
-        <div class="client__logos">
-          <img src="./images/Brasao_UFRN.PNG" class="client__logos" alt="Client 1" />
+        <div class="lab-shell reveal">
+          <div class="lab-tabs" role="tablist" aria-label="Interactive Engineering Demonstrations">
+            <button type="button" class="lab-tab is-active" role="tab" id="tab-reflow" aria-selected="true" aria-controls="panel-reflow" data-lab-tab="reflow">
+              <span class="lab-tab__num">01</span>
+              <span class="lab-tab__text">
+                <strong>PID Reflow Oven</strong>
+                <small>Ellops/iotoven &middot; dpid.c</small>
+              </span>
+            </button>
 
+            <button type="button" class="lab-tab" role="tab" id="tab-iot" aria-selected="false" aria-controls="panel-iot" data-lab-tab="iot">
+              <span class="lab-tab__num">02</span>
+              <span class="lab-tab__text">
+                <strong>Resilient MQTT + SPIFFS</strong>
+                <small>Ellops/iotcurrent &middot; data_store.c</small>
+              </span>
+            </button>
+
+            <button type="button" class="lab-tab" role="tab" id="tab-github" aria-selected="false" aria-controls="panel-github" data-lab-tab="github">
+              <span class="lab-tab__num">03</span>
+              <span class="lab-tab__text">
+                <strong>Stack Explorer &amp; RP2040 PIO</strong>
+                <small>Ellops/* &middot; BitDog_C Matrix</small>
+              </span>
+            </button>
+          </div>
+
+          <div class="lab-panels">
+            <div class="lab-panel is-active" role="tabpanel" id="panel-reflow" aria-labelledby="tab-reflow" data-lab-panel="reflow">
+              <div id="demo-reflow"></div>
+            </div>
+
+            <div class="lab-panel" role="tabpanel" id="panel-iot" aria-labelledby="tab-iot" data-lab-panel="iot" hidden>
+              <div id="demo-iot"></div>
+            </div>
+
+            <div class="lab-panel" role="tabpanel" id="panel-github" aria-labelledby="tab-github" data-lab-panel="github" hidden>
+              <div id="demo-github"></div>
+            </div>
+          </div>
         </div>
       </div>
-    </section> -->
+    </section>
+
+    <!-- ***** Experience & Education ***** -->
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-kicker">03 // BACKGROUND</span>
+            <h2 class="section-title">Experience &amp; Education</h2>
+          </div>
+          <div class="resume-pills">
+            <a href="./images/resume.pdf" class="btn btn--sm btn--ghost" download>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              <span>Resume (EN)</span>
+            </a>
+            <a href="./images/resume_port.pdf" class="btn btn--sm btn--ghost" download>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              <span>Currículo (PT)</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="timeline-grid">
+          <!-- Column 1: Research & Experience -->
+          <div class="timeline-col reveal">
+            <h3 class="timeline-col__title">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+              </svg>
+              <span>Research &amp; Engineering Experience</span>
+            </h3>
+
+            <div class="timeline">
+              <article class="timeline-item">
+                <span class="timeline-item__dot" aria-hidden="true"></span>
+                <div class="timeline-card">
+                  <div class="timeline-card__top">
+                    <span class="date-pill">2021 — 2024</span>
+                    <span class="org-label">UFRN &middot; Natal, Brazil</span>
+                  </div>
+                  <h4 class="timeline-card__role">IoT Research Developer — SAIOT Project</h4>
+                  <p class="timeline-card__summary">
+                    Core contributor in an applied Internet of Things research group delivering a production cloud-to-device platform for heterogeneous hardware nodes.
+                  </p>
+                  <ul class="check-list">
+                    <li>Developed a reusable C/C++ Device Creation Library to accelerate new sensor &amp; actuator onboarding.</li>
+                    <li>Built and deployed embedded devices communicating reliably via MQTT &amp; WebSockets.</li>
+                    <li>Maintained containerized backend services, web interfaces, and MySQL/Redis infrastructure.</li>
+                  </ul>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Column 2: Education -->
+          <div class="timeline-col reveal">
+            <h3 class="timeline-col__title">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+              </svg>
+              <span>Education &amp; Academic Honors</span>
+            </h3>
+
+            <div class="timeline">
+              <article class="timeline-item">
+                <span class="timeline-item__dot" aria-hidden="true"></span>
+                <div class="timeline-card">
+                  <div class="timeline-card__top">
+                    <span class="date-pill">UFRN</span>
+                    <span class="org-label">Federal University of Rio Grande do Norte</span>
+                  </div>
+                  <h4 class="timeline-card__role">B.Sc. in Mechatronic Engineering</h4>
+                  <p class="timeline-card__summary">
+                    Multidisciplinary engineering training bridging embedded microcontrollers, control systems, industrial communication protocols, and mechanical/electrical CAD.
+                  </p>
+                </div>
+              </article>
+
+              <article class="timeline-item">
+                <span class="timeline-item__dot timeline-item__dot--gold" aria-hidden="true"></span>
+                <div class="timeline-card">
+                  <div class="timeline-card__top">
+                    <span class="date-pill">2022</span>
+                    <span class="award-pill">
+                      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="8" r="7"/>
+                        <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>
+                      </svg>
+                      <span>Academic Merit — Top Graduate</span>
+                    </span>
+                  </div>
+                  <h4 class="timeline-card__role">B.Sc. in Science and Technology</h4>
+                  <p class="timeline-card__summary">
+                    Awarded Academic Merit for graduating at the top of the period at UFRN, with emphasis in Mechatronic Engineering.
+                  </p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ***** Technical Skills ***** -->
+    <section class="section section--alt" id="skills">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-kicker">04 // CAPABILITIES</span>
+            <h2 class="section-title">Technical Toolkit</h2>
+          </div>
+          <p class="section-lead">
+            From bare-metal register-level firmware and PCB prototyping to containerized cloud backends.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-card reveal">
+            <div class="skill-card__head">
+              <span class="skill-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="4" width="16" height="16" rx="2"/>
+                  <rect x="9" y="9" width="6" height="6"/>
+                  <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/>
+                </svg>
+              </span>
+              <h3>Embedded &amp; Low-Level</h3>
+            </div>
+            <p class="skill-card__sub">Firmware architecture, real-time control, and hardware bring-up.</p>
+            <ul class="tag-list">
+              <li>C</li>
+              <li>C++</li>
+              <li>Assembly</li>
+              <li>ESP-IDF</li>
+              <li>ESP32 / ESP8266</li>
+              <li>RP2040 / PIO</li>
+              <li>STM32</li>
+              <li>ATmega / Arduino</li>
+              <li>MicroPython</li>
+              <li>Linux Kernel &amp; Drivers</li>
+            </ul>
+          </div>
+
+          <div class="skill-card reveal">
+            <div class="skill-card__head">
+              <span class="skill-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="2"/>
+                  <path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/>
+                </svg>
+              </span>
+              <h3>IoT &amp; Protocols</h3>
+            </div>
+            <p class="skill-card__sub">Reliable device telemetry, industrial networking, and real-time links.</p>
+            <ul class="tag-list">
+              <li>MQTT</li>
+              <li>TCP/IP</li>
+              <li>Modbus</li>
+              <li>WebSockets</li>
+              <li>Device Provisioning</li>
+              <li>AIoT Systems</li>
+            </ul>
+          </div>
+
+          <div class="skill-card reveal">
+            <div class="skill-card__head">
+              <span class="skill-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"/>
+                  <polyline points="8 6 2 12 8 18"/>
+                </svg>
+              </span>
+              <h3>Software, AI &amp; Infrastructure</h3>
+            </div>
+            <p class="skill-card__sub">Data processing pipelines, backend APIs, and reproducible environments.</p>
+            <ul class="tag-list">
+              <li>Python (AI &amp; Data)</li>
+              <li>JavaScript</li>
+              <li>Node.js</li>
+              <li>React</li>
+              <li>Docker &amp; VMs</li>
+              <li>InfluxDB &amp; Grafana</li>
+              <li>MySQL</li>
+              <li>Redis</li>
+              <li>Linux &amp; Windows</li>
+              <li>Git</li>
+            </ul>
+          </div>
+
+          <div class="skill-card reveal">
+            <div class="skill-card__head">
+              <span class="skill-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/>
+                  <line x1="2" y1="12" x2="22" y2="12"/>
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                </svg>
+              </span>
+              <h3>Engineering CAD &amp; Languages</h3>
+            </div>
+            <p class="skill-card__sub">Cross-disciplinary design tools and multilingual collaboration.</p>
+            <ul class="tag-list">
+              <li>Mechanical CAD</li>
+              <li>Electrical CAD</li>
+              <li>Portuguese (Native)</li>
+              <li>English (Advanced)</li>
+              <li>Spanish (Basic)</li>
+              <li>German (Basic)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- ***** About ***** -->
-
-    <section class="about" id="about">
-      <div class="row">
-        <h2>About Me</h2>
-        <div class="about__content">
-          <div class="about__text">
-            <!-- Replace the below paragraph with info about yourself -->
-            <p>
-              I'm a simple engineer and developer that loves low level programing and embedded technology. Always looking for a new challenge and a learning experience.
-            </p>
-            <!-- Provide a link to your resume -->
-            <a href="./images/resume.pdf" class="btn" download>Download Resume</a>
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="about-photo-wrap reveal">
+          <div class="photo-frame">
+            <img src="./images/me.jpeg" alt="Ewerton Vasconcelos Lopes standing in front of an arch bridge" class="about-photo" loading="lazy" />
+            <div class="photo-frame__caption">
+              <span class="mono-dim">NATAL, RN &middot; BRAZIL</span>
+              <span class="ufrn-tag">UFRN</span>
+            </div>
           </div>
+        </div>
 
-          <div class="about__photo-container">
-            <!-- Add a nice photo of yourself -->
-            <img class="about__photo" src="./images/me.jpeg" alt="" />
+        <div class="about-content reveal">
+          <span class="section-kicker">05 // ABOUT ME</span>
+          <h2 class="section-title">Curious builder, grounded in hardware fundamentals.</h2>
+
+          <p class="about-lead">
+            I'm an engineer and developer who genuinely loves low-level programming, microcontrollers, and bringing physical hardware to life through clean software.
+          </p>
+          <p class="about-body">
+            Whether writing bare-metal C on an ESP32, debugging a communication bus, containerizing an MQTT backend in Docker, or connecting edge cameras to Python AI pipelines, I thrive on tough technical problems and continuous learning. Outside of lab work, I value clear communication, discipline, and building practical solutions that hold up in the real world.
+          </p>
+
+          <div class="about-actions">
+            <a href="./images/resume.pdf" class="btn btn--primary" download>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              <span>Download Resume (EN)</span>
+            </a>
+            <a href="./images/resume_port.pdf" class="btn btn--secondary" download>
+              <span>Currículo (PT)</span>
+            </a>
           </div>
         </div>
       </div>
     </section>
+
+    <!-- ***** Contact ***** -->
+    <section class="section section--alt" id="contact">
+      <div class="container">
+        <div class="contact-card reveal">
+          <div class="contact-card__content">
+            <span class="section-kicker">06 // CONTACT</span>
+            <h2 class="section-title">Let's build something reliable together.</h2>
+            <p class="contact-card__text">
+              Open to engineering opportunities, embedded systems &amp; IoT collaborations, and challenging technical projects. Reach out directly by email or explore my code on GitHub.
+            </p>
+          </div>
+
+          <div class="contact-card__actions">
+            <div class="email-group">
+              <a href="mailto:ewerton.va.lopes@gmail.com" class="btn btn--primary">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                  <polyline points="22,6 12,13 2,6"/>
+                </svg>
+                <span>ewerton.va.lopes@gmail.com</span>
+              </a>
+              <button type="button" class="btn btn--secondary" id="copy-email" data-email="ewerton.va.lopes@gmail.com">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+                <span id="copy-email-label">Copy Email</span>
+              </button>
+            </div>
+            <span class="sr-only" id="copy-status" role="status" aria-live="polite"></span>
+
+            <div class="contact-links">
+              <a href="https://github.com/Ellops" target="_blank" rel="noopener" class="contact-pill">
+                <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.98 10.98 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14v3.18c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
+                </svg>
+                <span>github.com/Ellops</span>
+              </a>
+              <span class="contact-pill contact-pill--static">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+                <span>Natal, RN — Brazil</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
-  <!-- ***** Contact ***** -->
-
-  <section class="contact" id="contact">
-    <div class="row">
-      <h2>Get in Touch</h2>
-      <div class="contact__info">
-        <p>
-         For any work proposition please refer to the email bellow.
-        </p>
-        <!-- Replace the email with yours -->
-        <a href="mailto:ewerton.va.lopes@gmail.com" class="btn">ewerton.va.lopes@gmail.com</a>
-      </div>
-    </div>
-  </section>
-
   <!-- ***** Footer ***** -->
-
-  <footer role="contentinfo" class="footer">
-    <div class="row">
-      <!-- Update the links to point to your accounts -->
-      <ul class="footer__social-links">
-        <li class="footer__social-link-item">
-          <a href="https://github.com/Ewertonlopes/" title="Link to Github Profile">
-            <img src="./images/github.svg" class="footer__social-image" alt="Github">
-          </a>
-        </li>
-<!-- 
-        <li class="footer__social-link-item">
-          <a href=https://www.linkedin.com/">
-            <img src="./images/linkedin.svg" title="Link to Linkedin Profile" class="footer__social-image" alt="Linkedin">
-          </a>
-        </li> -->
-      </ul>
-
-      <!-- If you give me some credit by keeping the below paragraph, will be huge for me 😊 Thanks. -->
-      <p>
-        &copy; 2020 - Template designed & developed by <a href="https://nisar.dev" class="link">Nisar</a>.
+  <footer class="footer" role="contentinfo">
+    <div class="container footer__inner">
+      <p class="footer__copy">
+        &copy; <span id="year">2026</span> Ewerton Vasconcelos Lopes. All rights reserved.
       </p>
-      <div class="footer__github-buttons">
-        <iframe
-          src="https://ghbtns.com/github-btn.html?user=nisarhassan12&repo=portfolio-template&type=watch&count=true"
-          frameborder="0" scrolling="0" width="170" height="20" title="Watch Portfolio Template on GitHub">
-        </iframe>
+      <div class="footer__links">
+        <a href="https://github.com/Ellops" target="_blank" rel="noopener">GitHub</a>
+        <a href="./images/resume.pdf" target="_blank" rel="noopener">Resume (EN)</a>
+        <a href="./images/resume_port.pdf" target="_blank" rel="noopener">Currículo (PT)</a>
+        <a href="#top">Back to top &uarr;</a>
       </div>
     </div>
   </footer>
 
-  <a href="#top" class="back-to-top" title="Back to Top">
-    <img src="./images/arrow-up.svg" alt="Back to Top" class="back-to-top__image"/>
+  <!-- ***** Back to Top Floating Button ***** -->
+  <a href="#top" class="back-to-top" id="back-to-top" aria-label="Back to top" title="Back to top">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <line x1="12" y1="19" x2="12" y2="5"/>
+      <polyline points="5 12 12 5 19 12"/>
+    </svg>
   </a>
+
+  <!-- ***** Image Lightbox Modal ***** -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" hidden>
+    <div class="lightbox__backdrop" data-close-lightbox></div>
+    <div class="lightbox__dialog">
+      <button type="button" class="lightbox__close" data-close-lightbox aria-label="Close image preview">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+      <img src="" alt="" id="lightbox-img" class="lightbox__img" />
+      <p id="lightbox-caption" class="lightbox__caption"></p>
+    </div>
+  </div>
+
+  <script src="./demos/reflow-sim.js"></script>
+  <script src="./demos/iot-telemetry.js"></script>
+  <script src="./demos/github-viz.js"></script>
   <script src="./index.js"></script>
 </body>
 

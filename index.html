@@ -9,7 +9,7 @@
   <title>Ewerton Vasconcelos Lopes — Embedded Systems, IoT &amp; Mechatronics Engineer</title>
 
   <meta name="description" content="Portfolio of Ewerton Vasconcelos Lopes — Mechatronics Engineer specializing in Embedded Systems, IoT architectures, low-level firmware, and applied AI." />
-  <meta name="keywords" content="Ewerton Vasconcelos Lopes, Embedded Systems Engineer, Mechatronics, IoT, AIoT, C, C++, Assembly, Python, MicroPython, Linux Kernel, Drivers, ESP32, ESP-IDF, ESP8266, STM32, ATmega, Arduino, Node.js, React, Docker, MQTT" />
+  <meta name="keywords" content="Ewerton Vasconcelos Lopes, Embedded Systems Engineer, Mechatronics, IoT, AIoT, C, C++, Rust, Embedded Rust, Embassy, Loco.rs, Tokio, Axum, Assembly, Python, MicroPython, Linux Kernel, Drivers, ESP32, ESP32-C3, ESP-IDF, ESP8266, STM32, RP2040, ATmega, Arduino, Node.js, React, Docker, MQTT" />
 
   <!-- Open Graph -->
   <meta property="og:title" content="Ewerton Vasconcelos Lopes — Embedded Systems &amp; IoT Engineer" />
@@ -154,7 +154,7 @@
               </div>
               <div>
                 <h2 class="spec-row__title">Firmware &amp; Microcontrollers</h2>
-                <p class="spec-row__desc">C, C++, Assembly, ESP-IDF (ESP32/8266), STM32, ATmega &amp; Linux drivers</p>
+                <p class="spec-row__desc">C, C++, Rust (no_std / Embassy), Assembly, ESP-IDF (ESP32/8266), RP2040 &amp; STM32</p>
               </div>
             </div>
 
@@ -169,7 +169,7 @@
               </div>
               <div>
                 <h2 class="spec-row__title">Connected IoT &amp; Protocols</h2>
-                <p class="spec-row__desc">MQTT, TCP/IP, Modbus, WebSockets &amp; reusable device SDKs</p>
+                <p class="spec-row__desc">Custom Binary TCP (TGW1 + CRC-16), MQTT, Modbus, WebSockets &amp; device SDKs</p>
               </div>
             </div>
 
@@ -184,7 +184,7 @@
               </div>
               <div>
                 <h2 class="spec-row__title">Cloud, AI &amp; Backend</h2>
-                <p class="spec-row__desc">Python (Data &amp; AI), Node.js, React, Docker, MySQL &amp; Redis</p>
+                <p class="spec-row__desc">Rust (Loco.rs, Axum, Tokio), Python (AI), Node.js, React, Docker &amp; SQL</p>
               </div>
             </div>
 
@@ -370,13 +370,83 @@
             </div>
           </article>
 
+          <!-- Project 4: Rust TGW1 Edge-to-Cloud Telemetry System -->
+          <article class="project-card project-card--featured reveal" data-categories="embedded iot">
+            <div class="project-card__media project-card__media--terminal">
+              <div class="browser-chrome" aria-hidden="true">
+                <span></span><span></span><span></span>
+                <div class="browser-chrome__url">esp32c3 (no_std) &rarr; tcp://:9000 (TGW1 + CRC-16) &rarr; loco.rs</div>
+              </div>
+              <div class="terminal-preview" aria-label="TGW1 Binary Wire Protocol and Rust Node-to-Gateway Pipeline">
+                <div class="terminal-preview__row">
+                  <span class="terminal-badge">ESP32-C3 · #![no_std]</span>
+                  <span class="terminal-badge terminal-badge--gold">41B Binary Frame</span>
+                </div>
+                <pre class="terminal-preview__code"><code>[TGW1] 54 47 | 01 01 | 32 00 00 01 | seq=1 | 42.5C 3.25A 0.35g | CRC 1CB2
+  |--&gt; esp-hal + Embassy + esp-radio (DHCPv4) --&gt; TcpSocket :9000
+  &lt;--  Loco.rs FrameCodec + SeaORM SQLite + AlertEvaluator -&gt; ACK(Ok)</code></pre>
+                <div class="terminal-preview__stats">
+                  <div><strong>~75%</strong><span>Smaller vs JSON</span></div>
+                  <div><strong>0 B</strong><span>Framing Heap Alloc</span></div>
+                  <div><strong>35+10</strong><span>CI Verified Tests</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-card__content">
+              <div class="project-card__meta">
+                <span class="badge badge--accent">End-to-End Rust &middot; 2026</span>
+                <span class="badge">Embedded &amp; Backend</span>
+              </div>
+
+              <h3 class="project-card__title">TGW1 — ESP32-C3 Rust Node &amp; Loco.rs Telemetry Gateway</h3>
+
+              <p class="project-card__desc">
+                A cohesive end-to-end Rust IoT telemetry stack connecting a bare-metal <code>#![no_std]</code> ESP32-C3 Embassy firmware node to an async Loco.rs + Tokio binary gateway over a custom CRC-16/CCITT-FALSE wire protocol.
+              </p>
+
+              <div class="project-card__contributions">
+                <h4 class="mini-label">Architecture Highlights</h4>
+                <ul class="check-list">
+                  <li><strong>Shared <code>tgw1-wire</code> Codec:</strong> Zero-dependency, <code>#![forbid(unsafe_code)]</code> big-endian encoder &amp; noise-resync <code>StreamFramer</code> shared across bare metal and host.</li>
+                  <li><strong>ESP32-C3 Firmware:</strong> Async <code>esp-hal</code> + <code>esp-rtos</code> (Embassy) + <code>esp-radio</code> Wi-Fi + <code>embassy-net</code> TCP client with GPIO8 ACK feedback &amp; Wokwi config.</li>
+                  <li><strong>Loco.rs Fleet Backend:</strong> Tokio TCP listener (<code>:9000</code>), JWT-secured Axum REST API (<code>:5150</code>), SeaORM SQLite storage, and background <code>AlertEvaluator</code> worker.</li>
+                </ul>
+              </div>
+
+              <ul class="tag-list" aria-label="Technologies applied">
+                <li>Rust</li>
+                <li>Embedded Rust (no_std)</li>
+                <li>ESP32-C3</li>
+                <li>Embassy</li>
+                <li>Loco.rs</li>
+                <li>Tokio</li>
+                <li>Axum</li>
+                <li>SeaORM</li>
+                <li>CRC-16</li>
+              </ul>
+
+              <div class="project-card__actions">
+                <a href="https://github.com/Ellops/telemetry-gateway" target="_blank" rel="noopener" class="btn btn--primary btn--sm">
+                  <span>Gateway Repo</span>
+                </a>
+                <a href="https://github.com/Ellops/telemetry-node-esp32" target="_blank" rel="noopener" class="btn btn--secondary btn--sm">
+                  <span>ESP32-C3 Node Repo</span>
+                </a>
+                <a href="#lab" class="btn btn--ghost btn--sm" data-launch-lab="tgw1">
+                  <span>Run TGW1 Lab &rarr;</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
         </div>
 
         <!-- Additional Open-Source Hardware & Firmware Repositories from GitHub -->
         <div class="oss-block reveal">
           <div class="oss-block__head">
             <h3 class="oss-block__title">More Open-Source Firmware &amp; Systems on GitHub</h3>
-            <a href="https://github.com/Ellops?tab=repositories" target="_blank" rel="noopener" class="oss-block__link">All 13 repositories &rarr;</a>
+            <a href="https://github.com/Ellops?tab=repositories" target="_blank" rel="noopener" class="oss-block__link">All 15 repositories &rarr;</a>
           </div>
 
           <div class="oss-grid">
@@ -429,7 +499,7 @@
             <h2 class="section-title">Live Demonstrations &amp; Firmware Visualizations</h2>
           </div>
           <p class="section-lead">
-            Interactive browser simulations modeled directly on my real C, ESP-IDF, RP2040 PIO, and IoT backend repositories on GitHub.
+            Interactive browser simulations modeled directly on my real C, Rust, ESP-IDF, RP2040 PIO, and IoT backend repositories on GitHub.
           </p>
         </div>
 
@@ -458,6 +528,14 @@
                 <small>Ellops/* &middot; BitDog_C Matrix</small>
               </span>
             </button>
+
+            <button type="button" class="lab-tab" role="tab" id="tab-tgw1" aria-selected="false" aria-controls="panel-tgw1" data-lab-tab="tgw1">
+              <span class="lab-tab__num">04</span>
+              <span class="lab-tab__text">
+                <strong>Rust Binary Gateway</strong>
+                <small>TGW1 &middot; ESP32-C3 + Loco.rs</small>
+              </span>
+            </button>
           </div>
 
           <div class="lab-panels">
@@ -471,6 +549,10 @@
 
             <div class="lab-panel" role="tabpanel" id="panel-github" aria-labelledby="tab-github" data-lab-panel="github" hidden>
               <div id="demo-github"></div>
+            </div>
+
+            <div class="lab-panel" role="tabpanel" id="panel-tgw1" aria-labelledby="tab-tgw1" data-lab-panel="tgw1" hidden>
+              <div id="demo-tgw1"></div>
             </div>
           </div>
         </div>
@@ -617,9 +699,11 @@
             <ul class="tag-list">
               <li>C</li>
               <li>C++</li>
+              <li>Rust</li>
+              <li>Embedded Rust (no_std / Embassy)</li>
               <li>Assembly</li>
               <li>ESP-IDF</li>
-              <li>ESP32 / ESP8266</li>
+              <li>ESP32 / ESP32-C3 / ESP8266</li>
               <li>RP2040 / PIO</li>
               <li>STM32</li>
               <li>ATmega / Arduino</li>
@@ -640,6 +724,7 @@
             </div>
             <p class="skill-card__sub">Reliable device telemetry, industrial networking, and real-time links.</p>
             <ul class="tag-list">
+              <li>Binary Protocols (CRC-16)</li>
               <li>MQTT</li>
               <li>TCP/IP</li>
               <li>Modbus</li>
@@ -661,13 +746,14 @@
             </div>
             <p class="skill-card__sub">Data processing pipelines, backend APIs, and reproducible environments.</p>
             <ul class="tag-list">
+              <li>Loco.rs / Axum / Tokio</li>
               <li>Python (AI &amp; Data)</li>
               <li>JavaScript</li>
               <li>Node.js</li>
               <li>React</li>
               <li>Docker &amp; VMs</li>
               <li>InfluxDB &amp; Grafana</li>
-              <li>MySQL</li>
+              <li>MySQL / SQLite</li>
               <li>Redis</li>
               <li>Linux &amp; Windows</li>
               <li>Git</li>
@@ -834,6 +920,7 @@
   <script src="./demos/reflow-sim.js"></script>
   <script src="./demos/iot-telemetry.js"></script>
   <script src="./demos/github-viz.js"></script>
+  <script src="./demos/rust-tgw1.js"></script>
   <script src="./index.js"></script>
 </body>
 

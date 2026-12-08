@@ -269,6 +269,12 @@
         window.PortfolioDemos.mountGithubViz(target);
         mountedDemos.add(key);
       }
+    } else if (key === 'tgw1' && typeof window.PortfolioDemos.mountRustTgw1 === 'function') {
+      const target = document.getElementById('demo-tgw1');
+      if (target) {
+        window.PortfolioDemos.mountRustTgw1(target);
+        mountedDemos.add(key);
+      }
     }
   };
 
@@ -294,10 +300,10 @@
       tab.addEventListener('click', () => activateLabTab(tab.dataset.labTab));
     });
 
-    // Mount the default active tab (or URL ?lab=reflow|iot|github)
+    // Mount the default active tab (or URL ?lab=reflow|iot|github|tgw1)
     const params = new URLSearchParams(window.location.search);
     const initialLab = params.get('lab');
-    activateLabTab(['reflow', 'iot', 'github'].includes(initialLab) ? initialLab : 'reflow');
+    activateLabTab(['reflow', 'iot', 'github', 'tgw1'].includes(initialLab) ? initialLab : 'reflow');
 
     // Deep-link buttons on project cards that jump straight to a specific lab demo
     document.querySelectorAll('[data-launch-lab]').forEach((link) => {

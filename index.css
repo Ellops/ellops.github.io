@@ -802,6 +802,85 @@ body:not(.user-is-tabbing) :focus {
   transition: transform 0.45s var(--ease);
 }
 
+/* Terminal / Wire Protocol showcase for Rust TGW1 project */
+.project-card__media--terminal {
+  background: var(--bg-alt);
+  display: flex;
+  flex-direction: column;
+}
+
+.terminal-preview {
+  flex: 1;
+  padding: 1.25rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.terminal-preview__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.terminal-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+}
+
+.terminal-badge--gold {
+  color: var(--gold);
+  background: var(--gold-soft);
+  border-color: var(--gold-border);
+}
+
+.terminal-preview__code {
+  margin: 0;
+  padding: 0.9rem 1rem;
+  border-radius: 10px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.55;
+  color: var(--text-primary);
+  overflow-x: auto;
+}
+
+.terminal-preview__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.terminal-preview__stats div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.terminal-preview__stats strong {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  color: var(--accent);
+}
+
+.terminal-preview__stats span {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
 /* Studio hardware showcase for transparent ESP32-CAM PNG */
 .project-card__media--hardware {
   background-color: #0b1118;
@@ -1066,7 +1145,7 @@ body:not(.user-is-tabbing) :focus {
 
 .lab-tabs {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   background: var(--bg-alt);
   border-bottom: 1px solid var(--border);
 }
@@ -1660,12 +1739,15 @@ body:not(.user-is-tabbing) :focus {
   }
 
   .lab-tabs {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .lab-tab {
-    border-right: none;
     border-bottom: 1px solid var(--border);
+  }
+
+  .lab-tab:nth-child(2n) {
+    border-right: none;
   }
 
   .lab-tab.is-active {
@@ -1685,8 +1767,13 @@ body:not(.user-is-tabbing) :focus {
 @media (max-width: 760px) {
   .projects-grid,
   .skills-grid,
-  .oss-grid {
+  .oss-grid,
+  .lab-tabs {
     grid-template-columns: 1fr;
+  }
+
+  .lab-tab {
+    border-right: none;
   }
 
   .lab-panels {

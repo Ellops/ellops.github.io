@@ -18,11 +18,24 @@
       id: 'cloud',
       code: 'L4',
       name: 'Cloud, Docker & Web3',
-      shortTag: 'Docker · InfluxDB · React · Solidity',
-      signal: 'MQTT / JSON / JSON-RPC',
+      shortTag: 'Rust · Loco.rs · Docker · InfluxDB · React · Solidity',
+      signal: 'TGW1 Binary · MQTT · HTTP/JWT',
       summary:
-        'Containerized time-series observability pipelines, campus-scale IoT cloud infrastructure, and decentralized Ethereum smart-contract energy metering.',
+        'Async Rust binary telemetry backends, containerized time-series observability pipelines, campus-scale IoT cloud infrastructure, and decentralized Ethereum energy metering.',
       repos: [
+        {
+          name: 'telemetry-gateway',
+          url: 'https://github.com/Ellops/telemetry-gateway',
+          role: 'Async Rust Binary IoT Backend',
+          langs: ['Rust', 'Loco.rs', 'SQLite'],
+          files: [
+            'src/data/protocol.rs',
+            'src/initializers/tcp_gateway.rs',
+            'src/workers/alert_evaluator.rs'
+          ],
+          detail:
+            'Loco.rs 1.4 + Axum 0.8 + SeaORM 2.0 backend with Tokio FrameCodec (:9000) decoding TGW1 CRC-16/CCITT-FALSE frames, JWT-secured fleet REST API (:5150), and AlertEvaluator worker.'
+        },
         {
           name: 'iotcurrent',
           url: 'https://github.com/Ellops/iotcurrent',
@@ -95,11 +108,20 @@
       id: 'connectivity',
       code: 'L2',
       name: 'Edge Connectivity & Resilience',
-      shortTag: 'SPIFFS FIFO · MQTT Drain · SoftAP Prov · TLS 1.2',
-      signal: 'TCP/IP · LwIP · mbedTLS · mDNS',
+      shortTag: 'TGW1 Binary · SPIFFS FIFO · MQTT Drain · SoftAP · TLS 1.2',
+      signal: 'TCP/IP · LwIP · embassy-net · mbedTLS',
       summary:
-        'Fault-tolerant store-and-forward flash buffering, atomic MQTT rollback, SoftAP device provisioning, multipart MJPEG streaming, and embedded TLS 1.2 on constrained MCUs.',
+        'Zero-alloc binary wire framing, fault-tolerant store-and-forward flash buffering, atomic MQTT rollback, SoftAP provisioning, MJPEG streaming, and embedded TLS 1.2.',
       repos: [
+        {
+          name: 'telemetry-node-esp32',
+          url: 'https://github.com/Ellops/telemetry-node-esp32',
+          role: 'Zero-Alloc TGW1 & Embassy TCP',
+          langs: ['Rust', 'no_std'],
+          files: ['crates/tgw1-wire/src/lib.rs', 'crates/node-sim/src/main.rs'],
+          detail:
+            'Zero-dependency #![no_std] TGW1 encoder/decoder + StreamFramer<N> resync decoder with compile-time CRC-16/CCITT-FALSE table, paired with embassy-net TcpSocket streaming & host node-sim.'
+        },
         {
           name: 'iotcurrent',
           url: 'https://github.com/Ellops/iotcurrent',
@@ -145,12 +167,21 @@
     {
       id: 'rtos',
       code: 'L1',
-      name: 'RTOS & Firmware (C / ESP-IDF)',
-      shortTag: 'FreeRTOS · Discrete PID · Light Sleep · SDKs',
-      signal: 'vTaskDelayUntil · ISR · DMA',
+      name: 'RTOS & Firmware (C / Rust)',
+      shortTag: 'Embassy no_std · FreeRTOS · Discrete PID · Light Sleep',
+      signal: 'Embassy Async · vTaskDelayUntil · ISR · DMA',
       summary:
-        'Deterministic FreeRTOS firmware in C for ESP32, ESP8266 RTOS SDK, and RP2040 — featuring filtered discrete PID loops, deadband power management, and modular component SDKs.',
+        'Deterministic FreeRTOS C firmware and bare-metal #![no_std] Embedded Rust (esp-hal + Embassy) for ESP32-C3, ESP32, ESP8266, and RP2040.',
       repos: [
+        {
+          name: 'telemetry-node-esp32',
+          url: 'https://github.com/Ellops/telemetry-node-esp32',
+          role: 'ESP32-C3 #![no_std] Embassy Node',
+          langs: ['Rust', 'esp-hal'],
+          files: ['firmware/src/bin/main.rs', 'firmware/src/config.rs', 'firmware/src/sensors.rs'],
+          detail:
+            'Bare-metal RISC-V ESP32-C3 node running esp-hal + esp-rtos (Embassy) + esp-radio Wi-Fi STA + GPIO8 ACK LED indicator, streaming 41B TGW1 frames with Wokwi simulation support.'
+        },
         {
           name: 'iotoven',
           url: 'https://github.com/Ellops/iotoven',

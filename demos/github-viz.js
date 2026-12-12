@@ -17,11 +17,11 @@
     {
       id: 'cloud',
       code: 'L4',
-      name: 'Cloud, Docker & Web3',
-      shortTag: 'Rust · Loco.rs · Docker · InfluxDB · React · Solidity',
-      signal: 'TGW1 Binary · MQTT · HTTP/JWT',
+      name: 'Cloud, Control & SDKs',
+      shortTag: 'Rust · Loco.rs · Tokio · Python asyncio · Docker · Solidity',
+      signal: 'TGW1/TGW2 Binary · HMAC/OTA · MQTT · HTTP/JWT',
       summary:
-        'Async Rust binary telemetry backends, containerized time-series observability pipelines, campus-scale IoT cloud infrastructure, and decentralized Ethereum energy metering.',
+        'Async Rust telemetry & control backends, typed Python asyncio SDKs, containerized time-series observability pipelines, campus-scale IoT cloud infrastructure, and Web3 energy metering.',
       repos: [
         {
           name: 'telemetry-gateway',
@@ -34,7 +34,25 @@
             'src/workers/alert_evaluator.rs'
           ],
           detail:
-            'Loco.rs 1.4 + Axum 0.8 + SeaORM 2.0 backend with Tokio FrameCodec (:9000) decoding TGW1 CRC-16/CCITT-FALSE frames, JWT-secured fleet REST API (:5150), and AlertEvaluator worker.'
+            'Loco.rs 1.4 + Axum 0.8 + SeaORM 2.0 backend with Tokio FrameCodec (:9000) decoding TGW1 v1 & TGW2 TLV frames, HMAC-SHA256 downlink dispatch, OTA codecs, JWT REST API (:5150), and AlertEvaluator worker.'
+        },
+        {
+          name: 'tgw-control-ota',
+          url: 'https://github.com/Ellops/tgw-control-ota',
+          role: 'Tokio Rules Hub & OTA Rollout',
+          langs: ['Rust', 'Tokio', 'MQTT'],
+          files: ['crates/tgw-hub/src/lib.rs', 'crates/tgw-ota-cli/src/main.rs'],
+          detail:
+            'Async Tokio node registry, deterministic automation RulesEngine, chunked Ed25519 OTA rollout orchestrator, Home Assistant MQTT Discovery JSON generator, and live TCP attack/rollback CLI simulator.'
+        },
+        {
+          name: 'tgw-py-sdk',
+          url: 'https://github.com/Ellops/tgw-py-sdk',
+          role: 'Typed Python Asyncio SDK & CLI',
+          langs: ['Python', 'asyncio', 'mypy'],
+          files: ['src/tgw_sdk/async_client.py', 'src/tgw_sdk/cli.py'],
+          detail:
+            'Zero-mandatory-dep Python 3.11+ mypy --strict SDK with multiplexed AsyncTgwClient (concurrent ACK futures + downlink handler), loopback AsyncTgwServer, and inspect/simulate/keygen/sign-ota CLI.'
         },
         {
           name: 'iotcurrent',
@@ -69,12 +87,34 @@
     {
       id: 'ai',
       code: 'L3',
-      name: 'AI, Vision & Data',
-      shortTag: 'OpenCV · HOG 128-D · Keras DNN · Plant ID',
-      signal: 'MJPEG / HTTP / ThingSpeak',
+      name: 'AI, Vision & Signal Analytics',
+      shortTag: 'Welford Z-Score · EWMA · Hypothesis · OpenCV · Keras DNN',
+      signal: 'Online DSP / Fuzzing / MJPEG / HTTP',
       summary:
-        'Edge-to-fog computer vision, thermal system identification with Ziegler-Nichols & Cohen-Coon auto-tuning, neural network modeling, and rolling-window anomaly filtering.',
+        'Zero-heap C++20 DSP & Welford anomaly filtering, online Python Welford/EWMA analytics with Hypothesis property fuzzing, edge-to-fog computer vision, and thermal ML control.',
       repos: [
+        {
+          name: 'tgw-rt-engine',
+          url: 'https://github.com/Ellops/tgw-rt-engine',
+          role: 'Zero-Heap C++20 DSP & Anomaly Filter',
+          langs: ['C++20', 'DSP', 'Welford'],
+          files: [
+            'include/tgw/dsp_filter.hpp',
+            'include/tgw/rt_pipeline.hpp',
+            'apps/tgw_bench.cpp'
+          ],
+          detail:
+            'Deterministic EMA smoothing, O(1) 16-sample sliding RMS vibration magnitude, and pre-update online Welford Z-score anomaly detection sustaining 3.40M frames/s in a 2-stage lock-free pipeline.'
+        },
+        {
+          name: 'tgw-py-sdk',
+          url: 'https://github.com/Ellops/tgw-py-sdk',
+          role: 'Welford/EWMA Analytics & Fuzzer',
+          langs: ['Python', 'Hypothesis', 'mypy'],
+          files: ['src/tgw_sdk/analytics.py', 'tests/test_hypothesis_fuzz.py'],
+          detail:
+            'Zero-dependency Welford streaming mean/variance/std, EWMA, and per-device channel z-score AnomalyDetector paired with Hypothesis property-based round-trip, bit-flip, and framing fuzz tests.'
+        },
         {
           name: 'VisualAttendanceTracker',
           url: 'https://github.com/Ellops/VisualAttendanceTracker',
@@ -107,20 +147,47 @@
     {
       id: 'connectivity',
       code: 'L2',
-      name: 'Edge Connectivity & Resilience',
-      shortTag: 'TGW1 Binary · SPIFFS FIFO · MQTT Drain · SoftAP · TLS 1.2',
+      name: 'Edge Connectivity & Security',
+      shortTag: 'TGW1/TGW2 · HMAC-SHA256 · Ed25519 · Kernel Bridge · SPIFFS',
       signal: 'TCP/IP · LwIP · embassy-net · mbedTLS',
       summary:
-        'Zero-alloc binary wire framing, fault-tolerant store-and-forward flash buffering, atomic MQTT rollback, SoftAP provisioning, MJPEG streaming, and embedded TLS 1.2.',
+        'Zero-alloc binary wire framing, HMAC-SHA256 anti-replay command guards, Ed25519 OTA signing, kernel-to-cloud bridges, store-and-forward flash buffering, and embedded TLS 1.2.',
       repos: [
+        {
+          name: 'tgw-control-ota',
+          url: 'https://github.com/Ellops/tgw-control-ota',
+          role: 'TGW2 Wire & HMAC-SHA256 Guard',
+          langs: ['Rust', 'no_std', 'Crypto'],
+          files: ['crates/tgw2-proto/src/lib.rs', 'crates/tgw2-proto/src/crypto.rs'],
+          detail:
+            'Pure-Rust #![no_std] forbid(unsafe_code) FIPS 180-4 SHA-256, RFC 2104 HMAC-SHA256, monotonic anti-replay CommandGuard, TlvList, OtaOffer/Chunk/Status codecs, and StreamFramer.'
+        },
+        {
+          name: 'tgw-py-sdk',
+          url: 'https://github.com/Ellops/tgw-py-sdk',
+          role: 'Python Wire Parity & Crypto Guard',
+          langs: ['Python', 'CRC-16', 'Ed25519'],
+          files: ['src/tgw_sdk/wire.py', 'src/tgw_sdk/security.py', 'src/tgw_sdk/crc16.py'],
+          detail:
+            'Byte-for-byte parity across all 9 TGW1/TGW2 frame types, resync StreamFramer, constant-time HMAC-SHA256 CommandGuard, and Ed25519 TGW-OTA-V1 manifest signing/verification.'
+        },
+        {
+          name: 'tgw-chardev',
+          url: 'https://github.com/Ellops/tgw-chardev',
+          role: 'Rust Kernel-to-Cloud TCP Bridge',
+          langs: ['Rust', 'TGW1', 'TCP'],
+          files: ['userspace/rust/tgw-bridge/src/main.rs', 'userspace/rust/tgw-bridge/src/lib.rs'],
+          detail:
+            'Bridges 40-byte fixed-point /dev/tgw_ring kernel ABI records into 41-byte TGW1 CRC-16 TCP frames for telemetry-gateway:9000, with --mock mode for cross-platform host testing.'
+        },
         {
           name: 'telemetry-node-esp32',
           url: 'https://github.com/Ellops/telemetry-node-esp32',
-          role: 'Zero-Alloc TGW1 & Embassy TCP',
+          role: 'Zero-Alloc TGW1/TGW2 & Embassy TCP',
           langs: ['Rust', 'no_std'],
           files: ['crates/tgw1-wire/src/lib.rs', 'crates/node-sim/src/main.rs'],
           detail:
-            'Zero-dependency #![no_std] TGW1 encoder/decoder + StreamFramer<N> resync decoder with compile-time CRC-16/CCITT-FALSE table, paired with embassy-net TcpSocket streaming & host node-sim.'
+            'Zero-dependency #![no_std] TGW1/TGW2 codec (v2 TLV channels, HMAC-SHA256 downlink, OTA frames) + StreamFramer<N> with compile-time CRC-16 table, embassy-net TcpSocket & host node-sim.'
         },
         {
           name: 'iotcurrent',
@@ -167,12 +234,34 @@
     {
       id: 'rtos',
       code: 'L1',
-      name: 'RTOS & Firmware (C / Rust)',
-      shortTag: 'Embassy no_std · FreeRTOS · Discrete PID · Light Sleep',
-      signal: 'Embassy Async · vTaskDelayUntil · ISR · DMA',
+      name: 'RTOS, Real-Time & OTA Firmware',
+      shortTag: 'Embassy no_std · Ed25519 A/B OTA · C++20 SPSC · FreeRTOS PID',
+      signal: 'Embassy Async · Lock-Free Atomics · vTaskDelayUntil',
       summary:
-        'Deterministic FreeRTOS C firmware and bare-metal #![no_std] Embedded Rust (esp-hal + Embassy) for ESP32-C3, ESP32, ESP8266, and RP2040.',
+        'Bare-metal #![no_std] Embedded Rust, Ed25519 A/B flash OTA with anti-rollback, lock-free C++20 SPSC pipelines, and deterministic FreeRTOS C firmware across ESP32-C3, ESP32, ESP8266, and RP2040.',
       repos: [
+        {
+          name: 'tgw-control-ota',
+          url: 'https://github.com/Ellops/tgw-control-ota',
+          role: '#![no_std] Ed25519 A/B Flash OTA',
+          langs: ['Rust', 'no_std', 'Ed25519'],
+          files: ['crates/tgw-ota-core/src/lib.rs'],
+          detail:
+            'forbid(unsafe_code) #![no_std] OTA engine with ed25519-dalek strict verification, hardware revision & monotonic anti-rollback guard, FlashStorage A/B swap, and automatic watchdog rollback.'
+        },
+        {
+          name: 'tgw-rt-engine',
+          url: 'https://github.com/Ellops/tgw-rt-engine',
+          role: 'Lock-Free SPSC & consteval TGW1',
+          langs: ['C++20', 'Atomics', 'CMake'],
+          files: [
+            'include/tgw/spsc_ring.hpp',
+            'include/tgw/wire_codec.hpp',
+            'include/tgw/crc16.hpp'
+          ],
+          detail:
+            '64B cache-line-aligned SpscRing (160M msg/s) + zero-alloc std::span/std::bit_cast TGW1 codec with consteval CRC-16 table, verified under GCC/Clang ASan/UBSan/TSan and MSVC CI.'
+        },
         {
           name: 'telemetry-node-esp32',
           url: 'https://github.com/Ellops/telemetry-node-esp32',
@@ -227,12 +316,26 @@
     {
       id: 'silicon',
       code: 'L0',
-      name: 'Silicon & PIO Drivers',
-      shortTag: 'RP2040 PIO · WS2812B · ST7735S · SSD1306 · VSPI',
-      signal: 'PIO ASM · SPI DMA · I2C 1MHz · LEDC PWM',
+      name: 'Silicon, Kernel & PIO Drivers',
+      shortTag: 'Linux kfifo · RP2040 PIO · WS2812B · ST7735S · VSPI',
+      signal: 'ioctl / sysfs · PIO ASM · SPI DMA · I2C 1MHz',
       summary:
-        'Bare-metal peripheral bring-up and deterministic hardware drivers: RP2040 PIO state machines, SPI TFT + JPEG/PNG decoders, I2C PMIC register control, and DMA thermocouple buses.',
+        'Linux kernel character drivers with fixed-point UAPI ABIs and bare-metal peripheral bring-up: RP2040 PIO state machines, SPI TFT + JPEG/PNG decoders, I2C PMIC control, and DMA thermocouple buses.',
       repos: [
+        {
+          name: 'tgw-chardev',
+          url: 'https://github.com/Ellops/tgw-chardev',
+          role: 'Linux 6.x Character Driver (/dev/tgw_ring)',
+          langs: ['Kernel C', 'POSIX C11', 'QEMU'],
+          files: [
+            'kernel/tgw_ring.c',
+            'include/uapi/tgw_ring.h',
+            'userspace/c/tgw_ctl.c',
+            'scripts/qemu-smoke-test.sh'
+          ],
+          detail:
+            'Out-of-tree Linux 6.2–6.16+ driver with zero kernel FPU (40B fixed-point ABI), spin_lock_irqsave + kfifo, wait_event_interruptible + poll(), ioctl/sysfs, and automated QEMU insmod->selftest->rmmod CI.'
+        },
         {
           name: 'BitDog_C',
           url: 'https://github.com/Ellops/BitDog_C',
@@ -273,55 +376,64 @@
     }
   ];
 
-  /* Exact byte counts aggregated from github_dump.json across all 9 public repos */
+  /* Exact source byte counts across 15 engineering repositories */
   const CODEBASE_DATASETS = {
     core: {
       label: 'Core Authored Code',
-      subtitle: 'Excludes vendored pico-ssd1306/docs Doxygen HTML/JS/CSS',
-      totalBytes: 541140,
+      subtitle: 'Authored source across 15 engineering repos (excl. vendored Doxygen docs)',
+      totalBytes: 1220670,
       items: [
         {
+          key: 'Rust',
+          label: 'Rust (Embedded, Kernel Bridge, OTA & Gateway)',
+          bytes: 456837,
+          repos: 4,
+          repoList: 'telemetry-gateway · tgw-control-ota · telemetry-node-esp32 · tgw-chardev',
+          colorDark: '#fb923c',
+          colorLight: '#ea580c'
+        },
+        {
           key: 'C',
-          label: 'C (Firmware & Drivers)',
-          bytes: 417157,
-          repos: 8,
-          repoList: 'ESP_GAMING · SafePredict · Esp32Construction · BitDog_C · iotcurrent · iotweatherstation · iotoven · VisualAttendanceTracker',
+          label: 'C (Firmware, Linux Kernel & Drivers)',
+          bytes: 445470,
+          repos: 9,
+          repoList: 'ESP_GAMING · SafePredict · Esp32Construction · BitDog_C · iotcurrent · iotweatherstation · iotoven · VisualAttendanceTracker · tgw-chardev',
           colorDark: '#2dd4bf',
           colorLight: '#0f766e'
         },
         {
           key: 'Python',
-          label: 'Python (AI, Vision & Modeling)',
-          bytes: 72149,
-          repos: 5,
-          repoList: 'iotoven · VisualAttendanceTracker · iotcurrent · Esp32Construction · solargrid-p2p',
+          label: 'Python (Asyncio SDK, Fuzzing, AI & Vision)',
+          bytes: 183214,
+          repos: 6,
+          repoList: 'tgw-py-sdk · iotoven · VisualAttendanceTracker · iotcurrent · Esp32Construction · solargrid-p2p',
           colorDark: '#f59e0b',
           colorLight: '#d97706'
         },
         {
+          key: 'C++20',
+          label: 'C++20 (Lock-Free RT Engine & DSP)',
+          bytes: 77056,
+          repos: 1,
+          repoList: 'tgw-rt-engine',
+          colorDark: '#60a5fa',
+          colorLight: '#2563eb'
+        },
+        {
           key: 'Build',
-          label: 'CMake & Makefile (IDF / Pico SDK)',
-          bytes: 40891,
-          repos: 8,
-          repoList: 'iotweatherstation · SafePredict · BitDog_C · Esp32Construction · iotcurrent · ESP_GAMING · VisualAttendanceTracker · iotoven',
+          label: 'CMake & Makefile (IDF / Pico / Kernel)',
+          bytes: 47150,
+          repos: 10,
+          repoList: 'tgw-rt-engine · tgw-chardev · iotweatherstation · SafePredict · BitDog_C · Esp32Construction · iotcurrent · ESP_GAMING · VisualAttendanceTracker · iotoven',
           colorDark: '#38bdf8',
           colorLight: '#0284c7'
         },
         {
-          key: 'PureBasic',
-          label: 'PureBasic (Host Utility)',
-          bytes: 8415,
-          repos: 1,
-          repoList: 'iotoven',
-          colorDark: '#94a3b8',
-          colorLight: '#64748b'
-        },
-        {
-          key: 'Solidity',
-          label: 'Solidity & Hardhat JS (Web3)',
-          bytes: 2528,
-          repos: 1,
-          repoList: 'solargrid-p2p (2,254 B .sol + 274 B hardhat.config.js)',
+          key: 'Other',
+          label: 'PureBasic & Solidity (Utilities & Web3)',
+          bytes: 10943,
+          repos: 2,
+          repoList: 'iotoven (8,415 B PureBasic) · solargrid-p2p (2,254 B .sol + 274 B hardhat.config.js)',
           colorDark: '#a78bfa',
           colorLight: '#7c3aed'
         }
@@ -329,15 +441,24 @@
     },
     raw: {
       label: 'All Raw GitHub Bytes',
-      subtitle: 'Exact GitHub API totals across 9 repos (incl. vendored Doxygen docs)',
-      totalBytes: 1095842,
+      subtitle: 'Total source bytes across 15 repos (incl. vendored Doxygen docs)',
+      totalBytes: 1775372,
       items: [
         {
+          key: 'Rust',
+          label: 'Rust (Embedded, Bridge, OTA & Gateway)',
+          bytes: 456837,
+          repos: 4,
+          repoList: 'telemetry-gateway · tgw-control-ota · telemetry-node-esp32 · tgw-chardev',
+          colorDark: '#fb923c',
+          colorLight: '#ea580c'
+        },
+        {
           key: 'C',
-          label: 'C (Firmware & Drivers)',
-          bytes: 417157,
-          repos: 8,
-          repoList: '8 embedded repositories — #1 language even with vendored docs',
+          label: 'C (Firmware, Linux Kernel & Drivers)',
+          bytes: 445470,
+          repos: 9,
+          repoList: '9 embedded & Linux kernel repositories',
           colorDark: '#2dd4bf',
           colorLight: '#0f766e'
         },
@@ -351,6 +472,15 @@
           colorLight: '#e11d48'
         },
         {
+          key: 'Python',
+          label: 'Python (Asyncio SDK, Fuzzing, AI & Vision)',
+          bytes: 183214,
+          repos: 6,
+          repoList: 'tgw-py-sdk · iotoven · VisualAttendanceTracker · iotcurrent · Esp32Construction · solargrid-p2p',
+          colorDark: '#f59e0b',
+          colorLight: '#d97706'
+        },
+        {
           key: 'JS',
           label: 'JavaScript (Docs + Hardhat)',
           bytes: 82178,
@@ -360,13 +490,13 @@
           colorLight: '#7c3aed'
         },
         {
-          key: 'Python',
-          label: 'Python (AI, Vision & Modeling)',
-          bytes: 72149,
-          repos: 5,
-          repoList: 'iotoven · VisualAttendanceTracker · iotcurrent · Esp32Construction · solargrid-p2p',
-          colorDark: '#f59e0b',
-          colorLight: '#d97706'
+          key: 'C++20',
+          label: 'C++20 (Lock-Free RT Engine & DSP)',
+          bytes: 77056,
+          repos: 1,
+          repoList: 'tgw-rt-engine',
+          colorDark: '#60a5fa',
+          colorLight: '#2563eb'
         },
         {
           key: 'CSS',
@@ -380,9 +510,9 @@
         {
           key: 'Build',
           label: 'CMake & Makefile',
-          bytes: 40891,
-          repos: 8,
-          repoList: 'CMake 21.0 KB + Makefile 19.9 KB across ESP-IDF & Pico SDK repos',
+          bytes: 47150,
+          repos: 10,
+          repoList: 'CMake & Makefile across C++20, Kernel, ESP-IDF & Pico SDK repos',
           colorDark: '#38bdf8',
           colorLight: '#0284c7'
         },
@@ -743,9 +873,9 @@
         '<div class="gv-heading">Embedded-to-Cloud Stack &amp; RP2040 BitDogLab Matrix</div>' +
       '</div>' +
       '<div class="gv-kpis">' +
-        '<span class="gv-kpi"><strong>9</strong> Public Repos</span>' +
-        '<span class="gv-kpi"><strong>417 KB</strong> C Firmware</span>' +
-        '<span class="gv-kpi"><strong>RP2040 · ESP32 · ESP8266</strong></span>' +
+        '<span class="gv-kpi"><strong>15</strong> Mapped Repos</span>' +
+        '<span class="gv-kpi"><strong>1.22 MB</strong> Authored Code</span>' +
+        '<span class="gv-kpi"><strong>Rust · C · C++20 · Python</strong></span>' +
         '<a class="gv-gh-link" href="https://github.com/Ellops" target="_blank" rel="noopener noreferrer">github.com/Ellops &#8599;</a>' +
       '</div>';
     root.appendChild(topbar);

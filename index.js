@@ -275,6 +275,30 @@
         window.PortfolioDemos.mountRustTgw1(target);
         mountedDemos.add(key);
       }
+    } else if (key === 'ota' && typeof window.PortfolioDemos.mountTgwControlOta === 'function') {
+      const target = document.getElementById('demo-ota');
+      if (target) {
+        window.PortfolioDemos.mountTgwControlOta(target);
+        mountedDemos.add(key);
+      }
+    } else if (key === 'chardev' && typeof window.PortfolioDemos.mountTgwChardev === 'function') {
+      const target = document.getElementById('demo-chardev');
+      if (target) {
+        window.PortfolioDemos.mountTgwChardev(target);
+        mountedDemos.add(key);
+      }
+    } else if (key === 'rtengine' && typeof window.PortfolioDemos.mountTgwRtEngine === 'function') {
+      const target = document.getElementById('demo-rtengine');
+      if (target) {
+        window.PortfolioDemos.mountTgwRtEngine(target);
+        mountedDemos.add(key);
+      }
+    } else if (key === 'pysdk' && typeof window.PortfolioDemos.mountTgwPySdk === 'function') {
+      const target = document.getElementById('demo-pysdk');
+      if (target) {
+        window.PortfolioDemos.mountTgwPySdk(target);
+        mountedDemos.add(key);
+      }
     }
   };
 
@@ -300,10 +324,10 @@
       tab.addEventListener('click', () => activateLabTab(tab.dataset.labTab));
     });
 
-    // Mount the default active tab (or URL ?lab=reflow|iot|github|tgw1)
+    // Mount the default active tab (or URL ?lab=reflow|iot|github|tgw1|ota|chardev|rtengine|pysdk)
     const params = new URLSearchParams(window.location.search);
     const initialLab = params.get('lab');
-    activateLabTab(['reflow', 'iot', 'github', 'tgw1'].includes(initialLab) ? initialLab : 'reflow');
+    activateLabTab(['reflow', 'iot', 'github', 'tgw1', 'ota', 'chardev', 'rtengine', 'pysdk'].includes(initialLab) ? initialLab : 'reflow');
 
     // Deep-link buttons on project cards that jump straight to a specific lab demo
     document.querySelectorAll('[data-launch-lab]').forEach((link) => {

@@ -9,7 +9,7 @@
   <title>Ewerton Vasconcelos Lopes — Embedded Systems, IoT &amp; Mechatronics Engineer</title>
 
   <meta name="description" content="Portfolio of Ewerton Vasconcelos Lopes — Mechatronics Engineer specializing in Embedded Systems, IoT architectures, low-level firmware, and applied AI." />
-  <meta name="keywords" content="Ewerton Vasconcelos Lopes, Embedded Systems Engineer, Mechatronics, IoT, AIoT, C, C++, Rust, Embedded Rust, Embassy, Loco.rs, Tokio, Axum, Assembly, Python, MicroPython, Linux Kernel, Drivers, ESP32, ESP32-C3, ESP-IDF, ESP8266, STM32, RP2040, ATmega, Arduino, Node.js, React, Docker, MQTT" />
+  <meta name="keywords" content="Ewerton Vasconcelos Lopes, Embedded Systems Engineer, Mechatronics, IoT, AIoT, C, C++, C++20, Lock-Free, DSP, Rust, Embedded Rust, Embassy, Loco.rs, Tokio, Axum, Assembly, Python, asyncio, Hypothesis, MicroPython, Linux Kernel, Drivers, kfifo, QEMU, TGW1, TGW2, Ed25519, HMAC-SHA256, OTA, ESP32, ESP32-C3, ESP-IDF, ESP8266, STM32, RP2040, ATmega, Arduino, Node.js, React, Docker, MQTT" />
 
   <!-- Open Graph -->
   <meta property="og:title" content="Ewerton Vasconcelos Lopes — Embedded Systems &amp; IoT Engineer" />
@@ -154,7 +154,7 @@
               </div>
               <div>
                 <h2 class="spec-row__title">Firmware &amp; Microcontrollers</h2>
-                <p class="spec-row__desc">C, C++, Rust (no_std / Embassy), Assembly, ESP-IDF (ESP32/8266), RP2040 &amp; STM32</p>
+                <p class="spec-row__desc">C, C++20, Rust (no_std / Embassy), Linux Kernel Drivers, ESP-IDF (ESP32-C3/8266), RP2040 &amp; STM32</p>
               </div>
             </div>
 
@@ -169,7 +169,7 @@
               </div>
               <div>
                 <h2 class="spec-row__title">Connected IoT &amp; Protocols</h2>
-                <p class="spec-row__desc">Custom Binary TCP (TGW1 + CRC-16), MQTT, Modbus, WebSockets &amp; device SDKs</p>
+                <p class="spec-row__desc">TGW1/TGW2 Binary TCP (CRC-16, TLV, HMAC-SHA256, Ed25519 OTA), MQTT, Modbus &amp; WebSockets</p>
               </div>
             </div>
 
@@ -184,7 +184,7 @@
               </div>
               <div>
                 <h2 class="spec-row__title">Cloud, AI &amp; Backend</h2>
-                <p class="spec-row__desc">Rust (Loco.rs, Axum, Tokio), Python (AI), Node.js, React, Docker &amp; SQL</p>
+                <p class="spec-row__desc">Rust (Loco.rs, Axum, Tokio), Python 3.11+ (asyncio / AI), Node.js, React, Docker &amp; SQL</p>
               </div>
             </div>
 
@@ -221,8 +221,8 @@
           <div class="filter-bar" role="group" aria-label="Filter projects by category">
             <button type="button" class="filter-btn is-active" data-filter="all">All</button>
             <button type="button" class="filter-btn" data-filter="iot">IoT &amp; Cloud</button>
-            <button type="button" class="filter-btn" data-filter="embedded">Embedded / ESP-IDF</button>
-            <button type="button" class="filter-btn" data-filter="ai">AI &amp; Vision</button>
+            <button type="button" class="filter-btn" data-filter="embedded">Embedded &amp; Systems</button>
+            <button type="button" class="filter-btn" data-filter="ai">AI &amp; Analytics</button>
           </div>
         </div>
 
@@ -402,15 +402,15 @@
               <h3 class="project-card__title">TGW1 — ESP32-C3 Rust Node &amp; Loco.rs Telemetry Gateway</h3>
 
               <p class="project-card__desc">
-                A cohesive end-to-end Rust IoT telemetry stack connecting a bare-metal <code>#![no_std]</code> ESP32-C3 Embassy firmware node to an async Loco.rs + Tokio binary gateway over a custom CRC-16/CCITT-FALSE wire protocol.
+                A cohesive end-to-end Rust IoT telemetry stack connecting a bare-metal <code>#![no_std]</code> ESP32-C3 Embassy firmware node to an async Loco.rs + Tokio binary gateway over a custom <code>TGW1</code>/<code>TGW2</code> CRC-16/CCITT-FALSE wire protocol with dynamic TLV channels, HMAC-SHA256 downlink commands, and OTA frame codecs.
               </p>
 
               <div class="project-card__contributions">
                 <h4 class="mini-label">Architecture Highlights</h4>
                 <ul class="check-list">
-                  <li><strong>Shared <code>tgw1-wire</code> Codec:</strong> Zero-dependency, <code>#![forbid(unsafe_code)]</code> big-endian encoder &amp; noise-resync <code>StreamFramer</code> shared across bare metal and host.</li>
+                  <li><strong>Shared <code>tgw1-wire</code> Codec:</strong> Zero-dependency, <code>#![forbid(unsafe_code)]</code> big-endian encoder, <code>TGW2</code> TLV/HMAC-SHA256/OTA codecs &amp; noise-resync <code>StreamFramer</code> shared across bare metal and host.</li>
                   <li><strong>ESP32-C3 Firmware:</strong> Async <code>esp-hal</code> + <code>esp-rtos</code> (Embassy) + <code>esp-radio</code> Wi-Fi + <code>embassy-net</code> TCP client with GPIO8 ACK feedback &amp; Wokwi config.</li>
-                  <li><strong>Loco.rs Fleet Backend:</strong> Tokio TCP listener (<code>:9000</code>), JWT-secured Axum REST API (<code>:5150</code>), SeaORM SQLite storage, and background <code>AlertEvaluator</code> worker.</li>
+                  <li><strong>Loco.rs Fleet Backend:</strong> Tokio TCP listener (<code>:9000</code>), JWT-secured Axum REST API (<code>:5150</code>), SeaORM SQLite storage, downlink command dispatch, and background <code>AlertEvaluator</code> worker.</li>
                 </ul>
               </div>
 
@@ -423,7 +423,7 @@
                 <li>Tokio</li>
                 <li>Axum</li>
                 <li>SeaORM</li>
-                <li>CRC-16</li>
+                <li>CRC-16 / TGW2</li>
               </ul>
 
               <div class="project-card__actions">
@@ -440,13 +440,246 @@
             </div>
           </article>
 
+          <!-- Project 5: tgw-control-ota -->
+          <article class="project-card reveal" data-categories="embedded iot">
+            <div class="project-card__media project-card__media--terminal">
+              <div class="browser-chrome" aria-hidden="true">
+                <span></span><span></span><span></span>
+                <div class="browser-chrome__url">tgw-hub (Tokio) &lt;-&gt; TGW2 HMAC/Ed25519 &lt;-&gt; #![no_std] A/B OTA</div>
+              </div>
+              <div class="terminal-preview" aria-label="tgw-control-ota TGW2 Bidirectional Control and Ed25519 A/B OTA">
+                <div class="terminal-preview__row">
+                  <span class="terminal-badge">Rust &middot; #![no_std]</span>
+                  <span class="terminal-badge terminal-badge--gold">Ed25519 A/B OTA</span>
+                </div>
+                <pre class="terminal-preview__code"><code>[TGW2] 0x05 TlvTelemetry -&gt; RulesEngine -&gt; 0x06 HMAC-SHA256 Cmd
+  --&gt; 0x07 OtaOffer (Ed25519) + 0x08 OtaChunk -&gt; Slot A/B Flash
+  &lt;-- 0x09 OtaStatus (Watchdog Rollback + Anti-Rollback Guard)</code></pre>
+                <div class="terminal-preview__stats">
+                  <div><strong>4 Crates</strong><span>Workspace</span></div>
+                  <div><strong>0 Unsafe</strong><span>forbid(unsafe_code)</span></div>
+                  <div><strong>12 Tests</strong><span>CI Verified</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-card__content">
+              <div class="project-card__meta">
+                <span class="badge badge--accent">Rust Control &amp; OTA &middot; 2026</span>
+                <span class="badge">Security &amp; Firmware</span>
+              </div>
+
+              <h3 class="project-card__title">tgw-control-ota &mdash; TGW2 Control Plane &amp; Ed25519 A/B OTA</h3>
+
+              <p class="project-card__desc">
+                Fuses <code>TGW2</code> dynamic TLV telemetry and HMAC-SHA256 authenticated downlink actuation with a <code>#![no_std]</code> Ed25519-signed A/B flash OTA engine featuring monotonic anti-rollback, watchdog rollback, Tokio rules engine, and Home Assistant MQTT Discovery.
+              </p>
+
+              <ul class="tag-list" aria-label="Technologies applied">
+                <li>Rust</li>
+                <li>no_std</li>
+                <li>Ed25519</li>
+                <li>HMAC-SHA256</li>
+                <li>Tokio</li>
+                <li>A/B OTA</li>
+                <li>Home Assistant</li>
+              </ul>
+
+              <div class="project-card__actions">
+                <a href="https://github.com/Ellops/tgw-control-ota" target="_blank" rel="noopener" class="btn btn--secondary btn--sm">
+                  <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.98 10.98 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14v3.18c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
+                  </svg>
+                  <span>Source Code</span>
+                </a>
+                <a href="#lab" class="btn btn--ghost btn--sm" data-launch-lab="ota">
+                  <span>Run OTA &amp; Control Lab &rarr;</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 6: tgw-chardev -->
+          <article class="project-card reveal" data-categories="embedded iot">
+            <div class="project-card__media project-card__media--terminal">
+              <div class="browser-chrome" aria-hidden="true">
+                <span></span><span></span><span></span>
+                <div class="browser-chrome__url">/dev/tgw_ring (kfifo) -&gt; tgw_ctl / tgw-bridge -&gt; TCP :9000</div>
+              </div>
+              <div class="terminal-preview" aria-label="tgw-chardev Linux Kernel Telemetry Ring Driver and Bridge">
+                <div class="terminal-preview__row">
+                  <span class="terminal-badge">Linux 6.x Driver</span>
+                  <span class="terminal-badge terminal-badge--gold">40B Fixed-Point ABI</span>
+                </div>
+                <pre class="terminal-preview__code"><code>$ sudo insmod kernel/tgw_ring.ko &amp;&amp; ./tgw_ctl selftest
+  [kfifo] spin_lock_irqsave + wait_queue + poll() + sysfs
+  --&gt; tgw-bridge (Rust) -&gt; 41B TGW1 CRC-16 -&gt; Gateway :9000</code></pre>
+                <div class="terminal-preview__stats">
+                  <div><strong>0 FPU</strong><span>Kernel Fixed-Point</span></div>
+                  <div><strong>7-Stage</strong><span>QEMU Selftest CI</span></div>
+                  <div><strong>6.2&ndash;6.16+</strong><span>Kernel Compat</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-card__content">
+              <div class="project-card__meta">
+                <span class="badge badge--accent">Linux Kernel &middot; 2026</span>
+                <span class="badge">Driver &amp; Bridge</span>
+              </div>
+
+              <h3 class="project-card__title">tgw-chardev &mdash; Linux Kernel Telemetry Ring Driver &amp; Bridge</h3>
+
+              <p class="project-card__desc">
+                Out-of-tree Linux 6.x character device driver (<code>tgw_ring.ko</code>) using <code>kfifo</code>, <code>spin_lock_irqsave</code>, <code>wait_event_interruptible</code>, <code>poll()</code>, <code>ioctl</code>, and <code>sysfs</code> &mdash; paired with a POSIX C11 selftest CLI, Rust <code>tgw-bridge</code> daemon, and automated QEMU boot CI.
+              </p>
+
+              <ul class="tag-list" aria-label="Technologies applied">
+                <li>Linux Kernel C</li>
+                <li>kfifo</li>
+                <li>ioctl / sysfs</li>
+                <li>POSIX C11</li>
+                <li>Rust</li>
+                <li>QEMU CI</li>
+              </ul>
+
+              <div class="project-card__actions">
+                <a href="https://github.com/Ellops/tgw-chardev" target="_blank" rel="noopener" class="btn btn--secondary btn--sm">
+                  <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.98 10.98 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14v3.18c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
+                  </svg>
+                  <span>Source Code</span>
+                </a>
+                <a href="#lab" class="btn btn--ghost btn--sm" data-launch-lab="chardev">
+                  <span>Run Kernel Ring Lab &rarr;</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 7: tgw-rt-engine -->
+          <article class="project-card reveal" data-categories="embedded ai">
+            <div class="project-card__media project-card__media--terminal">
+              <div class="browser-chrome" aria-hidden="true">
+                <span></span><span></span><span></span>
+                <div class="browser-chrome__url">SpscRing&lt;64K&gt; -&gt; EMA/RMS/Welford DSP -&gt; TGW1 :9000</div>
+              </div>
+              <div class="terminal-preview" aria-label="tgw-rt-engine C++20 Lock-Free Real-Time DSP Engine">
+                <div class="terminal-preview__row">
+                  <span class="terminal-badge">Modern C++20</span>
+                  <span class="terminal-badge terminal-badge--gold">Zero-Heap Hot Path</span>
+                </div>
+                <pre class="terminal-preview__code"><code>[SPSC] alignas(64) acquire/release -&gt; 160.0M msg/s (6.2 ns)
+[DSP ] EMA + 16-pt Sliding RMS + Online Welford Z-Score
+[WIRE] consteval CRC-16 + std::bit_cast -&gt; 4.10M frames/s</code></pre>
+                <div class="terminal-preview__stats">
+                  <div><strong>160M/s</strong><span>Lock-Free SPSC</span></div>
+                  <div><strong>3.40M/s</strong><span>DSP + Encode</span></div>
+                  <div><strong>ASan/TSan</strong><span>GCC&middot;Clang&middot;MSVC</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-card__content">
+              <div class="project-card__meta">
+                <span class="badge badge--accent">Real-Time C++20 &middot; 2026</span>
+                <span class="badge">DSP &amp; Concurrency</span>
+              </div>
+
+              <h3 class="project-card__title">tgw-rt-engine &mdash; Lock-Free C++20 Real-Time DSP &amp; Telemetry</h3>
+
+              <p class="project-card__desc">
+                Hermetic C++20 real-time signal-processing engine with cache-line-aligned lock-free SPSC rings, deterministic EMA/RMS/Welford Z-score anomaly filtering, <code>consteval</code> CRC-16 <code>TGW1</code> wire parity, and sanitizer-verified (ASan/UBSan/TSan) CI.
+              </p>
+
+              <ul class="tag-list" aria-label="Technologies applied">
+                <li>C++20</li>
+                <li>Lock-Free SPSC</li>
+                <li>Atomics</li>
+                <li>DSP / Welford</li>
+                <li>CMake / Ninja</li>
+                <li>ASan / UBSan / TSan</li>
+              </ul>
+
+              <div class="project-card__actions">
+                <a href="https://github.com/Ellops/tgw-rt-engine" target="_blank" rel="noopener" class="btn btn--secondary btn--sm">
+                  <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.98 10.98 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14v3.18c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
+                  </svg>
+                  <span>Source Code</span>
+                </a>
+                <a href="#lab" class="btn btn--ghost btn--sm" data-launch-lab="rtengine">
+                  <span>Run C++20 DSP Lab &rarr;</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 8: tgw-py-sdk -->
+          <article class="project-card reveal" data-categories="iot ai">
+            <div class="project-card__media project-card__media--terminal">
+              <div class="browser-chrome" aria-hidden="true">
+                <span></span><span></span><span></span>
+                <div class="browser-chrome__url">tgw-sdk simulate --nodes 3 --cycles 4  # mypy --strict</div>
+              </div>
+              <div class="terminal-preview" aria-label="tgw-py-sdk Typed Python Asyncio SDK and Hypothesis Fuzzer">
+                <div class="terminal-preview__row">
+                  <span class="terminal-badge">Python 3.11+ asyncio</span>
+                  <span class="terminal-badge terminal-badge--gold">0 Mandatory Deps</span>
+                </div>
+                <pre class="terminal-preview__code"><code>[WIRE] 9 TGW1/TGW2 Frames + Resync StreamFramer (Golden Parity)
+[SEC ] HMAC-SHA256 CommandGuard + Ed25519 TGW-OTA-V1 Signing
+[FUZZ] Hypothesis Property Fuzzer + Online Welford/EWMA Z-Score</code></pre>
+                <div class="terminal-preview__stats">
+                  <div><strong>9 Frames</strong><span>Wire Parity</span></div>
+                  <div><strong>strict</strong><span>mypy + ruff</span></div>
+                  <div><strong>16 Suites</strong><span>Pytest + Fuzz</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-card__content">
+              <div class="project-card__meta">
+                <span class="badge badge--accent">Python SDK &middot; 2026</span>
+                <span class="badge">Asyncio &amp; Fuzzing</span>
+              </div>
+
+              <h3 class="project-card__title">tgw-py-sdk &mdash; Typed Python Asyncio SDK &amp; Hypothesis Fuzzer</h3>
+
+              <p class="project-card__desc">
+                Zero-mandatory-dependency, <code>mypy --strict</code> Python 3.11+ SDK providing byte-for-byte <code>TGW1</code>/<code>TGW2</code> parity with the Rust and C++20 stack &mdash; featuring <code>AsyncTgwClient</code>/<code>AsyncTgwServer</code>, <code>CommandGuard</code>, Ed25519 OTA signing, Welford/EWMA anomaly detection, and Hypothesis fuzzing.
+              </p>
+
+              <ul class="tag-list" aria-label="Technologies applied">
+                <li>Python 3.11+</li>
+                <li>asyncio</li>
+                <li>mypy --strict</li>
+                <li>Hypothesis</li>
+                <li>Ed25519 / HMAC</li>
+                <li>Welford / EWMA</li>
+              </ul>
+
+              <div class="project-card__actions">
+                <a href="https://github.com/Ellops/tgw-py-sdk" target="_blank" rel="noopener" class="btn btn--secondary btn--sm">
+                  <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.98 10.98 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14v3.18c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
+                  </svg>
+                  <span>Source Code</span>
+                </a>
+                <a href="#lab" class="btn btn--ghost btn--sm" data-launch-lab="pysdk">
+                  <span>Run Python Fuzzer Lab &rarr;</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
         </div>
 
         <!-- Additional Open-Source Hardware & Firmware Repositories from GitHub -->
         <div class="oss-block reveal">
           <div class="oss-block__head">
             <h3 class="oss-block__title">More Open-Source Firmware &amp; Systems on GitHub</h3>
-            <a href="https://github.com/Ellops?tab=repositories" target="_blank" rel="noopener" class="oss-block__link">All 15 repositories &rarr;</a>
+            <a href="https://github.com/Ellops?tab=repositories" target="_blank" rel="noopener" class="oss-block__link">All 19 repositories &rarr;</a>
           </div>
 
           <div class="oss-grid">
@@ -499,7 +732,7 @@
             <h2 class="section-title">Live Demonstrations &amp; Firmware Visualizations</h2>
           </div>
           <p class="section-lead">
-            Interactive browser simulations modeled directly on my real C, Rust, ESP-IDF, RP2040 PIO, and IoT backend repositories on GitHub.
+            Interactive browser simulations modeled directly on my real C, C++20, Rust, Linux kernel, Python, ESP-IDF, and RP2040 PIO repositories on GitHub.
           </p>
         </div>
 
@@ -536,6 +769,38 @@
                 <small>TGW1 &middot; ESP32-C3 + Loco.rs</small>
               </span>
             </button>
+
+            <button type="button" class="lab-tab" role="tab" id="tab-ota" aria-selected="false" aria-controls="panel-ota" data-lab-tab="ota">
+              <span class="lab-tab__num">05</span>
+              <span class="lab-tab__text">
+                <strong>TGW2 Control &amp; A/B OTA</strong>
+                <small>HMAC-SHA256 + Ed25519</small>
+              </span>
+            </button>
+
+            <button type="button" class="lab-tab" role="tab" id="tab-chardev" aria-selected="false" aria-controls="panel-chardev" data-lab-tab="chardev">
+              <span class="lab-tab__num">06</span>
+              <span class="lab-tab__text">
+                <strong>Linux Kernel Driver</strong>
+                <small>/dev/tgw_ring &middot; kfifo + QEMU</small>
+              </span>
+            </button>
+
+            <button type="button" class="lab-tab" role="tab" id="tab-rtengine" aria-selected="false" aria-controls="panel-rtengine" data-lab-tab="rtengine">
+              <span class="lab-tab__num">07</span>
+              <span class="lab-tab__text">
+                <strong>C++20 Lock-Free DSP</strong>
+                <small>SPSC Ring + Welford Z-Score</small>
+              </span>
+            </button>
+
+            <button type="button" class="lab-tab" role="tab" id="tab-pysdk" aria-selected="false" aria-controls="panel-pysdk" data-lab-tab="pysdk">
+              <span class="lab-tab__num">08</span>
+              <span class="lab-tab__text">
+                <strong>Python SDK &amp; Fuzzer</strong>
+                <small>asyncio + Hypothesis + EWMA</small>
+              </span>
+            </button>
           </div>
 
           <div class="lab-panels">
@@ -553,6 +818,22 @@
 
             <div class="lab-panel" role="tabpanel" id="panel-tgw1" aria-labelledby="tab-tgw1" data-lab-panel="tgw1" hidden>
               <div id="demo-tgw1"></div>
+            </div>
+
+            <div class="lab-panel" role="tabpanel" id="panel-ota" aria-labelledby="tab-ota" data-lab-panel="ota" hidden>
+              <div id="demo-ota"></div>
+            </div>
+
+            <div class="lab-panel" role="tabpanel" id="panel-chardev" aria-labelledby="tab-chardev" data-lab-panel="chardev" hidden>
+              <div id="demo-chardev"></div>
+            </div>
+
+            <div class="lab-panel" role="tabpanel" id="panel-rtengine" aria-labelledby="tab-rtengine" data-lab-panel="rtengine" hidden>
+              <div id="demo-rtengine"></div>
+            </div>
+
+            <div class="lab-panel" role="tabpanel" id="panel-pysdk" aria-labelledby="tab-pysdk" data-lab-panel="pysdk" hidden>
+              <div id="demo-pysdk"></div>
             </div>
           </div>
         </div>
@@ -698,9 +979,10 @@
             <p class="skill-card__sub">Firmware architecture, real-time control, and hardware bring-up.</p>
             <ul class="tag-list">
               <li>C</li>
-              <li>C++</li>
+              <li>C++20 (Lock-Free / DSP)</li>
               <li>Rust</li>
               <li>Embedded Rust (no_std / Embassy)</li>
+              <li>Ed25519 Signed A/B OTA</li>
               <li>Assembly</li>
               <li>ESP-IDF</li>
               <li>ESP32 / ESP32-C3 / ESP8266</li>
@@ -724,7 +1006,9 @@
             </div>
             <p class="skill-card__sub">Reliable device telemetry, industrial networking, and real-time links.</p>
             <ul class="tag-list">
-              <li>Binary Protocols (CRC-16)</li>
+              <li>TGW1/TGW2 Binary (CRC-16 / TLV)</li>
+              <li>HMAC-SHA256 / Anti-Replay</li>
+              <li>Home Assistant MQTT Discovery</li>
               <li>MQTT</li>
               <li>TCP/IP</li>
               <li>Modbus</li>
@@ -747,10 +1031,13 @@
             <p class="skill-card__sub">Data processing pipelines, backend APIs, and reproducible environments.</p>
             <ul class="tag-list">
               <li>Loco.rs / Axum / Tokio</li>
+              <li>Python asyncio / mypy --strict</li>
+              <li>Hypothesis Property Fuzzing</li>
               <li>Python (AI &amp; Data)</li>
               <li>JavaScript</li>
               <li>Node.js</li>
               <li>React</li>
+              <li>QEMU &amp; CI (ASan/UBSan/TSan)</li>
               <li>Docker &amp; VMs</li>
               <li>InfluxDB &amp; Grafana</li>
               <li>MySQL / SQLite</li>
@@ -921,6 +1208,10 @@
   <script src="./demos/iot-telemetry.js"></script>
   <script src="./demos/github-viz.js"></script>
   <script src="./demos/rust-tgw1.js"></script>
+  <script src="./demos/tgw-control-ota.js"></script>
+  <script src="./demos/tgw-chardev.js"></script>
+  <script src="./demos/tgw-rt-engine.js"></script>
+  <script src="./demos/tgw-py-sdk.js"></script>
   <script src="./index.js"></script>
 </body>
 

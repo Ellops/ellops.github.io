@@ -310,7 +310,7 @@
       /* Live Telemetry Badges */
       '.iot-badges {',
       '  display: grid;',
-      '  grid-template-columns: repeat(5, minmax(0, 1fr));',
+      '  grid-template-columns: repeat(6, minmax(0, 1fr));',
       '  gap: 10px;',
       '  padding: 12px 16px;',
       '  background: var(--bg-alt, #0d131b);',
@@ -696,6 +696,11 @@
       '      <span class="iot-badge__val iot-badge__val--accent" data-iot="kpi-cloud">0</span>',
       '      <span class="iot-badge__sub" data-iot="kpi-loss">0 lost &middot; InfluxDB v2</span>',
       '    </div>',
+      '    <div class="iot-badge" data-iot="kpi-power-card">',
+      '      <span class="iot-badge__label">MCU Power / Duty</span>',
+      '      <span class="iot-badge__val iot-badge__val--accent" data-iot="kpi-mcu-ma">1.5 mA</span>',
+      '      <span class="iot-badge__sub" data-iot="kpi-saved">Light Sleep &middot; 0 skipped</span>',
+      '    </div>',
       '  </div>',
 
       '  <div class="iot-canvas-wrap">',
@@ -754,6 +759,9 @@
     var kpiSpiffsSub = container.querySelector('[data-iot="kpi-spiffs-sub"]');
     var kpiCloud = container.querySelector('[data-iot="kpi-cloud"]');
     var kpiLoss = container.querySelector('[data-iot="kpi-loss"]');
+    var kpiPowerCard = container.querySelector('[data-iot="kpi-power-card"]');
+    var kpiMcuMa = container.querySelector('[data-iot="kpi-mcu-ma"]');
+    var kpiSaved = container.querySelector('[data-iot="kpi-saved"]');
 
     var payloadBadge = container.querySelector('[data-iot="payload-badge"]');
     var jsonView = container.querySelector('[data-iot="json-view"]');
@@ -779,6 +787,10 @@
       spiffsQueue: [],        /* FIFO of { ts, current, seq } */
       inFlightPackets: [],    /* Animated packets along bezier paths */
       deliveredCount: 0,
+      deadbandSkipped: 0,
+      adcPollElapsed: 0,
+      txBurstSec: 0,
+      flashBurstSec: 0,
       mqttMsgId: 100,
       recordSeq: 0,
       wavePhase: 0,
@@ -877,6 +889,25 @@
       kpiCloud.textContent = String(state.deliveredCount);
       kpiLoss.textContent = '0 lost \u00B7 msg_id #' + state.mqttMsgId;
 
+      kpiPowerCard.classList.remove('iot-badge--warn', 'iot-badge--ok');
+      kpiMcuMa.classList.remove('iot-badge__val--gold', 'iot-badge__val--accent');
+      if (state.txBurstSec > 0) {
+        kpiPowerCard.classList.add('iot-badge--warn');
+        kpiMcuMa.classList.add('iot-badge__val--gold');
+        kpiMcuMa.textContent = '72.0 mA';
+        kpiSaved.textContent = 'Wi-Fi TX \u00B7 ' + state.deadbandSkipped + ' skipped';
+      } else if (state.flashBurstSec > 0) {
+        kpiPowerCard.classList.add('iot-badge--warn');
+        kpiMcuMa.classList.add('iot-badge__val--gold');
+        kpiMcuMa.textContent = '18.0 mA';
+        kpiSaved.textContent = 'SPIFFS Write \u00B7 ' + state.deadbandSkipped + ' skipped';
+      } else {
+        kpiPowerCard.classList.add('iot-badge--ok');
+        kpiMcuMa.classList.add('iot-badge__val--accent');
+        kpiMcuMa.textContent = '1.5 mA';
+        kpiSaved.textContent = 'Light Sleep \u00B7 ' + state.deadbandSkipped + ' skipped';
+      }
+
       /* Wi-Fi state styling */
       rootEl.classList.toggle('is-offline', !state.wifiOnline);
       wifiBtn.classList.remove('is-offline', 'is-draining');
@@ -966,9 +997,11 @@
 
       if (state.wifiOnline && !state.isDraining && state.spiffsQueue.length === 0) {
         /* Online direct delivery path */
+        state.txBurstSec = 0.42;
         spawnPacket('direct', [rec], { reason: reason });
       } else {
         /* Offline or draining: persist chronologically to SPIFFS FIFO first */
+        state.flashBurstSec = 0.32;
         spawnPacket('to-spiffs', [rec], { reason: reason });
       }
     }
@@ -1151,6 +1184,10 @@
       state.spiffsQueue = [];
       state.inFlightPackets = [];
       state.deliveredCount = 0;
+      state.deadbandSkipped = 0;
+      state.adcPollElapsed = 0;
+      state.txBurstSec = 0;
+      state.flashBurstSec = 0;
       state.mqttMsgId = 100;
       state.recordSeq = 0;
       loadSlider.value = '3.2';
@@ -1727,11 +1764,27 @@
       var ambientRipple = Math.sin(now * 0.0021) * 0.09 + Math.cos(now * 0.0053) * 0.05;
       state.liveRmsAmps = Math.max(0.2, state.baseLoadAmps + state.surgeAmps + ambientRipple);
 
-      /* Decay visual pulses */
+      /* Decay visual pulses & MCU radio/flash duty timers */
       state.triggerFlash = Math.max(0, state.triggerFlash - dt * 2.2);
       state.espPulse = Math.max(0, state.espPulse - dt * 2.4);
       state.spiffsPulse = Math.max(0, state.spiffsPulse - dt * 2.0);
       state.cloudPulse = Math.max(0, state.cloudPulse - dt * 2.0);
+      var hadBurst = state.txBurstSec > 0 || state.flashBurstSec > 0;
+      state.txBurstSec = Math.max(0, state.txBurstSec - dt);
+      state.flashBurstSec = Math.max(0, state.flashBurstSec - dt);
+      if (hadBurst && state.txBurstSec === 0 && state.flashBurstSec === 0) {
+        updateControlsAndBadges();
+      }
+
+      /* Fast ADC deadband poll (tracks saved wakeups when delta < 0.50A) */
+      state.adcPollElapsed += dt;
+      if (state.adcPollElapsed >= 0.45) {
+        state.adcPollElapsed = 0;
+        if (state.lastRecordedAmps >= 0 && Math.abs(state.liveRmsAmps - state.lastRecordedAmps) < FW.DEADBAND_AMPS) {
+          state.deadbandSkipped += 1;
+          updateControlsAndBadges();
+        }
+      }
 
       /* Periodic sampling (simulating Heartbeat / Deadband check) */
       state.lastSampleElapsed += dt;

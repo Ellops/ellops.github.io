@@ -148,7 +148,33 @@
     } else if ((msgType === 0x03 || msgType === 0x04) && payloadLen === 5) {
       payloadSummary = 'acked_seq=' + view.getUint32(23, false) + ', status=' + bytes[27] + ' (Ok)';
     } else if (msgType === 0x05 && payloadLen >= 1) {
-      payloadSummary = bytes[23] + ' TLV entries (' + payloadLen + 'B dynamic channels)';
+      var chNames = { 0x01: 'TEMP', 0x02: 'CURRENT', 0x03: 'VIB', 0x10: 'RELAY_0', 0x12: 'WATTS' };
+      var count = bytes[23];
+      var pos = 24;
+      var parts = [];
+      var endPos = 23 + payloadLen;
+      for (var tIdx = 0; tIdx < count && pos + 2 <= endPos; tIdx++) {
+        var ch = bytes[pos];
+        var tag = bytes[pos + 1];
+        pos += 2;
+        var chLabel = chNames[ch] || ('CH_0x' + ch.toString(16).toUpperCase());
+        if (tag === 0x01 && pos + 4 <= endPos) {
+          parts.push(chLabel + '=' + view.getFloat32(pos, false).toFixed(2));
+          pos += 4;
+        } else if (tag === 0x02 && pos + 1 <= endPos) {
+          parts.push(chLabel + '=' + bytes[pos]);
+          pos += 1;
+        } else if (tag === 0x03 && pos + 2 <= endPos) {
+          parts.push(chLabel + '=' + view.getUint16(pos, false));
+          pos += 2;
+        } else if (tag === 0x04 && pos + 4 <= endPos) {
+          parts.push(chLabel + '=' + view.getInt32(pos, false));
+          pos += 4;
+        } else {
+          break;
+        }
+      }
+      payloadSummary = count + ' TLV' + (count === 1 ? '' : 's') + ': ' + (parts.length ? parts.join(', ') : payloadLen + 'B');
     }
 
     return {
@@ -275,6 +301,9 @@
       '.py-node{padding:10px 11px;border-radius:10px;background:var(--bg-surface,#121a24);border:1px solid var(--border,rgba(148,163,184,.14));font-family:var(--font-mono,monospace);font-size:.71rem;display:flex;flex-direction:column;gap:5px;}',
       '.py-node.is-alert{border-color:rgba(248,113,113,.5);box-shadow:inset 0 0 0 1px rgba(248,113,113,.2);}',
       '.py-alert-tag{padding:2px 7px;border-radius:999px;font-size:.66rem;background:rgba(248,113,113,.15);color:#fca5a5;border:1px solid rgba(248,113,113,.38);}',
+      '[data-theme="light"] .py-btn--danger{color:#b91c1c;border-color:rgba(220,38,38,.4);}',
+      '[data-theme="light"] .py-decoded.is-err{color:#b91c1c;border-color:rgba(220,38,38,.42);}',
+      '[data-theme="light"] .py-alert-tag{color:#b91c1c;background:rgba(220,38,38,.1);border-color:rgba(220,38,38,.36);}',
       '@media (max-width:860px){.py-grid,.py-fuzz-grid,.py-nodes{grid-template-columns:1fr;}}'
     ].join('\n');
     document.head.appendChild(style);
@@ -456,9 +485,27 @@
         var dec = decodeFrame(frame);
         if (dec.ok) passed += 1;
       }
+
+      var garbageOk = 0;
+      var discardedBytes = 0;
+      for (var g = 0; g < 50; g++) {
+        var gLen = 1 + Math.floor(Math.random() * 64);
+        var gBuf = new Uint8Array(gLen);
+        for (var b = 0; b < gLen; b++) {
+          gBuf[b] = Math.floor(Math.random() * 256);
+        }
+        try {
+          var gRes = resyncStreamFramer([gBuf]);
+          garbageOk += 1;
+          discardedBytes += gRes.discarded;
+        } catch (_err) {
+          /* fuzz invariant failure */
+        }
+      }
+
       state.fuzzCounts.rt += passed;
-      state.fuzzCounts.garbage += 50;
-      state.fuzzTrace = 'Hypothesis batch: ' + passed + '/200 randomized TGW1 TelemetrySample round-trips + 50 random noise vectors passed.';
+      state.fuzzCounts.garbage += garbageOk;
+      state.fuzzTrace = 'Hypothesis batch: ' + passed + '/200 randomized TGW1 round-trips + ' + garbageOk + '/50 random noise vectors (' + discardedBytes + 'B safely discarded).';
       renderFuzz();
     });
 

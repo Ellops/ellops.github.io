@@ -85,6 +85,10 @@
       '.chr-stage{padding:7px 6px;border-radius:8px;background:var(--bg-surface,#121a24);border:1px solid var(--border,rgba(148,163,184,.14));font-family:var(--font-mono,monospace);font-size:.66rem;text-align:center;color:var(--text-muted,#94a3b8);}',
       '.chr-stage.is-pass{border-color:var(--accent-border,rgba(45,212,191,.45));background:var(--accent-soft,rgba(45,212,191,.14));color:var(--accent,#2dd4bf);}',
       '.chr-stage.is-run{border-color:var(--gold-border,rgba(245,158,11,.45));color:var(--gold,#f59e0b);}',
+      '.chr-selftest-log{padding:8px 10px;border-radius:8px;background:var(--bg-surface,#121a24);border:1px solid var(--border,rgba(148,163,184,.14));font-family:var(--font-mono,monospace);font-size:.7rem;color:var(--text-secondary,#cbd5e1);min-height:2.1em;}',
+      '[data-theme="light"] .chr-btn--danger{color:#b91c1c;border-color:rgba(220,38,38,.4);}',
+      '[data-theme="light"] .chr-pill--warn{color:#b91c1c;background:rgba(220,38,38,.1);border-color:rgba(220,38,38,.36);}',
+      '[data-theme="light"] .chr-cell.is-fault{color:#b91c1c;background:rgba(220,38,38,.12);border-color:rgba(220,38,38,.42);}',
       '@media (max-width:860px){.chr-grid{grid-template-columns:1fr;}.chr-selftest{grid-template-columns:repeat(2,minmax(0,1fr));}}'
     ].join('\n');
     document.head.appendChild(style);
@@ -151,6 +155,16 @@
       '7. PASS'
     ];
 
+    var SELT_ASSERTIONS = [
+      'TGW_IOC_RESET: kfifo_reset() -> depth=0, head=tail',
+      'O_NONBLOCK read() on empty ring -> -EAGAIN verified',
+      'poll(POLLIN) blocks until timer_list sample -> POLLIN ready',
+      'TGW_IOC_INJECT_FAULT: flags=0x06 (FAULT|CAL), temp_mc=92500',
+      'sysfs sim_period_ms cadence verified against jiffies delta',
+      '64/64 ring saturation -> kfifo_is_full() -> dropped++ (ENOSPC)',
+      'All 7 QEMU kernel-module stages PASSED (0 dmesg oops)'
+    ];
+
     container.innerHTML = [
       '<div class="chr-root">',
       '  <div class="chr-topbar">',
@@ -214,6 +228,7 @@
       '      <button type="button" class="chr-btn chr-btn--primary" data-chr="run-selftest">Run 7-Stage QEMU Selftest</button>',
       '    </div>',
       '    <div class="chr-selftest" data-chr="selftest-grid"></div>',
+      '    <div class="chr-selftest-log" data-chr="selftest-log">Click "Run 7-Stage QEMU Selftest" to verify ioctl, O_NONBLOCK, poll(), fault injection, and ENOSPC backpressure.</div>',
       '  </section>',
       '</div>'
     ].join('\n');
@@ -236,6 +251,7 @@
     var elCrc = q('crc-badge');
     var elSysfs = q('sysfs-out');
     var elSelftest = q('selftest-grid');
+    var elSelftestLog = q('selftest-log');
 
     function pushSample(isFault) {
       state.tickCount += 1;
@@ -322,7 +338,7 @@
           ['vibration_mg (int32)', s.vibMg + ' -> ' + (s.vibMg / 1000).toFixed(3) + ' g'],
           ['device_uid / seq', '0x' + s.deviceUid.toString(16).toUpperCase() + ' · #' + s.sequence],
           ['battery_mv / rssi', s.batteryMv + ' mV · ' + s.rssiDbm + ' dBm'],
-          ['flags / reserved[7]', '0x0' + s.flags.toString(16) + ' · zero-FPU ABI (40B)']
+          ['flags / reserved[7]', '0x' + s.flags.toString(16).padStart(2, '0') + ' · zero-FPU ABI (40B)']
         ];
         elAbi.innerHTML = '';
         fields.forEach(function (pair) {
@@ -355,6 +371,10 @@
         st.textContent = label;
         elSelftest.appendChild(st);
       });
+      if (state.selftestStage >= 0) {
+        var msgIdx = Math.min(state.selftestStage, SELT_ASSERTIONS.length - 1);
+        elSelftestLog.textContent = '[' + SELT_STAGES[msgIdx] + '] ' + SELT_ASSERTIONS[msgIdx];
+      }
     }
 
     var simTimer = null;
@@ -363,8 +383,10 @@
       simTimer = window.setInterval(function () {
         if (container.offsetParent === null) return;
         if (state.simEnabled) pushSample(false);
-        if (state.bridgeRunning && state.ring.length > 0 && (state.tickCount % 2 === 0 || !state.simEnabled)) {
-          popSample();
+        if (state.bridgeRunning && state.ring.length > 0) {
+          if (state.simPeriodMs >= 260 || state.tickCount % 2 === 0 || !state.simEnabled) {
+            popSample();
+          }
         }
       }, state.simPeriodMs);
     }

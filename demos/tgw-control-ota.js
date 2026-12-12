@@ -70,6 +70,8 @@
       '.ota-log-time{color:var(--text-muted,#94a3b8);}',
       '.ota-log-op{color:var(--accent,#2dd4bf);font-weight:600;}',
       '.ota-log-msg{color:var(--text-secondary,#cbd5e1);flex:1;min-width:180px;}',
+      '[data-theme="light"] .ota-btn--danger{color:#b91c1c;border-color:rgba(220,38,38,.4);}',
+      '[data-theme="light"] .ota-state--off{color:#b91c1c;border-color:rgba(220,38,38,.36);background:rgba(220,38,38,.09);}',
       '@media (max-width:860px){.ota-grid,.ota-slots{grid-template-columns:1fr;}}'
     ].join('\n');
     document.head.appendChild(style);
@@ -305,7 +307,7 @@
       elKpiMin.textContent = String(state.minVersion);
       elKpiNonce.textContent = String(state.lastNonce);
 
-      elTempVal.textContent = state.tempC.toFixed(1) + ' \u00B0C';
+      elTempVal.textContent = state.tempC.toFixed(1) + ' \u00B0C' + (state.tempC > 75.0 ? ' \u00B7 TRIP >75\u00B0C' : '');
       elWattsVal.textContent = state.watts + ' W';
 
       elRelayBadge.textContent = state.relay0 ? 'ENERGIZED (ON)' : 'TRIPPED (OFF)';
@@ -386,7 +388,10 @@
 
     q('ota-deploy').addEventListener('click', function () {
       if (state.otaBusy || state.pendingTrial) return;
-      if (container.offsetParent === null) return;
+      if (timerId) {
+        window.clearInterval(timerId);
+        timerId = null;
+      }
       state.otaBusy = true;
       var targetSlot = state.activeSlot === 'A' ? 'B' : 'A';
       var currentVer = state.slots[state.activeSlot].version;
@@ -402,11 +407,6 @@
 
       var chunk = 0;
       timerId = window.setInterval(function () {
-        if (container.offsetParent === null) {
-          window.clearInterval(timerId);
-          state.otaBusy = false;
-          return;
-        }
         chunk += 1;
         state.slots[targetSlot].status = 'FLASHING';
         elOtaBar.style.width = Math.round((chunk / 8) * 100) + '%';

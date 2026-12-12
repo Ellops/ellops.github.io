@@ -247,62 +247,59 @@
   /* ----- Interactive Engineering Lab Tabs & Demo Mounting ----- */
   const labTabs = document.querySelectorAll('[data-lab-tab]');
   const labPanels = document.querySelectorAll('[data-lab-panel]');
+  const labShell = document.querySelector('.lab-shell');
   const mountedDemos = new Set();
 
+  const DEMO_MOUNTS = {
+    reflow: { targetId: 'demo-reflow', fnName: 'mountReflowSim' },
+    iot: { targetId: 'demo-iot', fnName: 'mountIotTelemetry' },
+    github: { targetId: 'demo-github', fnName: 'mountGithubViz' },
+    tgw1: { targetId: 'demo-tgw1', fnName: 'mountRustTgw1' },
+    ota: { targetId: 'demo-ota', fnName: 'mountTgwControlOta' },
+    chardev: { targetId: 'demo-chardev', fnName: 'mountTgwChardev' },
+    rtengine: { targetId: 'demo-rtengine', fnName: 'mountTgwRtEngine' },
+    pysdk: { targetId: 'demo-pysdk', fnName: 'mountTgwPySdk' }
+  };
+
+  const renderDemoError = (target, key, message) => {
+    if (!target) return;
+    target.innerHTML = '';
+    const box = document.createElement('div');
+    box.style.cssText = 'padding:16px;border-radius:10px;border:1px solid rgba(248,113,113,0.45);background:rgba(248,113,113,0.08);font-family:var(--font-mono,monospace);font-size:0.82rem;color:var(--text-primary,#f1f5f9);';
+    box.textContent = `Unable to initialize "${key}" lab demo: ${message}. Try hard-refreshing the page.`;
+    target.appendChild(box);
+  };
+
   const mountDemo = (key) => {
-    if (mountedDemos.has(key) || !window.PortfolioDemos) return;
-    if (key === 'reflow' && typeof window.PortfolioDemos.mountReflowSim === 'function') {
-      const target = document.getElementById('demo-reflow');
-      if (target) {
-        window.PortfolioDemos.mountReflowSim(target);
-        mountedDemos.add(key);
-      }
-    } else if (key === 'iot' && typeof window.PortfolioDemos.mountIotTelemetry === 'function') {
-      const target = document.getElementById('demo-iot');
-      if (target) {
-        window.PortfolioDemos.mountIotTelemetry(target);
-        mountedDemos.add(key);
-      }
-    } else if (key === 'github' && typeof window.PortfolioDemos.mountGithubViz === 'function') {
-      const target = document.getElementById('demo-github');
-      if (target) {
-        window.PortfolioDemos.mountGithubViz(target);
-        mountedDemos.add(key);
-      }
-    } else if (key === 'tgw1' && typeof window.PortfolioDemos.mountRustTgw1 === 'function') {
-      const target = document.getElementById('demo-tgw1');
-      if (target) {
-        window.PortfolioDemos.mountRustTgw1(target);
-        mountedDemos.add(key);
-      }
-    } else if (key === 'ota' && typeof window.PortfolioDemos.mountTgwControlOta === 'function') {
-      const target = document.getElementById('demo-ota');
-      if (target) {
-        window.PortfolioDemos.mountTgwControlOta(target);
-        mountedDemos.add(key);
-      }
-    } else if (key === 'chardev' && typeof window.PortfolioDemos.mountTgwChardev === 'function') {
-      const target = document.getElementById('demo-chardev');
-      if (target) {
-        window.PortfolioDemos.mountTgwChardev(target);
-        mountedDemos.add(key);
-      }
-    } else if (key === 'rtengine' && typeof window.PortfolioDemos.mountTgwRtEngine === 'function') {
-      const target = document.getElementById('demo-rtengine');
-      if (target) {
-        window.PortfolioDemos.mountTgwRtEngine(target);
-        mountedDemos.add(key);
-      }
-    } else if (key === 'pysdk' && typeof window.PortfolioDemos.mountTgwPySdk === 'function') {
-      const target = document.getElementById('demo-pysdk');
-      if (target) {
-        window.PortfolioDemos.mountTgwPySdk(target);
-        mountedDemos.add(key);
-      }
+    if (mountedDemos.has(key)) return;
+    const spec = DEMO_MOUNTS[key];
+    if (!spec) return;
+    const target = document.getElementById(spec.targetId);
+    if (!target) return;
+
+    const demos = window.PortfolioDemos;
+    const mountFn = demos && demos[spec.fnName];
+    if (typeof mountFn !== 'function') {
+      const msg = `window.PortfolioDemos.${spec.fnName} is unavailable`;
+      console.error('[Lab]', msg);
+      renderDemoError(target, key, msg);
+      return;
+    }
+
+    try {
+      mountFn(target);
+      mountedDemos.add(key);
+    } catch (err) {
+      console.error(`[Lab] Failed mounting "${key}":`, err);
+      renderDemoError(target, key, err && err.message ? err.message : String(err));
     }
   };
 
   const activateLabTab = (key) => {
+    if (labShell) {
+      labShell.classList.add('is-revealed');
+    }
+
     labTabs.forEach((tab) => {
       const active = tab.dataset.labTab === key;
       tab.classList.toggle('is-active', active);
@@ -327,7 +324,8 @@
     // Mount the default active tab (or URL ?lab=reflow|iot|github|tgw1|ota|chardev|rtengine|pysdk)
     const params = new URLSearchParams(window.location.search);
     const initialLab = params.get('lab');
-    activateLabTab(['reflow', 'iot', 'github', 'tgw1', 'ota', 'chardev', 'rtengine', 'pysdk'].includes(initialLab) ? initialLab : 'reflow');
+    const validLabs = Object.keys(DEMO_MOUNTS);
+    activateLabTab(validLabs.includes(initialLab) ? initialLab : 'reflow');
 
     // Deep-link buttons on project cards that jump straight to a specific lab demo
     document.querySelectorAll('[data-launch-lab]').forEach((link) => {

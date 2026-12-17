@@ -354,108 +354,228 @@ main {
   background: var(--paper-white);
 }
 
-.detail {
-  position: relative;
-  margin: 56px 64px 0;
+/* Red-pen note, written on the sheet beside the lead. */
+.hero__avail {
+  margin: -4px 0 0;
 }
 
-.detail img {
+.markup {
+  display: inline-block;
+  padding: 10px 22px;
+  border: 2px solid var(--red);
+  border-radius: 40% 55% 45% 60% / 55% 40% 60% 45%;
+  background: var(--paper-white);
+  color: var(--red);
+  font: 600 21px/1.15 var(--font-display);
+  transform: rotate(-2deg);
+}
+
+/* Detail A: a printed serial log, reviewed in red pen. */
+.printout {
+  margin: 0;
+  padding: 36px 32px 0;
+}
+
+.printout__sheet {
+  border: 1.5px solid var(--ink);
+  background: var(--paper-white);
+}
+
+.printout__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 16px;
+  margin: 0;
+  padding: 8px 14px;
+  border-bottom: 1.5px solid var(--ink);
+  font: 600 16px/1.25 var(--font-display);
+}
+
+.printout__head span + span {
+  color: var(--ink-muted);
+}
+
+.printout__lines {
+  margin: 0;
+  padding: 10px 12px 12px 0;
+  list-style: none;
+  counter-reset: ln;
+  font: 12.5px/1.8 var(--font-mono);
+}
+
+.printout__lines li {
+  counter-increment: ln;
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) 30px;
+  align-items: start;
+}
+
+.printout__lines li::before {
+  content: counter(ln);
+  padding-right: 10px;
+  text-align: right;
+  color: var(--ink-muted);
+}
+
+.printout__lines code {
+  font-size: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.ring {
+  margin: 0 -2px;
+  padding: 1px 5px;
+  border: 1.5px solid var(--red);
+  border-radius: 45% 55% 50% 60% / 60% 45% 55% 45%;
+  white-space: nowrap;
+}
+
+.tick,
+.redlines li::before {
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  border: 1.5px solid var(--red);
+  border-radius: 50%;
+  color: var(--red);
+  font: 600 14px/1 var(--font-display);
+}
+
+.tick {
+  justify-self: end;
+  margin-top: 1px;
+}
+
+.printout figcaption {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px 24px;
+  align-items: start;
+  padding: 16px 0 26px;
+}
+
+.hero__caption {
+  font: 600 17px/1.25 var(--font-display);
+}
+
+.redlines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: rl;
+  color: var(--red);
+  font: 600 17px/1.3 var(--font-display);
+}
+
+.redlines li {
+  counter-increment: rl;
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+
+.redlines li + li {
+  margin-top: 5px;
+}
+
+.redlines li::before {
+  content: counter(rl);
+}
+
+/* Details B to D: the other projects, side by side. */
+.hero__more {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: auto 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1.5px solid var(--ink);
+}
+
+.hero__more li {
+  border-right: 1.5px solid var(--ink);
+}
+
+.hero__more li:last-child {
+  border-right: 0;
+}
+
+.mini {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 100%;
+  padding: 16px 16px 14px;
+  text-decoration: none;
+}
+
+.mini__img {
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1.5px solid var(--ink);
+  background: var(--paper);
+}
+
+.mini__img img,
+.mini__img svg {
   display: block;
   width: 100%;
-  border: 1.5px solid var(--ink);
-}
-
-.detail__leaders {
-  position: absolute;
-  inset: 0;
-  width: 100%;
   height: 100%;
-  overflow: visible;
+  object-fit: cover;
 }
 
-.detail__leaders line {
+.mini__img img[src*="roboldo"] {
+  object-position: center 30%;
+}
+
+.mini__img--sketch {
+  background-color: var(--paper-white);
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 12px 12px;
+}
+
+.sk * {
+  fill: none;
   stroke: var(--ink);
   stroke-width: 1.5;
   vector-effect: non-scaling-stroke;
 }
 
-/* A white halo under each leader keeps it readable over the dark render. */
-.detail__leaders .halo line {
-  stroke: #fff;
-  stroke-width: 4.5;
-}
-
-.detail__leaders circle {
+.sk-label {
+  font: 600 12px var(--font-display);
   fill: var(--ink);
-  stroke: #fff;
-  stroke-width: 0.5;
 }
 
-.balloon {
-  position: absolute;
-  width: 38px;
-  height: 38px;
-  margin: -19px 0 0 -19px;
-  display: grid;
-  place-items: center;
-  border: 1.5px solid var(--ink);
-  border-radius: 50%;
-  background: var(--paper-white);
-  font: 600 19px/1 var(--font-display);
+.mini__cap {
+  font: 600 18px/1.2 var(--font-display);
 }
 
-.markup {
-  position: absolute;
-  right: -40px;
-  top: -34px;
-  padding: 9px 20px;
-  border: 2px solid var(--red);
-  border-radius: 40% 55% 45% 60% / 55% 40% 60% 45%;
-  background: var(--paper-white);
+.mini__cap b {
+  display: block;
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+
+.mini__cap small {
+  display: block;
+  margin-top: 3px;
+  font: 400 14.5px/1.35 var(--font-body);
+  color: var(--ink-soft);
+}
+
+.mini:hover .mini__cap {
   color: var(--red);
-  font: 600 20px/1.1 var(--font-display);
-  transform: rotate(-3deg);
 }
 
-.hero__view figcaption {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 10px 24px;
-  align-items: end;
-  padding: 20px 24px 18px;
-  margin-top: auto;
-}
-
-.hero__caption {
-  font: 600 17px/1.2 var(--font-display);
-}
-
-.legend {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  counter-reset: legend;
-  font-size: 15px;
-  line-height: 1.5;
-}
-
-.legend li {
-  counter-increment: legend;
-  display: flex;
-  gap: 10px;
-  align-items: center;
-}
-
-.legend li::before {
-  content: counter(legend);
-  width: 22px;
-  height: 22px;
-  display: grid;
-  place-items: center;
-  border: 1.5px solid var(--ink);
-  border-radius: 50%;
-  font: 600 14px/1 var(--font-display);
-  flex: none;
+.mini:hover .mini__img {
+  border-color: var(--red);
 }
 
 /* ---------- Title blocks ---------- */
@@ -647,6 +767,22 @@ main {
   border: 1.5px solid var(--ink);
   aspect-ratio: 4 / 3;
   object-fit: cover;
+}
+
+.view--render img {
+  aspect-ratio: 2 / 1;
+  object-position: center 30%;
+}
+
+.dwg__credit {
+  padding-left: 12px;
+  border-left: 3px solid var(--red);
+  font: 600 17px/1.35 var(--font-display);
+}
+
+/* An odd card out spans the grid instead of leaving a hole. */
+.dwg-grid > .dwg:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
 }
 
 .dwg-grid {
@@ -1268,10 +1404,6 @@ main {
     border-top: 1.5px solid var(--ink);
   }
 
-  .detail {
-    margin: 48px 64px 0;
-  }
-
   .tb--hero,
   .tb--contact {
     grid-template-columns: 1fr 1fr;
@@ -1373,25 +1505,56 @@ main {
     font-size: 20px;
   }
 
-  .detail {
-    margin: 46px 34px 0 22px;
-  }
-
   .markup {
-    right: -28px;
-    top: -36px;
-    font-size: 17px;
+    font-size: 18px;
+    padding: 9px 18px;
   }
 
-  .balloon {
-    width: 32px;
-    height: 32px;
-    margin: -16px 0 0 -16px;
-    font-size: 16px;
+  .printout {
+    padding: 22px 14px 0;
   }
 
-  .hero__view figcaption {
+  .printout__lines {
+    font-size: 11.5px;
+    padding-right: 6px;
+  }
+
+  .printout__lines li {
+    grid-template-columns: 26px minmax(0, 1fr) 28px;
+  }
+
+  .printout__lines li::before {
+    padding-right: 6px;
+  }
+
+  .printout figcaption {
     grid-template-columns: 1fr;
+    padding-bottom: 20px;
+  }
+
+  .hero__more {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero__more li {
+    border-right: 0;
+    border-bottom: 1.5px solid var(--ink);
+  }
+
+  .hero__more li:last-child {
+    border-bottom: 0;
+  }
+
+  .mini {
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 14px;
+  }
+
+  .mini__img {
+    flex: none;
+    width: 112px;
   }
 
   .sheet-head {

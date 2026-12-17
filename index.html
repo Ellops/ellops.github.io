@@ -5,26 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" type="image/svg+xml" href="./images/favicon.svg" />
 
-  <title>Ewerton Vasconcelos Lopes — Embedded Systems, IoT &amp; Mechatronics Engineer</title>
+  <title>Ewerton Vasconcelos Lopes — Embedded Systems, Rust &amp; IoT Engineer</title>
 
-  <meta name="description" content="Portfolio of Ewerton Vasconcelos Lopes — Mechatronics Engineer specializing in Embedded Systems, IoT architectures, low-level firmware, and applied AI." />
+  <meta name="description" content="Portfolio of Ewerton Vasconcelos Lopes — embedded systems and Rust engineer: firmware, IoT backends and circuit boards. Open to freelance work." />
   <meta name="keywords" content="Ewerton Vasconcelos Lopes, Embedded Systems Engineer, Mechatronics, IoT, AIoT, C, C++, C++20, Lock-Free, DSP, Rust, Embedded Rust, Embassy, Loco.rs, Tokio, Axum, Assembly, Python, asyncio, Hypothesis, MicroPython, Linux Kernel, Drivers, kfifo, QEMU, TGW1, TGW2, Ed25519, HMAC-SHA256, OTA, ESP32, ESP32-C3, ESP-IDF, ESP8266, STM32, RP2040, ATmega, Arduino, Node.js, React, Docker, MQTT" />
 
   <!-- Open Graph -->
-  <meta property="og:title" content="Ewerton Vasconcelos Lopes — Embedded Systems &amp; IoT Engineer" />
-  <meta property="og:description" content="Mechatronics Engineer building embedded firmware, PCBs, and edge-to-cloud IoT systems, from a humanoid robot to hardware-tested signed OTA updates." />
+  <meta property="og:title" content="Ewerton Vasconcelos Lopes — Embedded Systems, Rust &amp; IoT Engineer" />
+  <meta property="og:description" content="Embedded and Rust engineer: firmware in Rust and C, IoT backends and circuit boards, with signed OTA updates tested on real hardware. Open to freelance work." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://ellops.github.io/" />
   <meta property="og:image" content="https://ellops.github.io/images/og-card.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Ewerton Vasconcelos Lopes, Embedded Systems, Firmware and IoT Engineer, with a 3D model of the Roboldo humanoid robot" />
+  <meta property="og:image:alt" content="Ewerton Vasconcelos Lopes, embedded and Rust engineer, drawn as an engineering sheet with a serial log of a signed OTA update and three other projects" />
   <meta name="twitter:card" content="summary_large_image" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=B612+Mono&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./index.css?v=20261218a" />
+  <link rel="stylesheet" href="./index.css?v=20261218b" />
 </head>
 
 <body>
@@ -53,37 +53,76 @@
       <div class="frame hero">
         <div class="hero__text">
           <h1>Ewerton<br>Vasconcelos<br>Lopes</h1>
-          <p class="hero__lead">Mechatronics engineer in Natal, Brazil. I design robots and circuit boards, and write the firmware that runs on them, in C, C++ and Rust.</p>
+          <p class="hero__lead">Embedded and Rust engineer in Natal, Brazil. I write firmware in Rust and C, build the backends it reports to, and design the circuit boards it runs on.</p>
+          <p class="hero__avail"><span class="markup markup--inline">Open to freelance work: Rust, embedded and IoT</span></p>
           <div class="hero__actions">
             <a class="btn btn--ink" href="#work">See the projects</a>
             <a class="btn" href="#lab">Open the live lab</a>
           </div>
         </div>
-        <figure class="hero__view">
-          <div class="detail">
-            <img src="./images/roboldo-assembled.webp" width="540" height="589" alt="Roboldo, a humanoid robot with a white 3D-printed body, servo arms and wheeled feet, modeled in Fusion 360" fetchpriority="high" />
-            <svg class="detail__leaders" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-              <g class="halo"><line x1="92" y1="17" x2="70" y2="35" /><line x1="93" y1="66" x2="66" y2="58" /><line x1="8" y1="93" x2="31" y2="87" /></g>
-              <g class="ink"><line x1="92" y1="17" x2="70" y2="35" /><line x1="93" y1="66" x2="66" y2="58" /><line x1="8" y1="93" x2="31" y2="87" /><circle cx="70" cy="35" r=".9" /><circle cx="66" cy="58" r=".9" /><circle cx="31" cy="87" r=".9" /></g>
-            </svg>
-            <span class="balloon" style="left:92%;top:17%">1</span>
-            <span class="balloon" style="left:93%;top:66%">2</span>
-            <span class="balloon" style="left:8%;top:93%">3</span>
-            <span class="markup" aria-hidden="true">In progress, 2026</span>
-          </div>
-          <figcaption>
-            <span class="hero__caption">Detail A: Roboldo, modeled in Fusion 360</span>
-            <ol class="legend">
-              <li>Servo joint, one of 16</li>
-              <li>3D-printed body shell</li>
-              <li>Wheeled foot</li>
-            </ol>
-          </figcaption>
-        </figure>
+        <div class="hero__view">
+          <figure class="printout">
+            <div class="printout__sheet">
+              <p class="printout__head"><span>Serial log, ESP32-C3 SuperMini</span><span>telemetry-node-esp32 (Rust)</span></p>
+              <ol class="printout__lines">
+                <li><code>INFO - [seq=7] sent 41B -&gt; ACK(seq=7, Ok)</code></li>
+                <li class="hit"><code>INFO - OTA offer v2 (617680 bytes): <span class="ring">Rejected BadSignature</span></code><span class="tick" aria-label="note 1">1</span></li>
+                <li><code>INFO - [seq=8] sent 41B -&gt; ACK(seq=8, Ok)</code></li>
+                <li><code>INFO - OTA offer v2 (617680 bytes): Downloading None</code></li>
+                <li class="hit"><code>WARN - OTA rejected: <span class="ring">Rejected HashMismatch</span> at 0 bytes</code><span class="tick" aria-label="note 2">2</span></li>
+                <li><code>INFO - [seq=9] sent 41B -&gt; ACK(seq=9, Ok)</code></li>
+                <li><code>INFO - [seq=10] sent 41B -&gt; ACK(seq=10, Ok)</code></li>
+                <li><code>INFO - OTA offer v2 (617680 bytes): Downloading None</code></li>
+                <li class="hit"><code>INFO - OTA image verified (617680 bytes, <span class="ring">signature and SHA-256 OK</span>)</code><span class="tick" aria-label="note 3">3</span></li>
+                <li><code>INFO - Rebooting into slot B for a trial boot</code></li>
+              </ol>
+            </div>
+            <figcaption>
+              <span class="hero__caption">Detail A: my Rust firmware taking signed updates over Wi-Fi</span>
+              <ol class="redlines">
+                <li>Signed with the wrong key: refused</li>
+                <li>Corrupted image: refused by the SHA-256 check</li>
+                <li>Good image: verified, then a trial boot</li>
+              </ol>
+            </figcaption>
+          </figure>
+          <ul class="hero__more" aria-label="More projects">
+            <li><a class="mini" href="#reflow">
+              <span class="mini__img"><img src="./images/reflow_proj.webp" alt="" loading="lazy" /></span>
+              <span class="mini__cap"><b>Detail B</b> Reflow oven controller<small>ESP32, C, PID</small></span>
+            </a></li>
+            <li><a class="mini" href="#iotcurrent">
+              <span class="mini__img mini__img--sketch"><svg viewBox="0 0 200 150" role="img" aria-label="Sketch: a current clamp on a mains cable, wired to an ESP8266 board and a battery">
+                <g class="sk">
+                  <path d="M0 112 H200 M0 120 H200" />
+                  <circle cx="46" cy="116" r="17" />
+                  <rect x="38" y="92" width="16" height="8" />
+                  <path d="M46 92 C46 66 70 54 92 54" />
+                  <rect x="92" y="30" width="74" height="42" />
+                  <rect x="101" y="39" width="22" height="22" />
+                  <path d="M138 36 h6 v8 h6 v-8 h6 v8" />
+                  <path d="M128 72 V80" />
+                  <rect x="100" y="80" width="62" height="19" /><rect x="162" y="86" width="4" height="7" />
+                  <path d="M172 26 a10 10 0 0 1 10 10 M172 18 a18 18 0 0 1 18 18" />
+                </g>
+                <g class="sk-label">
+                  <text x="24" y="146">SCT-013</text>
+                  <text x="94" y="24">ESP8266</text>
+                  <text x="108" y="94">1000 mAh</text>
+                </g>
+              </svg></span>
+              <span class="mini__cap"><b>Detail C</b> Battery current monitor<small>ESP8266, MQTT, Grafana</small></span>
+            </a></li>
+            <li><a class="mini" href="#roboldo">
+              <span class="mini__img"><img src="./images/roboldo-assembled.webp" alt="" loading="lazy" /></span>
+              <span class="mini__cap"><b>Detail D</b> Roboldo humanoid<small>UERN research, consulting</small></span>
+            </a></li>
+          </ul>
+        </div>
         <dl class="tb tb--hero">
           <div><dt>Drawn by</dt><dd>Ewerton Vasconcelos Lopes</dd></div>
-          <div><dt>Discipline</dt><dd>Embedded systems, firmware, IoT</dd></div>
-          <div><dt>Location</dt><dd>Natal, RN, Brazil</dd></div>
+          <div><dt>Discipline</dt><dd>Rust, embedded firmware, IoT</dd></div>
+          <div><dt>Location</dt><dd>Natal, Brazil (UTC&minus;3)</dd></div>
           <div><dt>Resume</dt><dd><a href="./images/resume.pdf" download>English</a> <a href="./images/resume_port.pdf" download>Português</a></dd></div>
           <div><dt>Contact</dt><dd><a href="mailto:ewerton.va.lopes@gmail.com">Email</a> <a href="https://github.com/Ellops" target="_blank" rel="noopener">GitHub</a> <a href="https://www.linkedin.com/in/ellops/" target="_blank" rel="noopener">LinkedIn</a></dd></div>
         </dl>
@@ -98,51 +137,11 @@
           <span class="sheet-no">Sheet 2 of 7</span>
         </header>
 
-        <article class="dwg dwg--wide" id="roboldo" aria-labelledby="roboldo-title">
-          <div class="dwg__body">
-            <div class="dwg__text">
-              <h3 id="roboldo-title">Roboldo, a humanoid robot</h3>
-              <p>The mechanical and electrical design of a humanoid robot: a 3D-printed body modeled in Fusion 360, and a power and servo board for a Raspberry Pi 5.</p>
-              <table class="bom">
-                <caption>Parts list</caption>
-                <thead><tr><th scope="col">Item</th><th scope="col">Qty</th><th scope="col">Part</th></tr></thead>
-                <tbody>
-                  <tr><td>1</td><td>16</td><td>Servo on a bearing-supported joint</td></tr>
-                  <tr><td>2</td><td>1</td><td>ROBOLDO MAIN v1 board: 2 layers, 2 oz copper, 72 &times; 100 mm, to JLCPCB rules</td></tr>
-                  <tr><td>3</td><td>2</td><td>PCA9685 servo driver</td></tr>
-                  <tr><td>4</td><td>1</td><td>3S LiPo into two buck converters: 6.0 V for servos, 5.1 V for logic, with E-Stop</td></tr>
-                  <tr><td>5</td><td>1</td><td>Raspberry Pi 5</td></tr>
-                </tbody>
-              </table>
-              <p class="dwg__note">Power budget sized with energy-balance scripts. Parts drawn from my own Eagle library.</p>
-              <div class="dwg__actions">
-                <button type="button" class="btn" data-lightbox="./images/roboldo-assembly.webp" data-caption="Roboldo assembly sequence, rendered from Fusion 360">Watch the assembly</button>
-                <a class="btn" href="https://github.com/ROBOLDO-UERN/Roboldo-Hardware-CAD" target="_blank" rel="noopener">CAD repository</a>
-              </div>
-            </div>
-            <div class="dwg__views dwg__views--3">
-              <button type="button" class="view" data-lightbox="./images/roboldo-pcb-top.webp" data-caption="View B: ROBOLDO MAIN v1, top">
-                <img src="./images/roboldo-pcb-top.webp" alt="Roboldo main board, top view, with two PCA9685 servo drivers" loading="lazy" />
-                <span>View B: main board, top</span>
-              </button>
-              <button type="button" class="view" data-lightbox="./images/roboldo-pcb-bottom.webp" data-caption="View C: ROBOLDO MAIN v1, bottom">
-                <img src="./images/roboldo-pcb-bottom.webp" alt="Roboldo main board, bottom view with power traces" loading="lazy" />
-                <span>View C: main board, bottom</span>
-              </button>
-              <button type="button" class="view view--sheet" data-lightbox="./images/roboldo-schematic.webp" data-caption="Power schematic, sheet 1 of 4">
-                <img src="./images/roboldo-schematic.webp" alt="Roboldo power schematic" loading="lazy" />
-                <span>Power schematic</span>
-              </button>
-            </div>
-          </div>
-          <dl class="tb tb--mini"><div><dt>Project</dt><dd>Roboldo</dd></div><div><dt>Year</dt><dd>2026</dd></div><div><dt>Tools</dt><dd>Fusion 360, Eagle, 3D printing</dd></div><div><dt>Source</dt><dd><a href="https://github.com/ROBOLDO-UERN/Roboldo-Hardware-CAD" target="_blank" rel="noopener">ROBOLDO-UERN</a></dd></div></dl>
-        </article>
-
         <article class="dwg dwg--wide" id="tgw" aria-labelledby="tgw-title">
           <div class="dwg__body">
             <div class="dwg__text">
-              <h3 id="tgw-title">TGW telemetry suite, with signed OTA updates</h3>
-              <p>One binary protocol, byte for byte the same in six repositories: bare-metal firmware, a gateway, a Linux driver, a C++ engine and a Python SDK. Every repository runs its tests in CI.</p>
+              <h3 id="tgw-title">TGW telemetry suite, mostly in Rust</h3>
+              <p>One binary protocol, byte for byte the same in six repositories: Rust firmware for the ESP32-C3, a Rust gateway, the signed OTA engine, a Linux driver, a C++ engine and a Python SDK. Every repository runs its tests in CI.</p>
               <table class="bom bom--repos">
                 <caption>Repositories</caption>
                 <tbody>
@@ -189,6 +188,31 @@
           <dl class="tb tb--mini"><div><dt>Project</dt><dd>TGW suite</dd></div><div><dt>Year</dt><dd>2026</dd></div><div><dt>Tools</dt><dd>Rust, C, C++20, Python, QEMU</dd></div><div><dt>Source</dt><dd><a href="https://github.com/Ellops/telemetry-gateway" target="_blank" rel="noopener">Ellops/telemetry-gateway</a></dd></div></dl>
         </article>
         <div class="dwg-grid">
+          <article class="dwg" id="figuresloja" aria-labelledby="figuresloja-title">
+            <div class="dwg__stack">
+              <h3 id="figuresloja-title">FiguresLoja, a shop backend in Rust</h3>
+              <p>The REST API behind FiguresLoja, an online shop for resin figures that are 3D-printed and painted to order. I wrote its Rust backend: catalog, cart, checkout and the order pipeline.</p>
+              <figure class="diagram">
+                <div class="flow-wrap"><ol class="flow" aria-label="FiguresLoja request path">
+<li class="flow__node"><strong>Vue storefront</strong><span>JWT in the Authorization header</span></li>
+<li class="flow__edge flow__edge--both" aria-hidden="true"><span>JSON over HTTP</span><i class="flow__arrow"></i></li>
+<li class="flow__node"><strong>Axum API</strong><span>21 endpoints, customer and admin roles</span></li>
+<li class="flow__edge" aria-hidden="true"><span>SQLx transactions</span><i class="flow__arrow"></i></li>
+<li class="flow__node"><strong>SQLite</strong><span>WAL mode, migrations, seed data</span></li>
+</ol></div>
+              </figure>
+              <table class="bom bom--spec">
+                <caption>Built</caption>
+                <tbody>
+                  <tr><th scope="row">Checkout</th><td>One transaction: checks stock, writes the order, decrements stock, clears the cart</td></tr>
+                  <tr><th scope="row">Orders</th><td>confirmed, printing, painting, shipped, delivered; cancelling restores stock</td></tr>
+                  <tr><th scope="row">Accounts</th><td>Argon2 password hashes, JWT bearer tokens, admin-only catalog edits</td></tr>
+                  <tr><th scope="row">Tests</th><td>6 end-to-end API tests: sign-up, catalog, cart, checkout, cancelling, order status</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <dl class="tb tb--mini"><div><dt>Year</dt><dd>2026</dd></div><div><dt>Tools</dt><dd>Rust, Axum 0.8, SQLx, SQLite</dd></div><div><dt>Source</dt><dd><a href="https://github.com/Misians/FiguresLoja/tree/main/backend" target="_blank" rel="noopener">Misians/FiguresLoja</a></dd></div></dl>
+          </article>
           <article class="dwg" id="iotcurrent" aria-labelledby="iotcurrent-title">
             <div class="dwg__stack">
               <h3 id="iotcurrent-title">iotcurrent, a battery AC current monitor</h3>
@@ -214,6 +238,39 @@
             </div>
             <dl class="tb tb--mini"><div><dt>Year</dt><dd>2023</dd></div><div><dt>Tools</dt><dd>C, ESP8266 RTOS SDK, MQTT</dd></div><div><dt>Source</dt><dd><a href="https://github.com/Ellops/iotcurrent" target="_blank" rel="noopener">Ellops/iotcurrent</a></dd></div></dl>
           </article>
+          <article class="dwg" id="reflow" aria-labelledby="reflow-title">
+            <div class="dwg__stack">
+              <h3 id="reflow-title">Reflow oven controller</h3>
+              <p>An ESP32 controller (ESP-IDF, FreeRTOS) that turns a standard electric oven into an SMD reflow oven: 4 Hz thermocouple reads over SPI, a filtered-derivative PID, and live tuning through an embedded HTTP server and a Python client.</p>
+              <button type="button" class="view view--photo" data-lightbox="./images/reflow_proj.webp" data-caption="Reflow oven controller, hand-built prototype">
+                <img src="./images/reflow_proj.webp" alt="Hand-built reflow oven controller board with an ESP32 and wiring" loading="lazy" />
+                <span>Photo 1: the hand-built controller</span>
+              </button>
+              <div class="dwg__actions"><a class="btn" href="#lab" data-launch-lab="reflow">Try the PID demo</a></div>
+            </div>
+            <dl class="tb tb--mini"><div><dt>Tools</dt><dd>C, ESP-IDF, FreeRTOS, Python</dd></div><div><dt>Source</dt><dd><a href="https://github.com/Ellops/iotoven" target="_blank" rel="noopener">Ellops/iotoven</a></dd></div></dl>
+          </article>
+          <article class="dwg" id="roboldo" aria-labelledby="roboldo-title">
+            <div class="dwg__stack">
+              <h3 id="roboldo-title">Roboldo, a humanoid robot at UERN</h3>
+              <p class="dwg__credit">A master&rsquo;s research project at UERN, which owns the design. I work on it as an outside consultant.</p>
+              <p>I help with the mechanical and electrical design: the 3D-printed body, modeled in Fusion 360, and a power and servo board for a Raspberry Pi 5.</p>
+              <button type="button" class="view view--photo view--render" data-lightbox="./images/roboldo-assembled.webp" data-caption="Roboldo, rendered from Fusion 360. Design owned by UERN.">
+                <img src="./images/roboldo-assembled.webp" alt="Roboldo, a humanoid robot with a white 3D-printed body, servo arms and wheeled feet, modeled in Fusion 360" loading="lazy" />
+                <span>Render: the body in Fusion 360</span>
+              </button>
+              <table class="bom bom--spec">
+                <caption>Main points</caption>
+                <tbody>
+                  <tr><th scope="row">Body</th><td>16 servos on bearing-supported joints, wheeled feet</td></tr>
+                  <tr><th scope="row">Board</th><td>2 layers, 72 &times; 100 mm, two PCA9685 servo drivers</td></tr>
+                  <tr><th scope="row">Power</th><td>3S LiPo, 6.0 V for servos and 5.1 V for logic, with E-Stop</td></tr>
+                </tbody>
+              </table>
+              <div class="dwg__actions"><a class="btn" href="https://github.com/ROBOLDO-UERN/Roboldo-Hardware-CAD" target="_blank" rel="noopener">UERN&rsquo;s CAD repository</a></div>
+            </div>
+            <dl class="tb tb--mini"><div><dt>Year</dt><dd>2026</dd></div><div><dt>Role</dt><dd>Consultant</dd></div><div><dt>Owner</dt><dd>UERN</dd></div></dl>
+          </article>
           <article class="dwg" id="saiot" aria-labelledby="saiot-title">
             <div class="dwg__stack">
               <h3 id="saiot-title">SAIOT, a university IoT platform</h3>
@@ -230,18 +287,6 @@
               <div class="dwg__actions"><a class="btn" href="https://dev.saiot2.ect.ufrn.br/login" target="_blank" rel="noopener">Visit the platform</a></div>
             </div>
             <dl class="tb tb--mini"><div><dt>Years</dt><dd>2021 to 2024</dd></div><div><dt>Tools</dt><dd>C/C++, Node.js, React, Docker</dd></div><div><dt>Where</dt><dd>UFRN, Natal</dd></div></dl>
-          </article>
-          <article class="dwg" id="reflow" aria-labelledby="reflow-title">
-            <div class="dwg__stack">
-              <h3 id="reflow-title">Reflow oven controller</h3>
-              <p>An ESP32 controller (ESP-IDF, FreeRTOS) that turns a standard electric oven into an SMD reflow oven: 4 Hz thermocouple reads over SPI, a filtered-derivative PID, and live tuning through an embedded HTTP server and a Python client.</p>
-              <button type="button" class="view view--photo" data-lightbox="./images/reflow_proj.webp" data-caption="Reflow oven controller, hand-built prototype">
-                <img src="./images/reflow_proj.webp" alt="Hand-built reflow oven controller board with an ESP32 and wiring" loading="lazy" />
-                <span>Photo 1: the hand-built controller</span>
-              </button>
-              <div class="dwg__actions"><a class="btn" href="#lab" data-launch-lab="reflow">Try the PID demo</a></div>
-            </div>
-            <dl class="tb tb--mini"><div><dt>Tools</dt><dd>C, ESP-IDF, FreeRTOS, Python</dd></div><div><dt>Source</dt><dd><a href="https://github.com/Ellops/iotoven" target="_blank" rel="noopener">Ellops/iotoven</a></dd></div></dl>
           </article>
           <article class="dwg" id="attendance" aria-labelledby="attendance-title">
             <div class="dwg__stack">
@@ -433,7 +478,7 @@
             <tr>
               <td class="rev__when">May 2023 to now</td>
               <td class="rev__role"><strong>Freelance embedded systems and Edge AI specialist</strong><span>Upwork, Workana and direct clients</span></td>
-              <td><ul><li>Delivered 20+ IoT products for 4&ndash;5 clients: schematics, firmware, hand-built prototypes and manufacturing files.</li><li>Built an Edge AI queue monitor (YOLO on a Raspberry Pi 5 with Hailo-8), an ESP sensor that detects mice from high-frequency I2S audio, and a BLE health sensor.</li><li>Connected ESP devices to Dockerized MQTT, InfluxDB and Grafana backends with local circular logging and offline failover.</li><li>Wrote and graded coding and embedded-systems tasks for LLM training (Outlier AI), and bilingual technical docs for clients.</li></ul></td>
+              <td><ul><li>Delivered 20+ IoT products for 4&ndash;5 clients: schematics, firmware, hand-built prototypes and manufacturing files.</li><li>Built an Edge AI queue monitor (YOLO on a Raspberry Pi 5 with Hailo-8), an ESP sensor that detects mice from high-frequency I2S audio, and a BLE health sensor.</li><li>Connected ESP devices to Dockerized MQTT, InfluxDB and Grafana backends with local circular logging and offline failover.</li><li>Consulting on the mechanical and electrical design of <a href="#roboldo">Roboldo</a>, a humanoid robot built for a master&rsquo;s research project at UERN (2026).</li><li>Wrote and graded coding and embedded-systems tasks for LLM training (Outlier AI), and bilingual technical docs for clients.</li></ul></td>
             </tr>
             <tr>
               <td class="rev__when">May 2024 to May 2025</td>
@@ -475,9 +520,10 @@
           <span class="sheet-no">Sheet 5 of 7</span>
         </header>
         <ol class="notes">
-          <li><strong>Firmware.</strong> C, C++20 (lock-free, DSP), Rust (no_std, Embassy) and assembly. ESP-IDF on ESP32, ESP32-C3 and ESP8266; RP2040 with PIO; STM32; ATmega and Arduino; MicroPython; Linux kernel drivers. Ed25519-signed A/B OTA updates.</li>
+          <li><strong>Rust.</strong> Bare-metal firmware on the ESP32-C3 (no_std, Embassy, esp-hal); web backends and async services with Axum, Tokio, Loco.rs, SQLx and SeaORM; Ed25519 signing (ed25519-dalek) and a pure-Rust HMAC-SHA256; core crates with no unsafe code, tested in CI.</li>
+          <li><strong>Firmware.</strong> C, C++20 (lock-free, DSP), Rust and assembly. ESP-IDF on ESP32, ESP32-C3 and ESP8266; RP2040 with PIO; STM32; ATmega and Arduino; MicroPython; Linux kernel drivers. Ed25519-signed A/B OTA updates.</li>
           <li><strong>Protocols.</strong> My TGW1 and TGW2 binary protocols (CRC-16, TLV), HMAC-SHA256 with anti-replay, MQTT with Home Assistant discovery, TCP/IP, WebSockets and device provisioning.</li>
-          <li><strong>Software and infrastructure.</strong> Rust (Loco.rs, Axum, Tokio), Python (asyncio, mypy strict, Hypothesis fuzzing, AI and data), JavaScript, Node.js and React. QEMU and CI with ASan, UBSan and TSan; Docker; InfluxDB and Grafana; MySQL, SQLite and Redis; Git on Linux and Windows.</li>
+          <li><strong>Software and infrastructure.</strong> Python (asyncio, mypy strict, Hypothesis fuzzing, AI and data), JavaScript, Node.js and React. QEMU and CI with ASan, UBSan and TSan; Docker; InfluxDB and Grafana; MySQL, SQLite and Redis; Git on Linux and Windows.</li>
           <li><strong>Hardware and CAD.</strong> Mechanical CAD in Fusion 360, schematics and PCB layout in Eagle to JLCPCB rules, 3D printing, hand-built prototypes, oscilloscope and logic analyzer work.</li>
           <li><strong>Languages.</strong> Portuguese (native), English (advanced), Spanish and German (basic).</li>
         </ol>
@@ -496,7 +542,7 @@
             <span class="sheet-no">Sheet 6 of 7</span>
           </header>
           <p class="about__lead">I&rsquo;m a mechatronics engineer from UFRN in Natal, Brazil. For more than four years I&rsquo;ve taken embedded products from schematic to working prototype: for clients, for a university IoT platform, and for my own projects.</p>
-          <p>I hand-build my prototypes, write their firmware in C, C++ or Rust, and connect them to backends I can run and test myself. Right now I&rsquo;m designing the body and power electronics of Roboldo, a humanoid robot, and extending my TGW telemetry suite, whose signed OTA updates now run on real ESP32-C3 hardware. I work in Portuguese and English.</p>
+          <p>I hand-build my prototypes, write their firmware in Rust, C or C++, and connect them to backends I can run and test myself. My TGW telemetry suite is mostly Rust, and its signed OTA updates now run on real ESP32-C3 hardware. I also consult on the design of Roboldo, a humanoid robot built for a master&rsquo;s research project at UERN. I work in Portuguese and English, and I&rsquo;m open to freelance work.</p>
         </div>
       </div>
     </section>
@@ -505,7 +551,7 @@
       <div class="frame">
         <header class="sheet-head">
           <h2 id="contact-title">Contact</h2>
-          <p>Open to embedded, firmware and IoT roles and collaborations. Email is the fastest way to reach me.</p>
+          <p>Open to freelance projects in Rust, embedded firmware and IoT, and to full-time roles. Email is the fastest way to reach me.</p>
           <span class="sheet-no">Sheet 7 of 7</span>
         </header>
         <dl class="tb tb--contact">

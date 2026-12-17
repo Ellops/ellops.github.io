@@ -1772,3 +1772,75 @@ main {
     scroll-behavior: auto !important;
   }
 }
+
+/* ---------- spikeguard fault chart (Section E) ---------- */
+/* Labels are page text; only the SVG strips stretch, so type stays legible. */
+.fault-fig .fc-label {
+  margin: 0 0 4px;
+  font: 600 16px/1.2 var(--font-display);
+}
+
+.fault-fig .fc-plot + .fc-label,
+.fault-fig .fc-svg--ticks + .fc-label {
+  margin-top: 14px;
+}
+
+.fault-fig .fc-plot {
+  position: relative;
+}
+
+.fault-fig .fc-svg {
+  display: block;
+  width: 100%;
+  height: 70px;
+  overflow: visible;
+}
+
+.fault-fig .fc-svg--ticks {
+  height: 16px;
+}
+
+.fault-fig .fc-env,
+.fault-fig .fc-base,
+.fault-fig .fc-tick,
+.fault-fig .fc-fault {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+
+.fault-fig .fc-env {
+  stroke: var(--ink-muted);
+  stroke-width: 1;
+}
+
+.fault-fig .fc-base {
+  stroke: var(--rule);
+  stroke-width: 1;
+}
+
+.fault-fig .fc-tick {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+.fault-fig .fc-tick--false {
+  stroke: var(--ink-muted);
+}
+
+.fault-fig .fc-fault {
+  stroke: var(--red);
+  stroke-width: 2;
+}
+
+.fault-fig .fc-note {
+  position: absolute;
+  top: -2px;
+  left: calc(var(--fx) + 6px);
+  font: 600 15px/1.1 var(--font-display);
+  color: var(--red);
+  white-space: nowrap;
+}
+
+.fault-fig .fc-bad {
+  color: var(--red);
+}

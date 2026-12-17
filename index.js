@@ -26,34 +26,8 @@
     yearEl.textContent = new Date().getFullYear();
   }
 
-  /* ----- Theme Toggle (Dark / Light) ----- */
-  const themeToggle = document.getElementById('theme-toggle');
-  const root = document.documentElement;
-  const savedTheme = localStorage.getItem('portfolio-theme');
-
-  if (savedTheme === 'light' || savedTheme === 'dark') {
-    root.setAttribute('data-theme', savedTheme);
-  }
-
-  const syncThemeLabel = () => {
-    if (!themeToggle) return;
-    const isDark = root.getAttribute('data-theme') !== 'light';
-    themeToggle.setAttribute(
-      'aria-label',
-      isDark ? 'Switch to light theme' : 'Switch to dark theme'
-    );
-  };
-
-  syncThemeLabel();
-
-  if (themeToggle) {
-    themeToggle.addEventListener('click', () => {
-      const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-      root.setAttribute('data-theme', next);
-      localStorage.setItem('portfolio-theme', next);
-      syncThemeLabel();
-    });
-  }
+  /* ----- The page is a light drawing sheet; the Lab demos read data-theme to pick their light colors ----- */
+  document.documentElement.setAttribute('data-theme', 'light');
 
   /* ----- Mobile Navigation Drawer ----- */
   const navToggle = document.getElementById('nav-toggle');

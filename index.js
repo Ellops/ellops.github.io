@@ -200,6 +200,34 @@
   const lightboxImg = document.getElementById('lightbox-img');
   const lightboxCaption = document.getElementById('lightbox-caption');
 
+  /* ----- Lab: simple view by default, full dashboard on demand ----- */
+  document.querySelectorAll('[data-lab-full]').forEach((btn) => {
+    const panel = btn.closest('.lab-panel');
+    if (!panel) return;
+    btn.addEventListener('click', () => {
+      const full = panel.classList.toggle('is-full');
+      btn.setAttribute('aria-pressed', String(full));
+      btn.textContent = full ? 'Show simple view' : 'Show full dashboard';
+      // Canvas-based demos measure their size on resize.
+      window.dispatchEvent(new Event('resize'));
+    });
+  });
+
+  /* ----- 3D render: swap the still image for the assembly animation on demand ----- */
+  document.querySelectorAll('[data-render-play]').forEach((btn) => {
+    const img = btn.closest('.render-stage')?.querySelector('img[data-anim]');
+    const label = btn.querySelector('[data-render-label]');
+    const icon = btn.querySelector('[aria-hidden="true"]');
+    if (!img) return;
+    btn.addEventListener('click', () => {
+      const playing = btn.getAttribute('aria-pressed') === 'true';
+      img.src = playing ? img.dataset.still : img.dataset.anim;
+      btn.setAttribute('aria-pressed', String(!playing));
+      if (label) label.textContent = playing ? 'Play assembly animation' : 'Show still image';
+      if (icon) icon.textContent = playing ? '\u25B6' : '\u25A0';
+    });
+  });
+
   if (lightbox && lightboxImg && lightboxCaption) {
     let lastFocused = null;
 
@@ -218,7 +246,7 @@
       if (lightbox.hidden) return;
       lightbox.hidden = true;
       document.body.style.overflow = '';
-      lightboxImg.src = '';
+      lightboxImg.removeAttribute('src');
       if (lastFocused && typeof lastFocused.focus === 'function') {
         lastFocused.focus();
       }

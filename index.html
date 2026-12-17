@@ -13,15 +13,21 @@
 
   <!-- Open Graph -->
   <meta property="og:title" content="Ewerton Vasconcelos Lopes — Embedded Systems &amp; IoT Engineer" />
-  <meta property="og:description" content="Mechatronics Engineer crafting low-level firmware, cloud-connected IoT platforms, and edge-to-cloud AI hardware." />
+  <meta property="og:description" content="Mechatronics Engineer building embedded firmware, PCBs, and edge-to-cloud IoT systems, from a humanoid robot to hardware-tested signed OTA updates." />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ellops.github.io/" />
+  <meta property="og:image" content="https://ellops.github.io/images/og-card.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Ewerton Vasconcelos Lopes, Embedded Systems, Firmware and IoT Engineer, with a 3D model of the Roboldo humanoid robot" />
+  <meta name="twitter:card" content="summary_large_image" />
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="./index.css?v=20261212b" />
+  <link rel="stylesheet" href="./index.css?v=20261217c" />
 </head>
 
 <body>
@@ -115,12 +121,17 @@
                 <path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.98 10.98 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14v3.18c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
               </svg>
             </a>
+            <a href="https://www.linkedin.com/in/ellops/" target="_blank" rel="noopener" class="icon-link" aria-label="LinkedIn Profile" title="LinkedIn">
+              <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+              </svg>
+            </a>
           </div>
 
           <dl class="hero__metrics">
             <div class="metric">
-              <dt class="metric__label">IoT R&amp;D Experience</dt>
-              <dd class="metric__value">3+ Years</dd>
+              <dt class="metric__label">Embedded &amp; IoT Exp.</dt>
+              <dd class="metric__value">4+ Years</dd>
             </div>
             <div class="metric">
               <dt class="metric__label">Academic Honor</dt>
@@ -134,13 +145,10 @@
         </div>
 
         <!-- Hardware & Systems Spec Panel -->
-        <aside class="spec-card reveal" aria-label="Engineering Focus Summary">
+        <aside class="spec-card reveal" aria-label="Highlights">
           <div class="spec-card__header">
-            <div class="spec-card__dots" aria-hidden="true">
-              <span></span><span></span><span></span>
-            </div>
-            <span class="spec-card__title">system_profile.cfg</span>
-            <span class="spec-card__badge">ONLINE</span>
+            <span class="spec-card__title">Highlights</span>
+            <span class="spec-card__badge">2026</span>
           </div>
 
           <div class="spec-card__body">
@@ -153,8 +161,8 @@
                 </svg>
               </div>
               <div>
-                <h2 class="spec-row__title">Firmware &amp; Microcontrollers</h2>
-                <p class="spec-row__desc">C, C++20, Rust (no_std / Embassy), Linux Kernel Drivers, ESP-IDF (ESP32-C3/8266), RP2040 &amp; STM32</p>
+                <h2 class="spec-row__title">Signed OTA, tested on hardware</h2>
+                <p class="spec-row__desc">An ESP32-C3 installs Ed25519-signed updates and rolls back by itself: 5 of 5 test cases passed.</p>
               </div>
             </div>
 
@@ -168,8 +176,8 @@
                 </svg>
               </div>
               <div>
-                <h2 class="spec-row__title">Connected IoT &amp; Protocols</h2>
-                <p class="spec-row__desc">TGW1/TGW2 Binary TCP (CRC-16, TLV, HMAC-SHA256, Ed25519 OTA), MQTT, Modbus &amp; WebSockets</p>
+                <h2 class="spec-row__title">40+ device IoT platform</h2>
+                <p class="spec-row__desc">A shared ESP32 C/C++ device library for UFRN&rsquo;s SAIOT platform (2021&ndash;2024).</p>
               </div>
             </div>
 
@@ -183,8 +191,8 @@
                 </svg>
               </div>
               <div>
-                <h2 class="spec-row__title">Cloud, AI &amp; Backend</h2>
-                <p class="spec-row__desc">Rust (Loco.rs, Axum, Tokio), Python 3.11+ (asyncio / AI), Node.js, React, Docker &amp; SQL</p>
+                <h2 class="spec-row__title">Two papers, one registered program</h2>
+                <p class="spec-row__desc">IEEE MetroInd4.0&amp;IoT 2023 &middot; Revista ft 2026 &middot; AcessaECT (INPI, 2022).</p>
               </div>
             </div>
 
@@ -197,14 +205,14 @@
                 </svg>
               </div>
               <div>
-                <h2 class="spec-row__title">Mechatronics &amp; CAD</h2>
-                <p class="spec-row__desc">Mechanical &amp; electrical CAD, hardware prototyping &amp; control loops</p>
+                <h2 class="spec-row__title">Robot power &amp; servo PCB</h2>
+                <p class="spec-row__desc">ROBOLDO MAIN v1: 2-layer, 2 oz, 72 &times; 100 mm, for a Raspberry Pi 5 and 16 servos.</p>
               </div>
             </div>
           </div>
 
           <div class="spec-card__footer">
-            <span class="mono-dim">UFRN &middot; B.Sc. Science &amp; Tech (2022) &middot; Mechatronics Eng.</span>
+            <span class="mono-dim">UFRN &middot; B.Sc. Science &amp; Tech (2023) &middot; Mechatronics Eng. (2026)</span>
           </div>
         </aside>
       </div>
@@ -228,17 +236,200 @@
 
         <div class="projects-grid">
 
-          <!-- Project 1: SAIOT -->
-          <article class="project-card project-card--featured reveal" data-categories="iot embedded">
-            <div class="project-card__media project-card__media--browser">
-              <div class="browser-chrome" aria-hidden="true">
-                <span></span><span></span><span></span>
-                <div class="browser-chrome__url">dev.saiot2.ect.ufrn.br/login</div>
+          <!-- Project 1: Roboldo (featured) -->
+          <article class="project-card project-card--featured reveal" data-categories="embedded">
+            <div class="project-card__media project-card__media--render">
+              <figure class="render-stage">
+                <img src="./images/roboldo-assembled.webp" data-still="./images/roboldo-assembled.webp" data-anim="./images/roboldo-assembly.webp" width="540" height="589" alt="Roboldo humanoid robot modeled in Fusion 360: white 3D-printed body, tablet face, servo arms, and wheeled feet" loading="lazy" />
+                <button type="button" class="render-stage__play" data-render-play aria-pressed="false">
+                  <span aria-hidden="true">&#9654;</span><span data-render-label>Play assembly animation</span>
+                </button>
+              </figure>
+              <div class="render-thumbs">
+                <button type="button" class="media-zoom render-thumb" data-lightbox="./images/roboldo-pcb-top.webp" data-caption="ROBOLDO MAIN v1 &mdash; 3D view, top (2-layer, 2 oz, 72 &times; 100 mm)" aria-label="Enlarge the main PCB, top view">
+                  <img src="./images/roboldo-pcb-top.webp" alt="Roboldo main PCB, top view with two PCA9685 servo drivers and power section" loading="lazy" />
+                  <span class="render-thumb__label">PCB &middot; top</span>
+                </button>
+                <button type="button" class="media-zoom render-thumb" data-lightbox="./images/roboldo-pcb-bottom.webp" data-caption="ROBOLDO MAIN v1 &mdash; 3D view, bottom" aria-label="Enlarge the main PCB, bottom view">
+                  <img src="./images/roboldo-pcb-bottom.webp" alt="Roboldo main PCB, bottom view with power traces" loading="lazy" />
+                  <span class="render-thumb__label">PCB &middot; bottom</span>
+                </button>
+                <button type="button" class="media-zoom render-thumb" data-lightbox="./images/roboldo-schematic.webp" data-caption="ROBOLDO MAIN v1 &mdash; power schematic, sheet 1 of 4" aria-label="Enlarge the power schematic">
+                  <img src="./images/roboldo-schematic.webp" alt="Roboldo main board power schematic sheet" loading="lazy" />
+                  <span class="render-thumb__label">Schematic</span>
+                </button>
               </div>
-              <button type="button" class="media-zoom" data-lightbox="./images/saiot_proj.png" data-caption="SAIOT — Cloud IoT Platform &amp; Device Ecosystem (UFRN)" aria-label="Enlarge SAIOT project screenshot">
-                <img src="./images/saiot_proj.png" alt="SAIOT cloud IoT platform login and MQTT interface" loading="lazy" />
-                <span class="media-zoom__hint">Click to inspect</span>
-              </button>
+            </div>
+
+            <div class="project-card__content">
+              <div class="project-card__meta">
+                <span class="badge badge--accent">Robotics &middot; 2026</span>
+                <span class="badge">Mechanical + Electrical</span>
+              </div>
+
+              <h3 class="project-card__title">Roboldo &mdash; Humanoid Robot Body &amp; Electrical Design</h3>
+
+              <p class="project-card__desc">
+                Mechanical and electrical design of a humanoid robot: a 3D-printed body modeled in Fusion 360 and a custom power and servo-control board for a Raspberry Pi 5.
+              </p>
+
+              <div class="project-card__contributions">
+                <h4 class="mini-label">Key Contributions</h4>
+                <ul class="check-list">
+                  <li><strong>Body:</strong> 16 servos, bearing-supported joints, and wheeled feet, designed for 3D printing.</li>
+                  <li><strong>Main PCB (ROBOLDO MAIN v1):</strong> 2-layer, 2 oz copper, 72 &times; 100 mm to JLCPCB rules, with two PCA9685 servo drivers.</li>
+                  <li><strong>Power:</strong> 3S LiPo into dual buck converters (6.0 V servos / 5.1 V logic) with E-Stop protection, sized with energy-balance scripts.</li>
+                  <li>An Eagle component library for the robot&rsquo;s parts.</li>
+                </ul>
+              </div>
+
+              <ul class="tag-list" aria-label="Technologies applied">
+                <li>Fusion 360</li>
+                <li>Eagle</li>
+                <li>PCB Design</li>
+                <li>Raspberry Pi 5</li>
+                <li>PCA9685</li>
+                <li>3S LiPo &middot; Buck</li>
+                <li>3D Printing</li>
+              </ul>
+
+              <div class="project-card__actions">
+                <a href="https://github.com/ROBOLDO-UERN/Roboldo-Hardware-CAD" target="_blank" rel="noopener" class="btn btn--primary btn--sm">
+                  <span>CAD Repository</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2: TGW Telemetry Suite (featured) -->
+          <article class="project-card project-card--featured reveal" data-categories="embedded iot">
+            <div class="project-card__media project-card__media--diagram">
+              <p class="diagram__caption">Data path</p>
+              <div class="flow-wrap">
+                <ol class="flow" aria-label="TGW data path from the ESP32-C3 node to the gateway">
+                  <li class="flow__node flow__node--accent"><strong>ESP32-C3 node</strong><span>Rust #![no_std] &middot; Embassy</span></li>
+                  <li class="flow__edge flow__edge--both" aria-hidden="true"><span>41 B frames &middot; ACK, OTA</span><i class="flow__arrow"></i></li>
+                  <li class="flow__node"><strong>telemetry-gateway</strong><span>Loco.rs &middot; Tokio &middot; CRC-16</span></li>
+                  <li class="flow__edge" aria-hidden="true"><span>store &amp; alert</span><i class="flow__arrow"></i></li>
+                  <li class="flow__node"><strong>SQLite + REST</strong><span>SeaORM &middot; JWT &middot; alerts</span></li>
+                </ol>
+              </div>
+              <p class="diagram__caption">Signed OTA, tested on an ESP32-C3 SuperMini</p>
+              <ul class="result-list">
+                <li><span><strong>Wrong signing key</strong> &rarr; rejected before any data is sent</span></li>
+                <li><span><strong>Corrupted image</strong> &rarr; rejected by the SHA-256 check</span></li>
+                <li><span><strong>Good update</strong> &rarr; trial boot in the other slot, then confirmed</span></li>
+                <li><span><strong>Downgrade</strong> &rarr; blocked by anti-rollback</span></li>
+                <li><span><strong>Image that can&rsquo;t reach the gateway</strong> &rarr; rolled back on its own</span></li>
+              </ul>
+            </div>
+
+            <div class="project-card__content">
+              <div class="project-card__meta">
+                <span class="badge badge--accent">Rust &middot; C++20 &middot; C &middot; Python &middot; 2026</span>
+                <span class="badge">6 repositories</span>
+              </div>
+
+              <h3 class="project-card__title">TGW Telemetry Suite &mdash; ESP32-C3 to Cloud, with Signed OTA</h3>
+
+              <p class="project-card__desc">
+                One binary protocol (<code>TGW1</code> / <code>TGW2</code>, CRC-16) shared byte for byte across six repositories, from bare-metal firmware to a Linux driver and a Python SDK. Every repository runs its tests in CI.
+              </p>
+
+              <div class="project-card__contributions">
+                <h4 class="mini-label">Repositories</h4>
+                <ul class="repo-list">
+                  <li><a href="https://github.com/Ellops/telemetry-node-esp32" target="_blank" rel="noopener">telemetry-node-esp32</a><span>ESP32-C3 firmware in Rust <code>#![no_std]</code> (Embassy) that installs signed OTA updates</span></li>
+                  <li><a href="https://github.com/Ellops/telemetry-gateway" target="_blank" rel="noopener">telemetry-gateway</a><span>Loco.rs / Tokio gateway: TCP ingest, REST API, SQLite, alerts, and the OTA relay</span></li>
+                  <li><a href="https://github.com/Ellops/tgw-control-ota" target="_blank" rel="noopener">tgw-control-ota</a><span>HMAC-SHA256 commands with anti-replay and the Ed25519 A/B OTA engine</span></li>
+                  <li><a href="https://github.com/Ellops/tgw-chardev" target="_blank" rel="noopener">tgw-chardev</a><span>Linux 6.x character driver (<code>/dev/tgw_ring</code>) and bridge, tested in QEMU</span></li>
+                  <li><a href="https://github.com/Ellops/tgw-rt-engine" target="_blank" rel="noopener">tgw-rt-engine</a><span>C++20 lock-free ring and Welford DSP, 160M msg/s, ASan / UBSan / TSan</span></li>
+                  <li><a href="https://github.com/Ellops/tgw-py-sdk" target="_blank" rel="noopener">tgw-py-sdk</a><span>Typed asyncio Python SDK with Hypothesis property fuzzing</span></li>
+                </ul>
+              </div>
+
+              <div class="project-card__actions">
+                <a href="#lab" class="btn btn--primary btn--sm" data-launch-lab="tgw1">
+                  <span>Try the protocol &rarr;</span>
+                </a>
+                <a href="#lab" class="btn btn--secondary btn--sm" data-launch-lab="ota">
+                  <span>Try the OTA flow &rarr;</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3: iotcurrent -->
+          <article class="project-card reveal" data-categories="iot embedded">
+            <div class="project-card__media project-card__media--diagram">
+              <p class="diagram__caption">Store-and-forward path</p>
+              <div class="flow-wrap">
+                <ol class="flow" aria-label="iotcurrent data path from the sensor node to Grafana">
+                  <li class="flow__node flow__node--accent"><strong>ESP8266 node</strong><span>SCT-013 sensing &middot; deadband logging</span></li>
+                  <li class="flow__edge" aria-hidden="true"><span>MQTT batches &middot; SPIFFS buffer during outages</span><i class="flow__arrow"></i></li>
+                  <li class="flow__node"><strong>Mosquitto &rarr; Telegraf</strong><span>Docker backend</span></li>
+                  <li class="flow__edge" aria-hidden="true"><span>write</span><i class="flow__arrow"></i></li>
+                  <li class="flow__node"><strong>InfluxDB &rarr; Grafana</strong><span>history &amp; dashboards</span></li>
+                </ol>
+              </div>
+              <div class="diagram__stats">
+                <div><strong>~1.5 mA</strong><span>Average draw</span></div>
+                <div><strong>~4 weeks</strong><span>On a 1000 mAh cell</span></div>
+                <div><strong>0 heap</strong><span>JSON batching</span></div>
+              </div>
+            </div>
+
+            <div class="project-card__content">
+              <div class="project-card__meta">
+                <span class="badge badge--accent">ESP8266 RTOS SDK &middot; 2023</span>
+                <span class="badge">Low-Power IoT</span>
+              </div>
+
+              <h3 class="project-card__title">iotcurrent &mdash; Autonomous AC Current Monitor</h3>
+
+              <p class="project-card__desc">
+                A battery-powered ESP8266 node that measures AC current with an SCT-013, keeps readings in SPIFFS through Wi-Fi outages, and forwards them in zero-heap JSON batches to a Dockerized Mosquitto, Telegraf, InfluxDB, and Grafana stack.
+              </p>
+
+              <ul class="tag-list" aria-label="Technologies applied">
+                <li>C</li>
+                <li>ESP8266 RTOS SDK</li>
+                <li>SPIFFS</li>
+                <li>MQTT</li>
+                <li>Docker</li>
+                <li>InfluxDB</li>
+                <li>Grafana</li>
+              </ul>
+
+              <div class="project-card__actions">
+                <a href="https://github.com/Ellops/iotcurrent" target="_blank" rel="noopener" class="btn btn--secondary btn--sm">
+                  <span>Source Code</span>
+                </a>
+                <a href="#lab" class="btn btn--ghost btn--sm" data-launch-lab="iot">
+                  <span>Run Outage Lab &rarr;</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 4: SAIOT -->
+          <article class="project-card reveal" data-categories="iot embedded">
+            <div class="project-card__media project-card__media--diagram">
+              <p class="diagram__caption">Platform architecture</p>
+              <div class="flow-wrap">
+                <ol class="flow" aria-label="SAIOT architecture from devices to the web platform">
+                  <li class="flow__node flow__node--accent"><strong>40+ IoT devices</strong><span>ESP32 &middot; shared C/C++ device library</span></li>
+                  <li class="flow__edge flow__edge--both" aria-hidden="true"><span>MQTT &middot; WebSockets</span><i class="flow__arrow"></i></li>
+                  <li class="flow__node"><strong>Backend services</strong><span>Node.js &middot; MySQL &middot; Redis &middot; Docker</span></li>
+                  <li class="flow__edge" aria-hidden="true"><span>API</span><i class="flow__arrow"></i></li>
+                  <li class="flow__node"><strong>Web platform</strong><span>React &middot; dev.saiot2.ect.ufrn.br</span></li>
+                </ol>
+              </div>
+              <div class="diagram__stats">
+                <div><strong>40+</strong><span>Devices on the library</span></div>
+                <div><strong>4 yrs</strong><span>Jan 2021 &ndash; Dec 2024</span></div>
+                <div><strong>GitLab</strong><span>Team workflow</span></div>
+              </div>
             </div>
 
             <div class="project-card__content">
@@ -287,11 +478,11 @@
             </div>
           </article>
 
-          <!-- Project 2: IoT Reflow Oven -->
+          <!-- Project 5: IoT Reflow Oven -->
           <article class="project-card reveal" data-categories="embedded iot">
             <div class="project-card__media project-card__media--photo">
-              <button type="button" class="media-zoom" data-lightbox="./images/reflow_proj.jpeg" data-caption="IoT Reflow Oven — Custom Embedded Controller &amp; Thermocouple Hardware" aria-label="Enlarge IoT Reflow Oven hardware photo">
-                <img src="./images/reflow_proj.jpeg" alt="Custom soldered perfboard and microcontroller wiring for the IoT Reflow Oven controller" loading="lazy" />
+              <button type="button" class="media-zoom" data-lightbox="./images/reflow_proj.webp" data-caption="IoT Reflow Oven — Custom Embedded Controller &amp; Thermocouple Hardware" aria-label="Enlarge IoT Reflow Oven hardware photo">
+                <img src="./images/reflow_proj.webp" alt="Custom soldered perfboard and microcontroller wiring for the IoT Reflow Oven controller" loading="lazy" />
                 <span class="media-zoom__hint">Click to inspect</span>
               </button>
             </div>
@@ -305,15 +496,15 @@
               <h3 class="project-card__title">IoT Reflow Oven Controller</h3>
 
               <p class="project-card__desc">
-                A custom embedded control system designed to retrofit any standard electric oven into a precision, IoT-connected SMD reflow oven — complete with real-time thermal monitoring and browser control over WebSockets.
+                An ESP32 controller (ESP-IDF / FreeRTOS) that turns a standard electric oven into an SMD reflow oven: 4 Hz thermocouple reads over SPI, a filtered-derivative PID, and live tuning through an embedded HTTP server and a Python client.
               </p>
 
               <ul class="tag-list" aria-label="Technologies applied">
                 <li>C</li>
                 <li>ESP-IDF</li>
+                <li>FreeRTOS</li>
+                <li>PID Control</li>
                 <li>Python</li>
-                <li>HTML</li>
-                <li>WebSockets</li>
               </ul>
 
               <div class="project-card__actions">
@@ -330,13 +521,19 @@
             </div>
           </article>
 
-          <!-- Project 3: ESP32-CAM Face Recognition -->
+          <!-- Project 6: ESP32-CAM Visual Attendance Tracker -->
           <article class="project-card reveal" data-categories="embedded ai iot">
-            <div class="project-card__media project-card__media--hardware">
-              <button type="button" class="media-zoom" data-lightbox="./images/esp32_cam.png" data-caption="ESP32-CAM Edge Node — Cloud Facial Recognition &amp; Visual Attendance Tracker" aria-label="Enlarge ESP32-CAM hardware image">
-                <img src="./images/esp32_cam.png" alt="ESP32-CAM microcontroller module with onboard camera" loading="lazy" />
-                <span class="media-zoom__hint">Click to inspect</span>
-              </button>
+            <div class="project-card__media project-card__media--diagram">
+              <p class="diagram__caption">Recognition pipeline</p>
+              <div class="flow-wrap">
+                <ol class="flow" aria-label="ESP32-CAM attendance pipeline">
+                  <li class="flow__node flow__node--accent"><strong>ESP32-CAM</strong><span>OV2640 &middot; ESP-IDF Wi-Fi SoftAP</span></li>
+                  <li class="flow__edge" aria-hidden="true"><span>HTTP MJPEG stream</span><i class="flow__arrow"></i></li>
+                  <li class="flow__node"><strong>Python client</strong><span>OpenCV &middot; histogram equalization</span></li>
+                  <li class="flow__edge" aria-hidden="true"><span>HOG + 128-D encodings</span><i class="flow__arrow"></i></li>
+                  <li class="flow__node"><strong>Attendance log</strong><span>face_recognition match &rarr; CSV</span></li>
+                </ol>
+              </div>
             </div>
 
             <div class="project-card__content">
@@ -345,18 +542,18 @@
                 <span class="badge">Computer Vision</span>
               </div>
 
-              <h3 class="project-card__title">ESP32-CAM Cloud Face Recognition</h3>
+              <h3 class="project-card__title">ESP32-CAM Visual Attendance Tracker</h3>
 
               <p class="project-card__desc">
-                An ultra-low-cost visual attendance tracking system that streams frames from an ESP32-CAM microcontroller to a cloud-based Python facial recognition pipeline with live WebSocket updates.
-              </p>
+              A low-cost attendance tracker: an ESP32-CAM serves an MJPEG stream over HTTP, and a Python OpenCV client recognizes faces (HOG detection, 128-D encodings) and logs timestamped attendance.
+            </p>
 
               <ul class="tag-list" aria-label="Technologies applied">
                 <li>C</li>
                 <li>ESP-IDF</li>
                 <li>Python</li>
-                <li>HTML</li>
-                <li>WebSockets</li>
+                <li>OpenCV</li>
+                <li>face_recognition</li>
               </ul>
 
               <div class="project-card__actions">
@@ -370,326 +567,23 @@
             </div>
           </article>
 
-          <!-- Project 4: Rust TGW1 Edge-to-Cloud Telemetry System -->
-          <article class="project-card project-card--featured reveal" data-categories="embedded iot">
-            <div class="project-card__media project-card__media--terminal">
-              <div class="browser-chrome" aria-hidden="true">
-                <span></span><span></span><span></span>
-                <div class="browser-chrome__url">esp32c3 (no_std) &rarr; tcp://:9000 (TGW1 + CRC-16) &rarr; loco.rs</div>
-              </div>
-              <div class="terminal-preview" aria-label="TGW1 Binary Wire Protocol and Rust Node-to-Gateway Pipeline">
-                <div class="terminal-preview__row">
-                  <span class="terminal-badge">ESP32-C3 · #![no_std]</span>
-                  <span class="terminal-badge terminal-badge--gold">41B Binary Frame</span>
-                </div>
-                <pre class="terminal-preview__code"><code>[TGW1] 54 47 | 01 01 | 32 00 00 01 | seq=1 | 42.5C 3.25A 0.35g | CRC 1CB2
-  |--&gt; esp-hal + Embassy + esp-radio (DHCPv4) --&gt; TcpSocket :9000
-  &lt;--  Loco.rs FrameCodec + SeaORM SQLite + AlertEvaluator -&gt; ACK(Ok)</code></pre>
-                <div class="terminal-preview__stats">
-                  <div><strong>~75%</strong><span>Smaller vs JSON</span></div>
-                  <div><strong>0 B</strong><span>Framing Heap Alloc</span></div>
-                  <div><strong>35+10</strong><span>CI Verified Tests</span></div>
-                </div>
-              </div>
-            </div>
-
-            <div class="project-card__content">
-              <div class="project-card__meta">
-                <span class="badge badge--accent">End-to-End Rust &middot; 2026</span>
-                <span class="badge">Embedded &amp; Backend</span>
-              </div>
-
-              <h3 class="project-card__title">TGW1 — ESP32-C3 Rust Node &amp; Loco.rs Telemetry Gateway</h3>
-
-              <p class="project-card__desc">
-                A cohesive end-to-end Rust IoT telemetry stack connecting a bare-metal <code>#![no_std]</code> ESP32-C3 Embassy firmware node to an async Loco.rs + Tokio binary gateway over a custom <code>TGW1</code>/<code>TGW2</code> CRC-16/CCITT-FALSE wire protocol with dynamic TLV channels, HMAC-SHA256 downlink commands, and OTA frame codecs.
-              </p>
-
-              <div class="project-card__contributions">
-                <h4 class="mini-label">Architecture Highlights</h4>
-                <ul class="check-list">
-                  <li><strong>Shared <code>tgw1-wire</code> Codec:</strong> Zero-dependency, <code>#![forbid(unsafe_code)]</code> big-endian encoder, <code>TGW2</code> TLV/HMAC-SHA256/OTA codecs &amp; noise-resync <code>StreamFramer</code> shared across bare metal and host.</li>
-                  <li><strong>ESP32-C3 Firmware:</strong> Async <code>esp-hal</code> + <code>esp-rtos</code> (Embassy) + <code>esp-radio</code> Wi-Fi + <code>embassy-net</code> TCP client with GPIO8 ACK feedback &amp; Wokwi config.</li>
-                  <li><strong>Loco.rs Fleet Backend:</strong> Tokio TCP listener (<code>:9000</code>), JWT-secured Axum REST API (<code>:5150</code>), SeaORM SQLite storage, downlink command dispatch, and background <code>AlertEvaluator</code> worker.</li>
-                </ul>
-              </div>
-
-              <ul class="tag-list" aria-label="Technologies applied">
-                <li>Rust</li>
-                <li>Embedded Rust (no_std)</li>
-                <li>ESP32-C3</li>
-                <li>Embassy</li>
-                <li>Loco.rs</li>
-                <li>Tokio</li>
-                <li>Axum</li>
-                <li>SeaORM</li>
-                <li>CRC-16 / TGW2</li>
-              </ul>
-
-              <div class="project-card__actions">
-                <a href="https://github.com/Ellops/telemetry-gateway" target="_blank" rel="noopener" class="btn btn--primary btn--sm">
-                  <span>Gateway Repo</span>
-                </a>
-                <a href="https://github.com/Ellops/telemetry-node-esp32" target="_blank" rel="noopener" class="btn btn--secondary btn--sm">
-                  <span>ESP32-C3 Node Repo</span>
-                </a>
-                <a href="#lab" class="btn btn--ghost btn--sm" data-launch-lab="tgw1">
-                  <span>Run TGW1 Lab &rarr;</span>
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Project 5: tgw-control-ota -->
-          <article class="project-card reveal" data-categories="embedded iot">
-            <div class="project-card__media project-card__media--terminal">
-              <div class="browser-chrome" aria-hidden="true">
-                <span></span><span></span><span></span>
-                <div class="browser-chrome__url">tgw-hub (Tokio) &lt;-&gt; TGW2 HMAC/Ed25519 &lt;-&gt; #![no_std] A/B OTA</div>
-              </div>
-              <div class="terminal-preview" aria-label="tgw-control-ota TGW2 Bidirectional Control and Ed25519 A/B OTA">
-                <div class="terminal-preview__row">
-                  <span class="terminal-badge">Rust &middot; #![no_std]</span>
-                  <span class="terminal-badge terminal-badge--gold">Ed25519 A/B OTA</span>
-                </div>
-                <pre class="terminal-preview__code"><code>[TGW2] 0x05 TlvTelemetry -&gt; RulesEngine -&gt; 0x06 HMAC-SHA256 Cmd
-  --&gt; 0x07 OtaOffer (Ed25519) + 0x08 OtaChunk -&gt; Slot A/B Flash
-  &lt;-- 0x09 OtaStatus (Watchdog Rollback + Anti-Rollback Guard)</code></pre>
-                <div class="terminal-preview__stats">
-                  <div><strong>4 Crates</strong><span>Workspace</span></div>
-                  <div><strong>0 Unsafe</strong><span>forbid(unsafe_code)</span></div>
-                  <div><strong>12 Tests</strong><span>CI Verified</span></div>
-                </div>
-              </div>
-            </div>
-
-            <div class="project-card__content">
-              <div class="project-card__meta">
-                <span class="badge badge--accent">Rust Control &amp; OTA &middot; 2026</span>
-                <span class="badge">Security &amp; Firmware</span>
-              </div>
-
-              <h3 class="project-card__title">tgw-control-ota &mdash; TGW2 Control Plane &amp; Ed25519 A/B OTA</h3>
-
-              <p class="project-card__desc">
-                Fuses <code>TGW2</code> dynamic TLV telemetry and HMAC-SHA256 authenticated downlink actuation with a <code>#![no_std]</code> Ed25519-signed A/B flash OTA engine featuring monotonic anti-rollback, watchdog rollback, Tokio rules engine, and Home Assistant MQTT Discovery.
-              </p>
-
-              <ul class="tag-list" aria-label="Technologies applied">
-                <li>Rust</li>
-                <li>no_std</li>
-                <li>Ed25519</li>
-                <li>HMAC-SHA256</li>
-                <li>Tokio</li>
-                <li>A/B OTA</li>
-                <li>Home Assistant</li>
-              </ul>
-
-              <div class="project-card__actions">
-                <a href="https://github.com/Ellops/tgw-control-ota" target="_blank" rel="noopener" class="btn btn--secondary btn--sm">
-                  <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.98 10.98 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14v3.18c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
-                  </svg>
-                  <span>Source Code</span>
-                </a>
-                <a href="#lab" class="btn btn--ghost btn--sm" data-launch-lab="ota">
-                  <span>Run OTA &amp; Control Lab &rarr;</span>
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Project 6: tgw-chardev -->
-          <article class="project-card reveal" data-categories="embedded iot">
-            <div class="project-card__media project-card__media--terminal">
-              <div class="browser-chrome" aria-hidden="true">
-                <span></span><span></span><span></span>
-                <div class="browser-chrome__url">/dev/tgw_ring (kfifo) -&gt; tgw_ctl / tgw-bridge -&gt; TCP :9000</div>
-              </div>
-              <div class="terminal-preview" aria-label="tgw-chardev Linux Kernel Telemetry Ring Driver and Bridge">
-                <div class="terminal-preview__row">
-                  <span class="terminal-badge">Linux 6.x Driver</span>
-                  <span class="terminal-badge terminal-badge--gold">40B Fixed-Point ABI</span>
-                </div>
-                <pre class="terminal-preview__code"><code>$ sudo insmod kernel/tgw_ring.ko &amp;&amp; ./tgw_ctl selftest
-  [kfifo] spin_lock_irqsave + wait_queue + poll() + sysfs
-  --&gt; tgw-bridge (Rust) -&gt; 41B TGW1 CRC-16 -&gt; Gateway :9000</code></pre>
-                <div class="terminal-preview__stats">
-                  <div><strong>0 FPU</strong><span>Kernel Fixed-Point</span></div>
-                  <div><strong>7-Stage</strong><span>QEMU Selftest CI</span></div>
-                  <div><strong>6.2&ndash;6.16+</strong><span>Kernel Compat</span></div>
-                </div>
-              </div>
-            </div>
-
-            <div class="project-card__content">
-              <div class="project-card__meta">
-                <span class="badge badge--accent">Linux Kernel &middot; 2026</span>
-                <span class="badge">Driver &amp; Bridge</span>
-              </div>
-
-              <h3 class="project-card__title">tgw-chardev &mdash; Linux Kernel Telemetry Ring Driver &amp; Bridge</h3>
-
-              <p class="project-card__desc">
-                Out-of-tree Linux 6.x character device driver (<code>tgw_ring.ko</code>) using <code>kfifo</code>, <code>spin_lock_irqsave</code>, <code>wait_event_interruptible</code>, <code>poll()</code>, <code>ioctl</code>, and <code>sysfs</code> &mdash; paired with a POSIX C11 selftest CLI, Rust <code>tgw-bridge</code> daemon, and automated QEMU boot CI.
-              </p>
-
-              <ul class="tag-list" aria-label="Technologies applied">
-                <li>Linux Kernel C</li>
-                <li>kfifo</li>
-                <li>ioctl / sysfs</li>
-                <li>POSIX C11</li>
-                <li>Rust</li>
-                <li>QEMU CI</li>
-              </ul>
-
-              <div class="project-card__actions">
-                <a href="https://github.com/Ellops/tgw-chardev" target="_blank" rel="noopener" class="btn btn--secondary btn--sm">
-                  <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.98 10.98 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14v3.18c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
-                  </svg>
-                  <span>Source Code</span>
-                </a>
-                <a href="#lab" class="btn btn--ghost btn--sm" data-launch-lab="chardev">
-                  <span>Run Kernel Ring Lab &rarr;</span>
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Project 7: tgw-rt-engine -->
-          <article class="project-card reveal" data-categories="embedded ai">
-            <div class="project-card__media project-card__media--terminal">
-              <div class="browser-chrome" aria-hidden="true">
-                <span></span><span></span><span></span>
-                <div class="browser-chrome__url">SpscRing&lt;64K&gt; -&gt; EMA/RMS/Welford DSP -&gt; TGW1 :9000</div>
-              </div>
-              <div class="terminal-preview" aria-label="tgw-rt-engine C++20 Lock-Free Real-Time DSP Engine">
-                <div class="terminal-preview__row">
-                  <span class="terminal-badge">Modern C++20</span>
-                  <span class="terminal-badge terminal-badge--gold">Zero-Heap Hot Path</span>
-                </div>
-                <pre class="terminal-preview__code"><code>[SPSC] alignas(64) acquire/release -&gt; 160.0M msg/s (6.2 ns)
-[DSP ] EMA + 16-pt Sliding RMS + Online Welford Z-Score
-[WIRE] consteval CRC-16 + std::bit_cast -&gt; 4.10M frames/s</code></pre>
-                <div class="terminal-preview__stats">
-                  <div><strong>160M/s</strong><span>Lock-Free SPSC</span></div>
-                  <div><strong>3.40M/s</strong><span>DSP + Encode</span></div>
-                  <div><strong>ASan/TSan</strong><span>GCC&middot;Clang&middot;MSVC</span></div>
-                </div>
-              </div>
-            </div>
-
-            <div class="project-card__content">
-              <div class="project-card__meta">
-                <span class="badge badge--accent">Real-Time C++20 &middot; 2026</span>
-                <span class="badge">DSP &amp; Concurrency</span>
-              </div>
-
-              <h3 class="project-card__title">tgw-rt-engine &mdash; Lock-Free C++20 Real-Time DSP &amp; Telemetry</h3>
-
-              <p class="project-card__desc">
-                Hermetic C++20 real-time signal-processing engine with cache-line-aligned lock-free SPSC rings, deterministic EMA/RMS/Welford Z-score anomaly filtering, <code>consteval</code> CRC-16 <code>TGW1</code> wire parity, and sanitizer-verified (ASan/UBSan/TSan) CI.
-              </p>
-
-              <ul class="tag-list" aria-label="Technologies applied">
-                <li>C++20</li>
-                <li>Lock-Free SPSC</li>
-                <li>Atomics</li>
-                <li>DSP / Welford</li>
-                <li>CMake / Ninja</li>
-                <li>ASan / UBSan / TSan</li>
-              </ul>
-
-              <div class="project-card__actions">
-                <a href="https://github.com/Ellops/tgw-rt-engine" target="_blank" rel="noopener" class="btn btn--secondary btn--sm">
-                  <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.98 10.98 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14v3.18c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
-                  </svg>
-                  <span>Source Code</span>
-                </a>
-                <a href="#lab" class="btn btn--ghost btn--sm" data-launch-lab="rtengine">
-                  <span>Run C++20 DSP Lab &rarr;</span>
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Project 8: tgw-py-sdk -->
-          <article class="project-card reveal" data-categories="iot ai">
-            <div class="project-card__media project-card__media--terminal">
-              <div class="browser-chrome" aria-hidden="true">
-                <span></span><span></span><span></span>
-                <div class="browser-chrome__url">tgw-sdk simulate --nodes 3 --cycles 4  # mypy --strict</div>
-              </div>
-              <div class="terminal-preview" aria-label="tgw-py-sdk Typed Python Asyncio SDK and Hypothesis Fuzzer">
-                <div class="terminal-preview__row">
-                  <span class="terminal-badge">Python 3.11+ asyncio</span>
-                  <span class="terminal-badge terminal-badge--gold">0 Mandatory Deps</span>
-                </div>
-                <pre class="terminal-preview__code"><code>[WIRE] 9 TGW1/TGW2 Frames + Resync StreamFramer (Golden Parity)
-[SEC ] HMAC-SHA256 CommandGuard + Ed25519 TGW-OTA-V1 Signing
-[FUZZ] Hypothesis Property Fuzzer + Online Welford/EWMA Z-Score</code></pre>
-                <div class="terminal-preview__stats">
-                  <div><strong>9 Frames</strong><span>Wire Parity</span></div>
-                  <div><strong>strict</strong><span>mypy + ruff</span></div>
-                  <div><strong>16 Suites</strong><span>Pytest + Fuzz</span></div>
-                </div>
-              </div>
-            </div>
-
-            <div class="project-card__content">
-              <div class="project-card__meta">
-                <span class="badge badge--accent">Python SDK &middot; 2026</span>
-                <span class="badge">Asyncio &amp; Fuzzing</span>
-              </div>
-
-              <h3 class="project-card__title">tgw-py-sdk &mdash; Typed Python Asyncio SDK &amp; Hypothesis Fuzzer</h3>
-
-              <p class="project-card__desc">
-                Zero-mandatory-dependency, <code>mypy --strict</code> Python 3.11+ SDK providing byte-for-byte <code>TGW1</code>/<code>TGW2</code> parity with the Rust and C++20 stack &mdash; featuring <code>AsyncTgwClient</code>/<code>AsyncTgwServer</code>, <code>CommandGuard</code>, Ed25519 OTA signing, Welford/EWMA anomaly detection, and Hypothesis fuzzing.
-              </p>
-
-              <ul class="tag-list" aria-label="Technologies applied">
-                <li>Python 3.11+</li>
-                <li>asyncio</li>
-                <li>mypy --strict</li>
-                <li>Hypothesis</li>
-                <li>Ed25519 / HMAC</li>
-                <li>Welford / EWMA</li>
-              </ul>
-
-              <div class="project-card__actions">
-                <a href="https://github.com/Ellops/tgw-py-sdk" target="_blank" rel="noopener" class="btn btn--secondary btn--sm">
-                  <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.98 10.98 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14v3.18c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
-                  </svg>
-                  <span>Source Code</span>
-                </a>
-                <a href="#lab" class="btn btn--ghost btn--sm" data-launch-lab="pysdk">
-                  <span>Run Python Fuzzer Lab &rarr;</span>
-                </a>
-              </div>
-            </div>
-          </article>
-
         </div>
 
         <!-- Additional Open-Source Hardware & Firmware Repositories from GitHub -->
         <div class="oss-block reveal">
           <div class="oss-block__head">
             <h3 class="oss-block__title">More Open-Source Firmware &amp; Systems on GitHub</h3>
-            <a href="https://github.com/Ellops?tab=repositories" target="_blank" rel="noopener" class="oss-block__link">All 19 repositories &rarr;</a>
+            <a href="https://github.com/Ellops?tab=repositories" target="_blank" rel="noopener" class="oss-block__link">All repositories &rarr;</a>
           </div>
 
           <div class="oss-grid">
             <article class="oss-card">
               <div class="oss-card__top">
-                <span class="badge badge--accent">C &middot; ESP8266 RTOS</span>
-                <a href="#lab" class="oss-card__sim" data-launch-lab="iot">Live Demo &rarr;</a>
+                <span class="badge badge--accent">C &middot; ESP-IDF</span>
+                <a href="#lab" class="oss-card__sim" data-launch-lab="github">Explore &rarr;</a>
               </div>
-              <h4><a href="https://github.com/Ellops/iotcurrent" target="_blank" rel="noopener">iotcurrent — Autonomous AC Current Monitor</a></h4>
-              <p>Battery-powered SCT-013 sensor node with SPIFFS store-and-forward, zero-heap MQTT batching, Light Sleep (~1.5 mA), OTA, and Docker Mosquitto/Telegraf/InfluxDB/Grafana backend.</p>
+              <h4><a href="https://github.com/Ellops/ESP_GAMING" target="_blank" rel="noopener">ESP_GAMING — ESP32 Handheld Engine</a></h4>
+              <p>ESP-IDF / FreeRTOS handheld game framework: ST7735S SPI display stack with RGB565 JPEG/PNG decoding and FONTX text, plus an I2C AXP192 power-management driver.</p>
             </article>
 
             <article class="oss-card">
@@ -805,34 +699,74 @@
 
           <div class="lab-panels">
             <div class="lab-panel is-active" role="tabpanel" id="panel-reflow" aria-labelledby="tab-reflow" data-lab-panel="reflow">
+              <aside class="lab-guide" aria-label="How to use this demo">
+                <p><strong>What it shows</strong>The PID loop from my ESP32 reflow-oven controller (<code>dpid.c</code>) following a solder reflow profile, simulated in your browser.</p>
+                <p><strong>Try this</strong>Press <b>Open Oven Door</b> mid-run and watch the controller recover, or drag <b>Kp / Ki / Kd</b> and compare <b>ZN Preset</b> with <b>CC Preset</b>.</p>
+                <button type="button" class="lab-guide__toggle" data-lab-full aria-pressed="false">Show full dashboard</button>
+              </aside>
               <div id="demo-reflow"></div>
             </div>
 
             <div class="lab-panel" role="tabpanel" id="panel-iot" aria-labelledby="tab-iot" data-lab-panel="iot" hidden>
+              <aside class="lab-guide" aria-label="How to use this demo">
+                <p><strong>What it shows</strong>How the iotcurrent node keeps its readings through a Wi-Fi outage: it buffers them in SPIFFS flash and sends them in batches when the link returns.</p>
+                <p><strong>Try this</strong>Click <b>Simulate Outage</b>, let readings pile up, then click it again to restore Wi-Fi. <b>Inject Surge</b> adds a current spike.</p>
+                <button type="button" class="lab-guide__toggle" data-lab-full aria-pressed="false">Show full dashboard</button>
+              </aside>
               <div id="demo-iot"></div>
             </div>
 
             <div class="lab-panel" role="tabpanel" id="panel-github" aria-labelledby="tab-github" data-lab-panel="github" hidden>
+              <aside class="lab-guide" aria-label="How to use this demo">
+                <p><strong>What it shows</strong>My public repositories mapped by layer, from silicon drivers to cloud services.</p>
+                <p><strong>Try this</strong>Pick a layer (<b>L0</b>&ndash;<b>L4</b>) to see the repositories behind it. The full dashboard adds their source files, a code breakdown, and my RP2040 LED-matrix driver.</p>
+                <button type="button" class="lab-guide__toggle" data-lab-full aria-pressed="false">Show full dashboard</button>
+              </aside>
               <div id="demo-github"></div>
             </div>
 
             <div class="lab-panel" role="tabpanel" id="panel-tgw1" aria-labelledby="tab-tgw1" data-lab-panel="tgw1" hidden>
+              <aside class="lab-guide" aria-label="How to use this demo">
+                <p><strong>What it shows</strong>The TGW1 binary protocol between the ESP32-C3 node and the Rust gateway, decoded byte by byte.</p>
+                <p><strong>Try this</strong>Click <b>Flip 1 Bit (CRC Test)</b> and watch the gateway&rsquo;s reply turn from ACK to NACK. The full dashboard adds the device fleet, alerts, and the REST API.</p>
+                <button type="button" class="lab-guide__toggle" data-lab-full aria-pressed="false">Show full dashboard</button>
+              </aside>
               <div id="demo-tgw1"></div>
             </div>
 
             <div class="lab-panel" role="tabpanel" id="panel-ota" aria-labelledby="tab-ota" data-lab-panel="ota" hidden>
+              <aside class="lab-guide" aria-label="How to use this demo">
+                <p><strong>What it shows</strong>Signed commands and the A/B OTA flow. The same flow now runs on a real ESP32-C3 (see the OTA project above).</p>
+                <p><strong>Try this</strong>Click <b>Deploy Signed OTA</b>, then <b>Simulate Watchdog Crash</b> to watch the rollback. <b>Forged Ed25519 Sig</b> and <b>Downgrade Attack</b> are refused. The full dashboard adds signed commands.</p>
+                <button type="button" class="lab-guide__toggle" data-lab-full aria-pressed="false">Show full dashboard</button>
+              </aside>
               <div id="demo-ota"></div>
             </div>
 
             <div class="lab-panel" role="tabpanel" id="panel-chardev" aria-labelledby="tab-chardev" data-lab-panel="chardev" hidden>
+              <aside class="lab-guide" aria-label="How to use this demo">
+                <p><strong>What it shows</strong>My Linux kernel driver&rsquo;s ring buffer (<code>/dev/tgw_ring</code>) and the userspace bridge that forwards its records.</p>
+                <p><strong>Try this</strong>Use <b>TGW_IOC_INJECT_FAULT</b>, read one record with <b>read() 1 Record</b>, or run the <b>7-Stage QEMU Selftest</b>.</p>
+                <button type="button" class="lab-guide__toggle" data-lab-full aria-pressed="false">Show full dashboard</button>
+              </aside>
               <div id="demo-chardev"></div>
             </div>
 
             <div class="lab-panel" role="tabpanel" id="panel-rtengine" aria-labelledby="tab-rtengine" data-lab-panel="rtengine" hidden>
+              <aside class="lab-guide" aria-label="How to use this demo">
+                <p><strong>What it shows</strong>The C++20 lock-free ring and Welford statistics that flag anomalies in a live sensor stream.</p>
+                <p><strong>Try this</strong>Click <b>Inject +2.6g Spike</b> or <b>Inject NaN/Inf Glitch</b> and watch the detector flag it; the sliders change smoothing and noise.</p>
+                <button type="button" class="lab-guide__toggle" data-lab-full aria-pressed="false">Show full dashboard</button>
+              </aside>
               <div id="demo-rtengine"></div>
             </div>
 
             <div class="lab-panel" role="tabpanel" id="panel-pysdk" aria-labelledby="tab-pysdk" data-lab-panel="pysdk" hidden>
+              <aside class="lab-guide" aria-label="How to use this demo">
+                <p><strong>What it shows</strong>The Python SDK encoding and decoding TGW frames, checked by property-based fuzzing.</p>
+                <p><strong>Try this</strong>Click <b>Flip 1 Bit (Corrupt CRC)</b> to see the decoder reject a frame, or <b>Run 200 Fuzz Examples</b>.</p>
+                <button type="button" class="lab-guide__toggle" data-lab-full aria-pressed="false">Show full dashboard</button>
+              </aside>
               <div id="demo-pysdk"></div>
             </div>
           </div>
@@ -884,7 +818,46 @@
                 <span class="timeline-item__dot" aria-hidden="true"></span>
                 <div class="timeline-card">
                   <div class="timeline-card__top">
-                    <span class="date-pill">2021 — 2024</span>
+                    <span class="date-pill">May 2023 — Present</span>
+                    <span class="org-label">Upwork, Workana &amp; Direct Contracts</span>
+                  </div>
+                  <h4 class="timeline-card__role">Freelance Embedded Systems &amp; Edge AI Specialist</h4>
+                  <p class="timeline-card__summary">
+                    Embedded and IoT products for 4–5 clients, from schematic and firmware to hand-built prototype.
+                  </p>
+                  <ul class="check-list">
+                    <li>Delivered 20+ IoT products for 4–5 clients: schematics, firmware, hand-built prototypes, and manufacturing files.</li>
+                    <li>Built an Edge AI queue monitor (YOLO on Raspberry Pi 5 + Hailo-8), an ESP sensor that detects mice from high-frequency I2S audio, and a BLE health sensor.</li>
+                    <li>Connected ESP devices to Dockerized MQTT / InfluxDB / Grafana backends with local circular logging and offline failover.</li>
+                    <li>Wrote and graded coding and embedded-systems tasks for LLM training (Outlier AI); wrote bilingual technical docs for clients.</li>
+                  </ul>
+                </div>
+              </article>
+
+              <article class="timeline-item">
+                <span class="timeline-item__dot" aria-hidden="true"></span>
+                <div class="timeline-card">
+                  <div class="timeline-card__top">
+                    <span class="date-pill">May 2024 — May 2025</span>
+                    <span class="org-label">EmbarcaTech (MCTI / Softex) &middot; IFRN</span>
+                  </div>
+                  <h4 class="timeline-card__role">Embedded Systems Resident</h4>
+                  <p class="timeline-card__summary">
+                    Technological residency focused on Edge AI computer vision and ultra-low-power field sensing hardware.
+                  </p>
+                  <ul class="check-list">
+                    <li>Optimized real-time Edge AI vision on constrained embedded targets for fish recognition and biometric tracking.</li>
+                    <li>Integrated camera modules and telemetry sensors over SPI, I2C, and UART, with duty-cycling and low-power routines for field battery life.</li>
+                    <li>Co-authored the residency's paper on tuna quality classification with computer vision (<a href="https://doi.org/10.69849/jn8fqd45" target="_blank" rel="noopener"><em>Revista ft</em>, 2026</a>).</li>
+                  </ul>
+                </div>
+              </article>
+
+              <article class="timeline-item">
+                <span class="timeline-item__dot" aria-hidden="true"></span>
+                <div class="timeline-card">
+                  <div class="timeline-card__top">
+                    <span class="date-pill">Jan 2021 — Dec 2024</span>
                     <span class="org-label">UFRN &middot; Natal, Brazil</span>
                   </div>
                   <h4 class="timeline-card__role">IoT Research Developer — SAIOT Project</h4>
@@ -892,9 +865,26 @@
                     Core contributor in an applied Internet of Things research group delivering a production cloud-to-device platform for heterogeneous hardware nodes.
                   </p>
                   <ul class="check-list">
-                    <li>Developed a reusable C/C++ Device Creation Library to accelerate new sensor &amp; actuator onboarding.</li>
-                    <li>Built and deployed embedded devices communicating reliably via MQTT &amp; WebSockets.</li>
-                    <li>Maintained containerized backend services, web interfaces, and MySQL/Redis infrastructure.</li>
+                    <li>Architected a reusable ESP32 C/C++ device library that standardized provisioning, local persistence, and MQTT/WebSocket telemetry across 40+ IoT devices.</li>
+                    <li>Built sensor/actuator nodes and maintained containerized Node.js, React, MySQL, and Redis services on GitLab.</li>
+                  </ul>
+                </div>
+              </article>
+
+              <article class="timeline-item">
+                <span class="timeline-item__dot" aria-hidden="true"></span>
+                <div class="timeline-card">
+                  <div class="timeline-card__top">
+                    <span class="date-pill">Feb 2022 — Apr 2023</span>
+                    <span class="org-label">Cabugi Solar</span>
+                  </div>
+                  <h4 class="timeline-card__role">Embedded Systems Intern</h4>
+                  <p class="timeline-card__summary">
+                    Firmware drivers, multi-layer PCB prototyping, and bench-level signal verification for solar and actuation hardware.
+                  </p>
+                  <ul class="check-list">
+                    <li>Engineered custom C/C++ peripheral drivers and hardware PWM controllers on ESP32 and ARM Cortex-M microcontrollers for precision actuators and sensor arrays.</li>
+                    <li>Assisted with multi-layer PCB layout and SMT prototyping; verified signal integrity with oscilloscopes and logic analyzers.</li>
                   </ul>
                 </div>
               </article>
@@ -908,7 +898,7 @@
                 <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
                 <path d="M6 12v5c3 3 9 3 12 0v-5"/>
               </svg>
-              <span>Education &amp; Academic Honors</span>
+              <span>Education, Publications &amp; Certification</span>
             </h3>
 
             <div class="timeline">
@@ -916,10 +906,10 @@
                 <span class="timeline-item__dot" aria-hidden="true"></span>
                 <div class="timeline-card">
                   <div class="timeline-card__top">
-                    <span class="date-pill">UFRN</span>
-                    <span class="org-label">Federal University of Rio Grande do Norte</span>
+                    <span class="date-pill">2026</span>
+                    <span class="org-label">Federal University of Rio Grande do Norte (UFRN)</span>
                   </div>
-                  <h4 class="timeline-card__role">B.Sc. in Mechatronic Engineering</h4>
+                  <h4 class="timeline-card__role">B.Sc. in Mechatronics Engineering</h4>
                   <p class="timeline-card__summary">
                     Multidisciplinary engineering training bridging embedded microcontrollers, control systems, industrial communication protocols, and mechanical/electrical CAD.
                   </p>
@@ -930,7 +920,7 @@
                 <span class="timeline-item__dot timeline-item__dot--gold" aria-hidden="true"></span>
                 <div class="timeline-card">
                   <div class="timeline-card__top">
-                    <span class="date-pill">2022</span>
+                    <span class="date-pill">2023</span>
                     <span class="award-pill">
                       <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <circle cx="12" cy="8" r="7"/>
@@ -941,7 +931,50 @@
                   </div>
                   <h4 class="timeline-card__role">B.Sc. in Science and Technology</h4>
                   <p class="timeline-card__summary">
-                    Awarded Academic Merit for graduating at the top of the period at UFRN, with emphasis in Mechatronic Engineering.
+                    Awarded Academic Merit for graduating at the top of the period at UFRN, with emphasis in Mechatronics Engineering.
+                  </p>
+                </div>
+              </article>
+
+              <article class="timeline-item">
+                <span class="timeline-item__dot" aria-hidden="true"></span>
+                <div class="timeline-card">
+                  <div class="timeline-card__top">
+                    <span class="date-pill">2023 &middot; 2026</span>
+                    <span class="org-label">IEEE &middot; Revista ft</span>
+                  </div>
+                  <h4 class="timeline-card__role">Publications</h4>
+                  <ul class="pub-list">
+                    <li><strong>E. V. Lopes</strong> et al., “Design and implementation of an IoT based wheelchair for the treatment of spinal cord injuries,” <em>IEEE MetroInd4.0&amp;IoT 2023</em>, Brescia, Italy. <a href="https://doi.org/10.1109/MetroInd4.0IoT57462.2023.10180020" target="_blank" rel="noopener">DOI</a></li>
+                    <li>A. K. M. da Silva, <strong>E. V. Lopes</strong> et al., “Quality classification and logistic traceability of tuna using computer vision” (in Portuguese), <em>Revista ft</em>, vol. 30, no. 157, Apr. 2026. <a href="https://doi.org/10.69849/jn8fqd45" target="_blank" rel="noopener">DOI</a></li>
+                  </ul>
+                </div>
+              </article>
+
+              <article class="timeline-item">
+                <span class="timeline-item__dot" aria-hidden="true"></span>
+                <div class="timeline-card">
+                  <div class="timeline-card__top">
+                    <span class="date-pill">2022</span>
+                    <span class="org-label">INPI &middot; UFRN</span>
+                  </div>
+                  <h4 class="timeline-card__role">AcessaECT — Registered Software</h4>
+                  <p class="timeline-card__summary">
+                    Computer program registered with Brazil's INPI by UFRN's School of Science and Technology; I am one of its registered co-developers.
+                  </p>
+                </div>
+              </article>
+
+              <article class="timeline-item">
+                <span class="timeline-item__dot" aria-hidden="true"></span>
+                <div class="timeline-card">
+                  <div class="timeline-card__top">
+                    <span class="date-pill">2026</span>
+                    <span class="org-label">PNAAT &middot; MCTI Futuro / Softex</span>
+                  </div>
+                  <h4 class="timeline-card__role">Embedded Systems &amp; Edge AI Training (74 h)</h4>
+                  <p class="timeline-card__summary">
+                    PNAAT program (MCTI Futuro / Softex): electronics, embedded C, IoT, Edge AI, embedded computer vision, model optimization, and compact language models.
                   </p>
                 </div>
               </article>
@@ -1011,7 +1044,6 @@
               <li>Home Assistant MQTT Discovery</li>
               <li>MQTT</li>
               <li>TCP/IP</li>
-              <li>Modbus</li>
               <li>WebSockets</li>
               <li>Device Provisioning</li>
               <li>AIoT Systems</li>
@@ -1087,13 +1119,13 @@
 
         <div class="about-content reveal">
           <span class="section-kicker">05 // ABOUT ME</span>
-          <h2 class="section-title">Curious builder, grounded in hardware fundamentals.</h2>
+          <h2 class="section-title">I build the hardware and the firmware that runs on it.</h2>
 
           <p class="about-lead">
-            I'm an engineer and developer who genuinely loves low-level programming, microcontrollers, and bringing physical hardware to life through clean software.
+            I&rsquo;m a Mechatronics Engineer from UFRN in Natal, Brazil. For more than four years I&rsquo;ve taken embedded products from schematic to working prototype: for clients, for a university IoT platform, and for my own projects.
           </p>
           <p class="about-body">
-            Whether writing bare-metal C on an ESP32, debugging a communication bus, containerizing an MQTT backend in Docker, or connecting edge cameras to Python AI pipelines, I thrive on tough technical problems and continuous learning. Outside of lab work, I value clear communication, discipline, and building practical solutions that hold up in the real world.
+            I hand-build my prototypes, write their firmware in C, C++, or Rust, and connect them to backends I can run and test myself. Right now I&rsquo;m designing the body and power electronics of Roboldo, a humanoid robot, and extending my TGW telemetry suite, whose signed OTA updates now run on real ESP32-C3 hardware. I work in Portuguese and English.
           </p>
 
           <div class="about-actions">
@@ -1151,6 +1183,12 @@
                 </svg>
                 <span>github.com/Ellops</span>
               </a>
+              <a href="https://www.linkedin.com/in/ellops/" target="_blank" rel="noopener" class="contact-pill">
+                <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                </svg>
+                <span>LinkedIn</span>
+              </a>
               <span class="contact-pill contact-pill--static">
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
@@ -1174,6 +1212,7 @@
       </p>
       <div class="footer__links">
         <a href="https://github.com/Ellops" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/ellops/" target="_blank" rel="noopener">LinkedIn</a>
         <a href="./images/resume.pdf" target="_blank" rel="noopener">Resume (EN)</a>
         <a href="./images/resume_port.pdf" target="_blank" rel="noopener">Currículo (PT)</a>
         <a href="#top">Back to top &uarr;</a>
@@ -1199,7 +1238,7 @@
           <line x1="6" y1="6" x2="18" y2="18"/>
         </svg>
       </button>
-      <img src="" alt="" id="lightbox-img" class="lightbox__img" />
+      <img alt="" id="lightbox-img" class="lightbox__img" />
       <p id="lightbox-caption" class="lightbox__caption"></p>
     </div>
   </div>
@@ -1212,7 +1251,7 @@
   <script src="./demos/tgw-chardev.js?v=20261212b"></script>
   <script src="./demos/tgw-rt-engine.js?v=20261212b"></script>
   <script src="./demos/tgw-py-sdk.js?v=20261212b"></script>
-  <script src="./index.js?v=20261212b"></script>
+  <script src="./index.js?v=20261217c"></script>
 </body>
 
 </html>

@@ -187,6 +187,43 @@
           </div>
           <dl class="tb tb--mini"><div><dt>Project</dt><dd>TGW suite</dd></div><div><dt>Year</dt><dd>2026</dd></div><div><dt>Tools</dt><dd>Rust, C, C++20, Python, QEMU</dd></div><div><dt>Source</dt><dd><a href="https://github.com/Ellops/telemetry-gateway" target="_blank" rel="noopener">Ellops/telemetry-gateway</a></dd></div></dl>
         </article>
+        <article class="dwg dwg--wide" id="tgw-studio" aria-labelledby="tgw-studio-title">
+          <div class="dwg__body">
+            <div class="dwg__text">
+              <h3 id="tgw-studio-title">TGW Studio, a Rust desktop app for the nodes</h3>
+              <p>It sets up a telemetry node over USB: checks the firmware&rsquo;s signature, flashes it, and gives the node its own Wi-Fi settings and command key. Then it plots what the node measures and flags knocks with spikeguard. A command line tool does the same jobs.</p>
+              <div class="test-record">
+                <span class="stamp" aria-hidden="true">Tested on hardware</span>
+                <table class="bom">
+                  <caption>Bench record, ESP32-C3 SuperMini on Windows</caption>
+                  <thead><tr><th scope="col">Case</th><th scope="col">What happened</th><th scope="col">Result</th></tr></thead>
+                  <tbody>
+                    <tr><td>Firmware and settings</td><td>Written and checked on the chip in 5.7 s</td><td>Pass</td></tr>
+                    <tr><td>Settings only</td><td>0.7 s, and the monitor picks up again by itself</td><td>Pass</td></tr>
+                    <tr><td>Tampered package</td><td>Refused before the port opens</td><td>Pass</td></tr>
+                    <tr><td>Closing the window mid-write</td><td>Refused until the job ends</td><td>Pass</td></tr>
+                    <tr><td>Command from the gateway</td><td>Signed with the node&rsquo;s own key, and the node accepted it</td><td>Pass</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="dwg__note">The screenshots replay readings recorded from that board.</p>
+              <div class="dwg__actions">
+                <a class="btn" href="https://github.com/Ellops/tgw-studio/releases" target="_blank" rel="noopener">Download</a>
+              </div>
+            </div>
+            <div class="dwg__views">
+              <button type="button" class="view" data-lightbox="./images/tgw-studio-monitor.webp" data-caption="TGW Studio, Monitor: a minute of vibration readings with four flagged events">
+                <img src="./images/tgw-studio-monitor.webp" width="1600" height="1000" alt="Monitor screen: live readings, a vibration chart with four flagged events in red, and the node&rsquo;s log" loading="lazy" />
+                <span>Monitor: the dashed line is the limit each report is judged by</span>
+              </button>
+              <button type="button" class="view" data-lightbox="./images/tgw-studio-flash.webp" data-caption="TGW Studio, Flash and provision: the flash map during a job">
+                <img src="./images/tgw-studio-flash.webp" width="1600" height="1000" alt="Flash and provision screen at 61%: a map of the 4 MB flash and a table of its partitions" loading="lazy" />
+                <span>Flash &amp; provision: what is written, erased and kept</span>
+              </button>
+            </div>
+          </div>
+          <dl class="tb tb--mini"><div><dt>Project</dt><dd>TGW Studio</dd></div><div><dt>Year</dt><dd>2026</dd></div><div><dt>Tools</dt><dd>Rust, Tauri 2, espflash, spikeguard</dd></div><div><dt>Source</dt><dd><a href="https://github.com/Ellops/tgw-studio" target="_blank" rel="noopener">Ellops/tgw-studio</a></dd></div></dl>
+        </article>
         <div class="dwg-grid">
           <article class="dwg" id="figuresloja" aria-labelledby="figuresloja-title">
             <div class="dwg__stack">

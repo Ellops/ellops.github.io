@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=B612+Mono&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./index.css?v=20261218b" />
+  <link rel="stylesheet" href="./index.css?v=20261224a" />
 </head>
 
 <body>
@@ -281,6 +281,43 @@
               </div>
             </div>
             <dl class="tb tb--mini"><div><dt>Year</dt><dd>2026</dd></div><div><dt>Tools</dt><dd>Rust, PyO3, NumPy, maturin</dd></div><div><dt>Source</dt><dd><a href="https://github.com/Ellops/spikeguard" target="_blank" rel="noopener">Ellops/spikeguard</a></dd></div></dl>
+          </article>
+          <article class="dwg" id="bthome" aria-labelledby="bthome-title">
+            <div class="dwg__stack">
+              <h3 id="bthome-title">bthome, Bluetooth sensors for Home Assistant</h3>
+              <p>A Rust library for BTHome, the Bluetooth format that Home Assistant reads without any setup. A sensor puts its readings in a 31-byte advertisement, and they show up at home. It writes and reads every object of the format, plain or encrypted, on a microcontroller or a PC.</p>
+              <figure class="diagram frame-fig">
+                <p class="ff-label">The whole advertisement: 24 of 31 bytes</p>
+                <ul class="ff-strip">
+                  <li style="--n: 3"><i></i><span>Flags</span></li>
+                  <li style="--n: 11"><i></i><span>Name: bthome-c3</span></li>
+                  <li style="--n: 4"><i></i><span>Header</span></li>
+                  <li class="ff-hit" style="--n: 6"><i></i><span>Readings</span></li>
+                  <li class="ff-free" style="--n: 7"><i></i><span>Free</span></li>
+                </ul>
+                <svg class="ff-zoom" viewBox="0 0 31 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M18 0L0 10M24 0L31 10" /></svg>
+                <ul class="ff-bytes">
+                  <li style="--n: 1"><code>40</code><span>Version 2, not encrypted</span></li>
+                  <li style="--n: 2"><code>00 44</code><span>Packet number 68</span></li>
+                  <li style="--n: 3"><code>02 6F 17</code><span>Temperature <b>59.99 °C</b></span></li>
+                </ul>
+                <figcaption>Section F: an ESP32-C3 sends its chip temperature. The enlarged bytes are the ones my phone received.</figcaption>
+              </figure>
+              <table class="bom bom--spec">
+                <caption>Tested</caption>
+                <tbody>
+                  <tr><th scope="row">Home Assistant&rsquo;s own parser</th><td>Same values on 497,526 random frames, whole and damaged</td></tr>
+                  <tr><th scope="row">On a real ESP32-C3</th><td>25,000 frames without a difference; three readings encoded in 6.9 &micro;s</td></tr>
+                  <tr><th scope="row">Flash on the ESP32-C3</th><td>2.6 KB to send readings, 13.5 KB with encryption</td></tr>
+                  <tr><th scope="row">Published</th><td>A no_std crate and a command line tool on crates.io</td></tr>
+                </tbody>
+              </table>
+              <div class="dwg__actions">
+                <a class="btn" href="https://crates.io/crates/bthome" target="_blank" rel="noopener">cargo add bthome</a>
+                <a class="btn" href="https://docs.rs/bthome" target="_blank" rel="noopener">Documentation</a>
+              </div>
+            </div>
+            <dl class="tb tb--mini"><div><dt>Year</dt><dd>2026</dd></div><div><dt>Tools</dt><dd>Rust no_std, BLE, esp-hal</dd></div><div><dt>Source</dt><dd><a href="https://github.com/Ellops/bthome" target="_blank" rel="noopener">Ellops/bthome</a></dd></div></dl>
           </article>
           <article class="dwg" id="iotcurrent" aria-labelledby="iotcurrent-title">
             <div class="dwg__stack">
@@ -589,9 +626,9 @@
           <span class="sheet-no">Sheet 5 of 7</span>
         </header>
         <ol class="notes">
-          <li><strong>Rust.</strong> Bare-metal firmware on the ESP32-C3 (no_std, Embassy, esp-hal); web backends and async services with Axum, Tokio, Loco.rs, SQLx and SeaORM; Ed25519 signing (ed25519-dalek) and a pure-Rust HMAC-SHA256; Python extensions with PyO3 and maturin, published to PyPI and crates.io; core crates with no unsafe code, tested in CI.</li>
+          <li><strong>Rust.</strong> Bare-metal firmware on the ESP32-C3 (no_std, Embassy, esp-hal); web backends and async services with Axum, Tokio, Loco.rs, SQLx and SeaORM; Ed25519 signing (ed25519-dalek) and a pure-Rust HMAC-SHA256; libraries published on crates.io, and Python extensions with PyO3 and maturin on PyPI; core crates with no unsafe code, tested in CI.</li>
           <li><strong>Firmware.</strong> C, C++20 (lock-free, DSP), Rust and assembly. ESP-IDF on ESP32, ESP32-C3 and ESP8266; RP2040 with PIO; STM32; ATmega and Arduino; MicroPython; Linux kernel drivers. Ed25519-signed A/B OTA updates.</li>
-          <li><strong>Protocols.</strong> My TGW1 and TGW2 binary protocols (CRC-16, TLV), HMAC-SHA256 with anti-replay, MQTT with Home Assistant discovery, TCP/IP, WebSockets and device provisioning.</li>
+          <li><strong>Protocols.</strong> My TGW1 and TGW2 binary protocols (CRC-16, TLV), HMAC-SHA256 with anti-replay, MQTT with Home Assistant discovery, Bluetooth LE advertisements (BTHome), TCP/IP, WebSockets and device provisioning.</li>
           <li><strong>Software and infrastructure.</strong> Python (asyncio, mypy strict, Hypothesis fuzzing, AI and data), JavaScript, Node.js and React. QEMU and CI with ASan, UBSan and TSan; Docker; InfluxDB and Grafana; MySQL, SQLite and Redis; Git on Linux and Windows.</li>
           <li><strong>Hardware and CAD.</strong> Mechanical CAD in Fusion 360, schematics and PCB layout in Eagle to JLCPCB rules, 3D printing, hand-built prototypes, oscilloscope and logic analyzer work.</li>
           <li><strong>Languages.</strong> Portuguese (native), English (advanced), Spanish and German (basic).</li>

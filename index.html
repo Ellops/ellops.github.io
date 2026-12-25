@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=B612+Mono&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./index.css?v=20261224a" />
+  <link rel="stylesheet" href="./index.css?v=20261225a" />
 </head>
 
 <body>
@@ -318,6 +318,43 @@
               </div>
             </div>
             <dl class="tb tb--mini"><div><dt>Year</dt><dd>2026</dd></div><div><dt>Tools</dt><dd>Rust no_std, BLE, esp-hal</dd></div><div><dt>Source</dt><dd><a href="https://github.com/Ellops/bthome" target="_blank" rel="noopener">Ellops/bthome</a></dd></div></dl>
+          </article>
+          <article class="dwg" id="crakit" aria-labelledby="crakit-title">
+            <div class="dwg__stack">
+              <h3 id="crakit-title">crakit, release checks for the EU Cyber Resilience Act</h3>
+              <p>A Rust command line tool for companies that sell products with software in the EU. It lists every library inside a release, looks for known vulnerabilities without a network, and signs the result so that customers can verify it.</p>
+              <figure class="diagram check-fig">
+                <p class="ck-label">The first full check of its own code</p>
+                <ul class="ck-lines">
+                  <li><b>PASS</b><span>SBOM can be made</span></li>
+                  <li class="ck-fail"><b><span class="ring">FAIL</span></b><span>No known vulnerabilities</span></li>
+                  <li class="ck-sub"><code>curve25519-dalek 4.1.3</code><span class="tick" aria-label="note 1">1</span></li>
+                  <li class="ck-sub"><code>chrono 0.4.46</code><span class="tick" aria-label="note 2">2</span></li>
+                  <li><b>PASS</b><span>Vulnerability disclosure policy and contact</span></li>
+                  <li><b>WARN</b><span>Support period</span></li>
+                  <li><b>WARN</b><span>Key for signed releases</span></li>
+                </ul>
+                <ol class="redlines">
+                  <li>Calculation bug in a signing library: updated</li>
+                  <li>No longer maintained: replaced</li>
+                </ol>
+                <figcaption>Section G: the report, shortened. While a check fails, crakit signs nothing.</figcaption>
+              </figure>
+              <table class="bom bom--spec">
+                <caption>Tested</caption>
+                <tbody>
+                  <tr><th scope="row">Google&rsquo;s osv-scanner</th><td>Same results on 24,647 crate versions</td></tr>
+                  <tr><th scope="row">Speed</th><td>476 crates against 3,363 advisories in about 1 second</td></tr>
+                  <tr><th scope="row">Repeatable</th><td>The same SBOM, byte for byte, on Windows and Linux</td></tr>
+                  <tr><th scope="row">Published</th><td>A command line tool and a library on crates.io</td></tr>
+                </tbody>
+              </table>
+              <div class="dwg__actions">
+                <a class="btn" href="https://crates.io/crates/crakit-cli" target="_blank" rel="noopener">cargo install crakit-cli</a>
+                <a class="btn" href="https://docs.rs/crakit-core" target="_blank" rel="noopener">Documentation</a>
+              </div>
+            </div>
+            <dl class="tb tb--mini"><div><dt>Year</dt><dd>2026</dd></div><div><dt>Tools</dt><dd>Rust, Ed25519, CycloneDX, SPDX</dd></div><div><dt>Source</dt><dd><a href="https://github.com/Ellops/crakit" target="_blank" rel="noopener">Ellops/crakit</a></dd></div></dl>
           </article>
           <article class="dwg" id="iotcurrent" aria-labelledby="iotcurrent-title">
             <div class="dwg__stack">

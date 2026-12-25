@@ -1994,3 +1994,63 @@ main {
     visibility: hidden;
   }
 }
+
+/* ---------- crakit check report (Section G) ---------- */
+.check-fig .ck-label {
+  margin: 0 0 8px;
+  font: 600 16px/1.2 var(--font-display);
+}
+
+.ck-lines {
+  margin: 0 0 14px;
+  padding: 8px 0;
+  border-top: 1.5px solid var(--ink);
+  border-bottom: 1.5px solid var(--ink);
+  list-style: none;
+  font: 14px/1.45 var(--font-mono);
+}
+
+.ck-lines li {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  align-items: baseline;
+  padding: 3px 0;
+}
+
+.ck-lines b {
+  font-weight: 600;
+}
+
+.ck-lines .ring {
+  margin-left: -6px;
+}
+
+.ck-fail b {
+  color: var(--red);
+}
+
+.ck-lines .ck-sub {
+  grid-template-columns: minmax(0, 1fr) 22px;
+  align-items: center;
+  padding-left: 64px;
+}
+
+.ck-sub code {
+  font-size: inherit;
+}
+
+.check-fig {
+  container-type: inline-size;
+}
+
+@container (max-width: 210px) {
+  .ck-lines li {
+    grid-template-columns: 48px minmax(0, 1fr);
+    font-size: 12.5px;
+    overflow-wrap: anywhere;
+  }
+
+  .ck-lines .ck-sub {
+    padding-left: 48px;
+  }
+}
